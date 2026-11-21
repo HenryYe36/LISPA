@@ -1,0 +1,10 @@
+# Binary program inputs and result files: never convert line endings
+*.ppm  binary
+*.pgm  binary
+*.tif  binary
+*.jpeg binary
+*.wav  binary
+*.mp3  binary
+*.au   binary
+*.pkl  binary
+*.pdf  binary

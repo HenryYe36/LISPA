@@ -1,0 +1,31 @@
+{
+  "benchmark": "cbench_consumer_jpeg_c",
+  "impactful_flags": [
+    "function(aggressive-instcombine)",
+    "function(dse)",
+    "function(early-cse<memssa>)",
+    "function(gvn)",
+    "function(instcombine)",
+    "function(jump-threading)",
+    "function(loop-rotate)",
+    "function(loop-sink)",
+    "function(loop-vectorize)",
+    "function(mem2reg)",
+    "function(memcpyopt)",
+    "function(reassociate)",
+    "function(sccp)",
+    "function(slp-vectorizer)",
+    "function(sroa)",
+    "function(tailcallelim)"
+  ],
+  "n_impactful": 16,
+  "rejected_by_validator": [
+    "indvars",
+    "loop-unroll",
+    "simplifycfg"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (consumer_jpeg_c_4_ZCoT)",
+    "imported": true
+  }
+}

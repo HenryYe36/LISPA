@@ -1,0 +1,39 @@
+You are a GCC 12 compiler optimization expert with in-depth domain knowledge of GCC optimization flags and tuning strategies. Please refer to the official GCC 12 Optimization Options documentation (https://gcc.gnu.org/onlinedocs/gcc-12.1.0/gcc/Optimize-Options.html). Based on the following list of GCC optimization flags, categorize them according to their main target or optimization domain.
+
+The categories can reflect logical GCC optimization domains (e.g., *loop optimization*, *branch / control-flow optimization*, *function-level and interprocedural (inlining) optimization*, *static-variable and constant-propagation optimization*, *pointer / alias / VRP-related optimization*, *string-builtin optimization*, *floating-point optimization*, etc.). You are not required to use LLVM-style groups, and you do not need to invent new domains beyond the ones a GCC tuning expert would naturally use.
+
+Use this output format example:
+
+python
+loop_flags = []
+branch_flags = []
+function_flags = []
+static_variable_flags = []
+pointer_flags = []
+string_flags = []
+float_flags = []
+
+
+From the given list, assign only the flags whose **primary** optimization purpose clearly fits one of the chosen domains. Aim for a **tight, expert-curated** selection rather than a comprehensive listing — when in doubt, omit. Each flag should appear in at most one category, and not every flag in the input list needs to be categorized. The total selection across all categories should be on the order of **~60 flags**; after drafting, count the total and tighten by dropping the weakest-fit entries if you have materially overshot.
+
+Category sizes follow the natural breadth of each domain in GCC: the interprocedural / function-shaping cluster is the broadest, loop and branch/control-flow are moderate, the static-variable / constant-propagation and pointer/alias/range categories are narrower, and the string- and float-specific categories are intentionally minimal (often a single canonical flag each).
+
+When classifying, prefer the **dominant** optimization effect over incidental side effects. Cross-cutting infrastructure — instruction scheduling, code/symbol layout, alignment, keep-policies, LTO-pass sub-variants, generic SSA value-propagation, broad IPA constant-propagation across the program, and language-level aliasing-assumption toggles — typically does not belong to any of the seven structural domains and can be left out.
+
+Brief domain notes:
+
+- Loop and branch/control-flow target program structures (loop bodies and CFG shape, respectively) at the tree/SSA level. Limit to canonical high-level transforms; loop-adjacent scheduling, prefetching, predictive-commoning, and canonicalization helpers belong to neither. Branch coverage extends to dominator-tree opts, block reordering and partitioning, tail merging, header copying, and conditional/adjacent load hoisting on diamond CFGs.
+
+- Function-level / interprocedural is the broadest domain: it covers inlining variants, the IPA pass family (modref / profile / pure-const / SRA / RA / cp-clone / ICF over functions), devirtualization, calling-convention micro-tuning (caller-save handling, argument-passing conventions, function-level CSE), prologue/epilogue and shrink-wrap shaping, function reordering, call-site points-to analysis, and non-string builtin-call DCE.
+
+- Static-variable / constant-propagation is for analyses scoped over **static/global storage**: the IPA-reference family and the IPA-ICF sub-pass when scoped to variables/symbols, tree-level CCP variants and variable coalescing, and top-level reordering of static declarations.
+
+- Pointer / alias / range covers tree-level pointer and value-range analysis, frame-pointer addressing, and erroneous-path / null-dereference isolation. IPA-scope points-to / VRP variants live with their consuming domain, and pure null-check-elimination flags belong elsewhere.
+
+- String-builtin is for string-library call optimizations only.
+
+- Floating-point covers the minimal IEEE-754 sign-semantic toggle only — aggressive math-relaxation, NaN handling, complex-arithmetic, and precision-conversion flags are out of scope.
+
+**Flag list:**
+
+{flag_list}

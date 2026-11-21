@@ -1,0 +1,1 @@
+Zstandard 1.5.7 (facebook/zstd, BSD-3/GPLv2 dual) amalgamated with build/single_file_libs/combine.py into zstd.c (legacy formats excluded). Workload: driver.c compresses corpus.txt at levels 3 and 19, decompresses and verifies, repeats LOOPS times; prints compressed sizes + checksum.

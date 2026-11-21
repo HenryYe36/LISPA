@@ -1,0 +1,17 @@
+{
+  "benchmark": "polybench_heat-3d",
+  "impactful_flags": [
+    "function(dse)",
+    "function(instcombine)",
+    "function(loop-vectorize)",
+    "function(sccp)",
+    "function(sink)",
+    "function(sroa)"
+  ],
+  "n_impactful": 6,
+  "rejected_by_validator": [],
+  "_meta": {
+    "source": "imported from the submission run (heat-3d_4_ZCoT)",
+    "imported": true
+  }
+}

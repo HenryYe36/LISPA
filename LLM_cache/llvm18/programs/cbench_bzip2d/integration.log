@@ -1,0 +1,197 @@
+Based on the provided analysis, here are the most impactful passes for each structure:
+
+For randtable.c:
+
+Since this code is simple and does not contain any significant structures, there are no specific LLVM optimization passes that apply.
+
+For compress.c:
+
+- Loops: 'loop-vectorize', 'loop-unroll', 'loop-deletion'
+    - 'loop-vectorize' is chosen because it combines instructions inside basic blocks to form vector instructions, which can help in cases with repetitive computations.
+    - 'loop-unroll' is chosen because it can help in determining trip counts of loops and reduce the overhead of loop control flow.
+    - 'loop-deletion' is chosen to eliminate loops that have no side effects and do not contribute to the computation of the function’s return value, resulting in more efficient code.
+- Function Calls: 'inline', 'tailcallelim'
+    - 'inline' is chosen to replace calls with the body of the callee functions, especially beneficial for small functions which are called frequently.
+    - 'tailcallelim' is chosen to move instructions into successor blocks, when possible, so that they aren’t executed on paths where their results aren’t needed, reducing the overhead of function calls.
+- Memory Access: 'gvn', 'dse'
+    - 'gvn' is chosen to eliminate fully and partially redundant instructions, improving memory utilization.
+    - 'dse' is chosen to eliminate basic-block local redundant stores, helping in efficient memory usage.
+
+For decompress.c:
+
+- Loops: 'loop-unroll'
+    - 'loop-unroll' is chosen to reduce the overhead of loop control flow if the loop count is known at compile time.
+- Function Calls: 'inline'
+    - 'inline' is chosen to replace calls with the body of the callee functions, especially beneficial for small functions which are called frequently.
+- Memory Access: 'gvn', 'dse'
+    - 'gvn' is chosen to eliminate fully and partially redundant instructions, improving memory utilization.
+    - 'dse' is chosen to eliminate basic-block local redundant stores, helping in efficient memory usage.
+- Control Flow: 'simplifycfg'
+    - 'simplifycfg' is chosen to simplify and optimize control flow, eliminate unnecessary branches.
+
+For blocksort.c:
+
+As there is no analysis provided for blocksort.c, no passes can be selected.
+
+Additional impactful passes found outside expert groups:
+
+Based on the analysis and descriptions provided, there are no additional passes identified outside of the expert groupings.
+
+Step 1: Identify the most impactful code structures based on the provided program analysis.
+
+Based on the provided program analysis, some of the code structures that seem to impact performance are:
+
+- Loops: The code has several nested loops, which can significantly increase execution time.
+- Function Calls: There are numerous function calls, particularly inside the loops. The overhead of these function calls can negatively impact performance.
+- Memory Access: The code uses arrays and accesses them often. This can lead to inefficient cache usage and slow down execution.
+- Control Flow: Conditional statements within the code can lead to branch mispredictions, slowing down execution.
+
+Step 2: For each structure, select relevant passes from the expert groupings.
+
+For Loops:
+- 'loop-rotate', 'loop-unroll', 'loop-vectorize', 'indvars', 'loop-deletion'
+
+For Function Calls:
+- 'instcombine', 'inline', 'early-cse<memssa>'
+
+For Memory Access:
+- 'gvn', 'mem2reg', 'sroa', 'memcpyopt', 'dse'
+
+For Control Flow:
+- 'jump-threading', 'simplifycfg', 'tailcallelim'
+
+Step 3: Cross-check those passes with their descriptions in the manual and keep only those with significant performance impact according to the analysis.
+
+For Loops:
+- 'loop-rotate': This transformation can make other loop optimizations simpler.
+- 'loop-unroll': This pass can determine the trip counts of loops easily when they have been canonicalized by the 'indvars' pass.
+- 'loop-vectorize': This pass attempts to prevent vectorization in cases where it would not yield a performance increase.
+- 'indvars': This transformation simplifies the induction variables and computations derived from them.
+
+For Function Calls:
+- 'instcombine': This pass is where algebraic simplification happens, which can reduce the number of instructions.
+
+For Memory Access:
+- 'gvn': This pass performs global value numbering to eliminate fully and partially redundant instructions. It also performs redundant load elimination.
+- 'mem2reg': This file promotes memory references to be register references.
+
+For Control Flow:
+- 'jump-threading': This pass tries to find distinct threads of control flow running through a basic block.
+
+Step 4: If you identify additional impactful passes in the manual not in expert groupings, include them in a separate section.
+
+Additional impactful passes found outside expert groups:
+
+For Vectorization:
+- 'slp-vectorizer': This pass combines instructions into vector instructions, which can provide considerable speed-up in case of operations on large arrays.
+
+Output Format:
+
+- Most impactful passes for execution speed:
+  [
+    {"loop-rotate": "Makes other loop optimizations simpler."},
+    {"loop-unroll": "Determines the trip counts of loops easily when they have been canonicalized by the 'indvars' pass."},
+    {"loop-vectorize": "Attempts to prevent vectorization in cases where it would not yield a performance increase."},
+    {"indvars": "Simplifies the induction variables and computations derived from them."},
+    {"instcombine": "Reduces the number of instructions by algebraic simplification."},
+    {"gvn": "Eliminates fully and partially redundant instructions and performs redundant load elimination."},
+    {"mem2reg": "Promotes memory references to be register references."},
+    {"jump-threading": "Finds distinct threads of control flow running through a basic block."}
+  ]
+
+- Additional impactful passes found outside expert groups:
+  [
+    {"slp-vectorizer": "Combines instructions into vector instructions, providing considerable speed-up in case of operations on large arrays."}
+  ]
+Step 1: Identification of impactful code structures:
+Based on the provided program analysis, the most impactful code structures are:
+- Loops: The code contains several loops, some of which are nested. These loops can significantly affect the execution speed, especially if they involve heavy computation or memory access.
+- Function Calls: The code contains numerous function calls, which can introduce overhead, especially if they are in a critical path or a tight loop.
+- Memory Access Patterns: The code heavily depends on memory operations, which can lead to cache misses, affecting execution speed.
+- Control Flow: The code uses many conditional statements (if-else) and switch-case statements, which can lead to branch mispredictions, impacting the execution speed.
+
+Step 2: Selection of relevant passes:
+- For loops: From the expert groupings, relevant passes can be 'loop-rotate', 'indvars', 'loop-vectorize', 'loop-unroll', 'loop-deletion'.
+- For function calls: Relevant passes include 'inline', 'tailcallelim'.
+- For memory access patterns: Relevant passes include 'gvn', 'dse', 'memcpyopt', 'sroa', 'mem2reg'.
+- For control flow: Relevant passes include 'jump-threading', 'tailcallelim', 'break-crit-edges', 'simplifycfg'.
+
+Step 3: Cross-checking with manual descriptions:
+- For loops: 'loop-rotate', 'indvars', 'loop-vectorize', 'loop-unroll', 'loop-deletion' seem to be impactful based on their descriptions in the manual.
+- For function calls: The 'tailcallelim' pass seems to be impactful as it helps to avoid unnecessary function call overhead.
+- For memory access patterns: 'gvn', 'dse', 'memcpyopt', 'sroa', 'mem2reg' seem to be impactful based on their descriptions in the manual.
+- For control flow: 'jump-threading', 'tailcallelim', 'break-crit-edges', 'simplifycfg' seem to be impactful based on their descriptions in the manual.
+
+Step 4: Additional impactful passes:
+- None found.
+
+Final Output:
+- Most impactful passes for execution speed:
+  [
+    {"loop-rotate": "Improves loop optimization opportunities"},
+    {"indvars": "Simplifies induction variables for subsequent analysis"},
+    {"loop-vectorize": "Forms vector instructions to improve performance"},
+    {"loop-unroll": "Unrolls loops for easy trip count determination"},
+    {"loop-deletion": "Eliminates unnecessary loops"},
+    {"tailcallelim": "Eliminates unnecessary function call overhead"},
+    {"gvn": "Eliminates fully and partially redundant instructions"},
+    {"dse": "Eliminates redundant stores"},
+    {"memcpyopt": "Eliminates unnecessary memcpy calls"},
+    {"sroa": "Breaks up alloca instructions into simpler forms"},
+    {"mem2reg": "Promotes memory references to register references"},
+    {"jump-threading": "Optimizes control flow"},
+    {"break-crit-edges": "Improves control flow optimization opportunities"},
+    {"simplifycfg": "Eliminates dead code and merges basic blocks"}
+  ]
+- Additional impactful passes found outside expert groups:
+  []
+Step 1: Identify the most impactful code structures:
+
+Based on the provided program analysis, the most impactful code structures are:
+
+- Loops: Loops are used frequently, specifically in functions like `compressStream`, `uncompressStream`, and `testStream`. This impacts execution speed and makes loop optimizations important.
+- Function Calls: The code involves numerous function calls, like `BZ2_bzReadOpen`, `BZ2_bzRead`, `BZ2_bzReadGetUnused`, and `BZ2_bzReadClose`. This can affect execution speed significantly.
+- Memory Access: The program frequently accesses memory to read and write file data. Optimizing memory access can substantially impact execution speed.
+- Control Flow: The code includes several conditional statements, which can cause pipeline stalls and slow down execution speed if not properly optimized.
+
+Step 2 and 3: For each structure, select relevant passes from the expert groupings and cross-check them with their descriptions in the manual:
+
+- Loops:
+  - "loop-rotate": This transformation makes many other loop optimizations, such as LoopUnswitching, simpler.
+  - "loop-unroll": It works best when loops have been canonicalized by the indvars pass, allowing it to determine the trip counts of loops easily.
+  - "loop-vectorize": It attempts to prevent vectorization in cases where it would not yield a performance increase of the resulting code.
+- Function Calls:
+  - "instcombine": Combine instructions to form fewer, simple instructions. This pass is where algebraic simplification happens.
+  - "early-cse<memssa>": This pass performs a simple and fast global common subexpression elimination and global redundancy elimination based on the SSA form.
+- Memory Access:
+  - "gvn": This pass performs global value numbering to eliminate fully and partially redundant instructions. It also performs redundant load elimination.
+  - "dse": A trivial dead store elimination that only considers basic-block local redundant stores.
+  - "memcpyopt": This pass performs various transformations related to eliminating memcpy calls, or transforming sets of stores into memsets.
+- Control Flow:
+  - "jump-threading": This pass looks at blocks that have multiple predecessors and multiple successors.
+  - "break-crit-edges": This transformation obviously invalidates the CFG, but can update forward dominator (set, immediate dominators, tree, and frontier) information.
+
+Step 4: Additional impactful passes found outside expert groups:
+
+- "simplifycfg": Performs dead code elimination and basic block merging. It can increase execution speed by reducing the number of branches.
+
+Output:
+
+- Most impactful passes for execution speed:
+  [
+    {"passes": "loop-rotate", "reason": "Optimizes loop structure, making further optimizations simpler."},
+    {"passes": "loop-unroll", "reason": "Reduces loop overhead and enhances execution speed."},
+    {"passes": "loop-vectorize", "reason": "Combines instructions inside basic blocks to form vector instructions."},
+    {"passes": "instcombine", "reason": "Combines instructions to form fewer, simple instructions."},
+    {"passes": "early-cse<memssa>", "reason": "Performs global common subexpression elimination and global redundancy elimination."},
+    {"passes": "gvn", "reason": "Performs global value numbering to eliminate redundant instructions."},
+    {"passes": "dse", "reason": "Eliminates redundant stores."},
+    {"passes": "memcpyopt", "reason": "Performs transformations to eliminate memcpy calls."},
+    {"passes": "jump-threading", "reason": "Optimizes control flow by threading jumps."},
+    {"passes": "break-crit-edges", "reason": "Breaks critical edges in the CFG by inserting a dummy basic block."}
+  ]
+- Additional impactful passess found outside expert groups:
+  [
+    {"passes": "simplifycfg", "reason": "Performs dead code elimination and basic block merging."}
+  ]
+

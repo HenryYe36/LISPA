@@ -1,0 +1,21 @@
+{
+  "benchmark": "cbench_security_sha",
+  "impactful_flags": [
+    "function(adce)",
+    "function(early-cse<memssa>)",
+    "function(gvn)",
+    "function(instcombine)",
+    "function(loop-vectorize)",
+    "function(mem2reg)",
+    "function(memcpyopt)"
+  ],
+  "n_impactful": 7,
+  "rejected_by_validator": [
+    "loop-unroll",
+    "simplifycfg"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (security_sha_4_ZCoT)",
+    "imported": true
+  }
+}

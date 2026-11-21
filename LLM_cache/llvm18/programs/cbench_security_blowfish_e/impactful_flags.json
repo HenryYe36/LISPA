@@ -1,0 +1,23 @@
+{
+  "benchmark": "cbench_security_blowfish_e",
+  "impactful_flags": [
+    "function(dse)",
+    "function(gvn)",
+    "function(jump-threading)",
+    "function(loop-rotate)",
+    "function(loop-vectorize)",
+    "function(mem2reg)",
+    "function(memcpyopt)",
+    "function(sroa)",
+    "function(tailcallelim)"
+  ],
+  "n_impactful": 9,
+  "rejected_by_validator": [
+    "indvars",
+    "loop-deletion"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (security_blowfish_e_4_ZCoT)",
+    "imported": true
+  }
+}

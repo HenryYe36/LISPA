@@ -1,0 +1,62 @@
+{
+  "_comment": "Benchmark registry. Keys are what --benchmark accepts; relative paths are resolved from the repo root. Paper IDs (Table I) are aliases of cbench/<name> and polybench/<name>. 'custom' holds programs with a cBench-style harness (src/Makefile.gcc reading CCC_OPTS, __compile, __run). --compiler llvm supports all three kinds (paper LLVM 18.1.8 set: C3 C10 C14 C16 C17 P2 P6 P10).",
+  "defaults": {
+    "cbench_root": "bench/cbench",
+    "polybench_root": "bench/polybench"
+  },
+  "aliases": {
+    "C1": "cbench/automotive_bitcount",
+    "C2": "cbench/automotive_susan_e",
+    "C3": "cbench/automotive_susan_c",
+    "C4": "cbench/automotive_susan_s",
+    "C5": "cbench/consumer_tiff2rgba",
+    "C6": "cbench/consumer_jpeg_c",
+    "C7": "cbench/office_rsynth",
+    "C8": "cbench/security_sha",
+    "C9": "cbench/bzip2e",
+    "C10": "cbench/telecom_adpcm_c",
+    "C11": "cbench/bzip2d",
+    "C12": "cbench/consumer_tiffdither",
+    "C13": "cbench/consumer_tiffmedian",
+    "C14": "cbench/security_blowfish_d",
+    "C15": "cbench/security_blowfish_e",
+    "C16": "cbench/telecom_adpcm_d",
+    "C17": "cbench/automotive_qsort1",
+    "C18": "cbench/consumer_lame",
+    "C19": "cbench/consumer_mad",
+    "C20": "cbench/consumer_tiff2bw",
+    "P1": "polybench/2mm",
+    "P2": "polybench/3mm",
+    "P3": "polybench/cholesky",
+    "P4": "polybench/jacobi-2d",
+    "P5": "polybench/lu",
+    "P6": "polybench/correlation",
+    "P7": "polybench/nussinov",
+    "P8": "polybench/symm",
+    "P9": "polybench/heat-3d",
+    "P10": "polybench/covariance"
+  },
+  "custom": {
+    "_comment": "Add your own programs here (cBench-style harness dir containing src/Makefile.gcc, __compile, __run, _ccc_info_datasets).",
+    "M1_lua": {
+      "type": "harness",
+      "dir": "modern_program/M1_lua"
+    },
+    "M2_sqlite": {
+      "type": "harness",
+      "dir": "modern_program/M2_sqlite"
+    },
+    "M3_zstd": {
+      "type": "harness",
+      "dir": "modern_program/M3_zstd"
+    },
+    "M4_lz4": {
+      "type": "harness",
+      "dir": "modern_program/M4_lz4"
+    },
+    "M5_blake3": {
+      "type": "harness",
+      "dir": "modern_program/M5_blake3"
+    }
+  }
+}

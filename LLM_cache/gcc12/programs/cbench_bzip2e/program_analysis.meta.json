@@ -1,0 +1,7 @@
+{
+  "source": "program-analysis output of the analyzer run used for the paper's GCC 12.2.0 experiments",
+  "imported": true,
+  "model": "gpt-4.1",
+  "usage": "not recorded: calls, tokens and wall-clock time of this run were not logged",
+  "n_files": 9
+}

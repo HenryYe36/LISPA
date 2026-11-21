@@ -1,0 +1,10 @@
+-rotate'
+-cse<memssa>'
+-check
+-rotate'
+-cse<memssa>'
+-rotate'
+-vectorize'
+-unroll'
+-cse<memssa>'
+-instcombine'

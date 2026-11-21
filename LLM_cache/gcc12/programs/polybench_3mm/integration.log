@@ -1,0 +1,74 @@
+Most impactful flags for execution speed:
+[
+  {"flag": "-floop-vectorize", "reason": "Loops dominate runtime and this flag enables SIMD vectorization for matrix multiplications."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables automatic vectorization of loops, critical for accelerating large matrix operations."},
+  {"flag": "-floop-unroll-and-jam", "reason": "Unrolls and fuses loops to improve instruction-level parallelism and cache utilization."},
+  {"flag": "-faggressive-loop-optimizations", "reason": "Allows more aggressive loop transformations for faster execution, given language constraints."},
+  {"flag": "-fmove-loop-invariants", "reason": "Moves loop-invariant code outside loops to reduce redundant computations in hot matrix kernels."},
+  {"flag": "-ftree-loop-im", "reason": "Performs loop invariant motion, further optimizing inner-most computations in multiply-nested loops."},
+  {"flag": "-ftree-loop-optimize", "reason": "Enables general loop optimizations on tree structures, improving efficiency of matrix operations."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant branches out of loops, simplifying control flow and aiding further optimization."},
+  {"flag": "-ftree-loop-ivcanon", "reason": "Canonicalizes loop counters, enabling better analysis and further loop optimizations."},
+  {"flag": "-ftree-loop-linear", "reason": "Improves data locality and parallelism for deeply nested loops."},
+  {"flag": "-fversion-loops-for-strides", "reason": "Creates specialized loop versions for stride-1 accesses, optimizing for contiguous memory and vectorization."},
+  {"flag": "-fpeel-loops", "reason": "Peels loops with small iteration counts, reducing loop overhead and improving speed in initialization routines."},
+  {"flag": "-fsplit-loops", "reason": "Splits loops with predictable conditions, allowing more efficient execution and vectorization."},
+  {"flag": "-ftree-loop-distribution", "reason": "Distributes loop bodies to improve cache performance and enable parallelization or vectorization."},
+  {"flag": "-finline-functions", "reason": "Aggressively inlines functions, eliminating call overhead in performance-critical kernels."},
+  {"flag": "-finline-small-functions", "reason": "Inlines small functions, further reducing call overhead."},
+  {"flag": "-fipa-cp-clone", "reason": "Clones functions called with constants, enabling more aggressive optimizations in matrix initialization and multiplication."},
+  {"flag": "-fipa-pta", "reason": "Performs interprocedural pointer analysis for better aliasing and optimization across function boundaries."},
+  {"flag": "-fipa-sra", "reason": "Enables scalar replacement of aggregates, reducing memory accesses and improving register allocation."},
+  {"flag": "-fipa-pure-const", "reason": "Discovers pure/constant functions, enabling inlining and constant folding in initialization."},
+  {"flag": "-freorder-blocks", "reason": "Reorders basic blocks to improve code locality and reduce branch overhead in hot kernels."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Partitions hot and cold blocks, enhancing paging and cache locality for matrix-heavy workloads."},
+  {"flag": "-fstrict-aliasing", "reason": "Assumes strict aliasing, allowing more aggressive optimizations based on type-based alias analysis."},
+  {"flag": "-falign-functions", "reason": "Aligns functions to boundaries, improving instruction fetch and cache utilization for frequently called matrix routines."},
+  {"flag": "-falign-loops", "reason": "Aligns loops to boundaries, facilitating efficient vectorized execution and cache behavior."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Enables prefetching of arrays in loops, reducing memory latency for large matrix accesses."}
+]
+
+Additional impactful flags found outside expert groups (max 3):
+[
+  {"flag": "-flto", "reason": "Link-time optimization enables cross-file inlining and constant propagation, boosting performance in multi-file PolyBench codes."}
+]
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-funroll-loops", "reason": "Unrolls loops to reduce overhead and expose more parallelism in the compute-bound, loop-heavy kernels."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables auto-vectorization of loops, crucial for SIMD acceleration in matrix operations."},
+  {"flag": "-fvect-cost-model=dynamic", "reason": "Improves decision-making for vectorization based on actual loop costs, increasing SIMD utilization in large, variable-sized loops."},
+  {"flag": "-fmove-loop-invariants", "reason": "Hoists loop-invariant code, reducing redundant computations inside hot loops."},
+  {"flag": "-floop-unroll-and-jam", "reason": "Improves performance of multi-level nested loops by combining unrolling and jamming, which is beneficial for matrix multiplies."},
+  {"flag": "-ftree-loop-im", "reason": "Enables invariant motion and strength reduction within loops, directly reducing unnecessary computation."},
+  {"flag": "-ftree-loop-linear", "reason": "Linearizes induction variables, aiding further vectorization and strength reduction."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant conditions out of loops, decreasing branch mispredictions and improving ILP."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Adds prefetch instructions to mitigate cache misses from non-unit stride accesses in matrix multiplies."},
+  {"flag": "-falign-loops", "reason": "Aligns loops in memory, improving instruction fetch and vector alignment for tight nested loops."},
+  {"flag": "-ftree-slp-vectorize", "reason": "Enables Superword Level Parallelism (SLP) vectorization, complementing loop vectorization for short hot loops."},
+  {"flag": "-fpeel-loops", "reason": "Peels loop iterations with special cases, enabling more aggressive optimization of remaining iterations."},
+  {"flag": "-finline-functions", "reason": "Aggressively inlines functions, reducing call overhead for small, frequently called matrix kernels."},
+  {"flag": "-fipa-cp", "reason": "Propagates constants interprocedurally, enabling further folding and simplification across the benchmark’s simple function calls."},
+  {"flag": "-fipa-pta", "reason": "Improves alias analysis across functions, enabling better vectorization and code motion."},
+  {"flag": "-fipa-profile", "reason": "Guides interprocedural optimizations using profile information, helping to optimize hot paths in compute kernels."},
+  {"flag": "-fipa-modref", "reason": "Enhances analysis of function side-effects, aiding in code motion and vectorization."},
+  {"flag": "-freorder-functions", "reason": "Reorders functions for improved cache locality, optimizing instruction fetch for the small set of hot functions."},
+  {"flag": "-fschedule-fusion", "reason": "Fuses same-type instructions in scheduling, improving throughput for compute-intensive matrix multiplies."},
+  {"flag": "-fstrict-aliasing", "reason": "Enables strict aliasing assumptions, allowing more aggressive optimizations across matrix accesses."},
+  {"flag": "-fassociative-math", "reason": "Allows reordering of floating-point operations, enabling further vectorization and unrolling in math-heavy kernels."},
+  {"flag": "-freciprocal-math", "reason": "Enables use of reciprocal approximations, optimizing division-heavy code in matrix multiplication."},
+  {"flag": "-ffast-math", "reason": "Permits aggressive floating-point optimizations, leveraging relaxed math semantics for maximal computational speed."},
+  {"flag": "-ffinite-math-only", "reason": "Assumes no NaNs/Infs, enabling more aggressive vectorization and simplifying FP operations in regular numerical code."},
+  {"flag": "-fno-signed-zeros", "reason": "Ignores signed zero, enabling more simplification and vectorization of floating-point math."},
+  {"flag": "-fcx-limited-range", "reason": "Optimizes complex arithmetic, relevant if complex math is used in the underlying implementation."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fgcse-after-reload", "reason": "Eliminates redundant computations after register allocation, reducing instruction count and improving execution speed in large, register-heavy kernels."},
+  {"flag": "-fpredictive-commoning", "reason": "Reduces redundant computation of memory expressions across loop iterations, benefiting the access patterns in matrix code."}
+]
+```
+**(No third additional flag included; the above two are clearly justified and directly beneficial for this workload.)**

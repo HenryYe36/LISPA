@@ -1,0 +1,16 @@
+-unroll'
+-vectorize'
+-threading'
+-unroll"
+-vectorize"
+-threading"
+-else
+-rotate'
+-threading'
+-checking
+-rotate"
+-vectorize"
+-unroll"
+-deletion"
+-threading"
+-crit-edges"

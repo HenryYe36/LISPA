@@ -1,0 +1,12 @@
+# Python 3.10. Versions of the environment used for the experiments.
+numpy==2.2.4
+scipy==1.15.2
+scikit-learn==1.6.1
+pandas==2.2.3
+torch==2.6.0
+botorch==0.13.0
+gpytorch==1.14
+gin-config==0.5.0
+tqdm==4.67.1
+requests==2.34.2
+PyPDF2==3.0.1

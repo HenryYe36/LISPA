@@ -1,0 +1,37 @@
+Based on the analysis, loops, memory access patterns, and function calls are the most impactful structures for the execution speed of the program. We can use the following passes:
+
+1. For loops:
+    - loop-unroll: Unrolling the loops can increase the level of parallelism, and this pass works best when loops have been canonicalized by the indvars pass.
+    - loop-vectorize: This pass can form vector instructions inside basic blocks, which can potentially increase the performance of the program.
+    - indvars: It can simplify the induction variables and computations derived from them, making it easier for subsequent analysis and transformation.
+
+2. For memory access patterns:
+    - mem2reg: This pass can promote memory references to be register references, which can potentially improve the performance by reducing memory access.
+    - gvn: This pass performs global value numbering to eliminate fully and partially redundant instructions, as well as redundant load elimination, which can improve memory access patterns.
+    - memcpyopt: This pass can eliminate memcpy calls or transform sets of stores into memsets, which can optimize memory access patterns.
+
+3. For function calls:
+    - instcombine: This pass can combine instructions to form fewer, simpler instructions, which can potentially reduce the execution time.
+    - sccp: This pass performs sparse conditional constant propagation and merging, which can improve the efficiency of function calls.
+
+Cross-checking with the LLVM manual, all the selected passes have significant performance impact according to the program analysis.
+
+Output:
+
+Most impactful passes for execution speed:
+[
+  {"loop-unroll": "It can increase the level of parallelism."},
+  {"loop-vectorize": "It can form vector instructions inside basic blocks."},
+  {"indvars": "It simplifies the induction variables and computations derived from them."},
+  {"mem2reg": "Promotes memory references to be register references."},
+  {"gvn": "Eliminates fully and partially redundant instructions and performs redundant load elimination."},
+  {"memcpyopt": "Eliminates memcpy calls or transforms sets of stores into memsets."},
+  {"instcombine": "Combines instructions to form fewer, simpler instructions."},
+  {"sccp": "Performs sparse conditional constant propagation and merging."}
+]
+
+Additional impactful passes found outside expert groups:
+[
+  {"simplifycfg": "Performs dead code elimination and basic block merging."},
+  {"sink": "Moves instructions into successor blocks, when possible, so that they aren’t executed on paths where their results aren’t needed."}
+]

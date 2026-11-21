@@ -1,0 +1,29 @@
+Step 1: From the program analysis, the most impactful code structures are the nested for-loops, especially in the `kernel_2mm` function which performs matrix operations. Memory accesses inside the nested loops can potentially lead to cache misses.
+
+Step 2 and 3: From the expert groupings and manual descriptions, the following passes would be most relevant and impactful for the identified code structures:
+
+- Loop passes: `loop-unroll`, `loop-rotate` and `indvars`. Loop unrolling can increase the degree of instruction-level parallelism and reduce the loop control overhead. Loop rotation makes other loop optimizations simpler. The `indvars` pass simplifies the induction variables making them suitable for subsequent analysis and transformations.
+- Memory passes: `gvn`, `dse`, and `memcpyopt`. `gvn` performs global value numbering to eliminate redundant instructions and redundant load elimination. `dse` does a trivial dead store elimination which can help with memory optimizations. `memcpyopt` eliminates memcpy calls or transforms sets of stores into memsets which could be useful for memory intensive operations.
+- Vectorization passes: `slp-vectorizer` and `vector-combine`. These passes can combine instructions into vector instructions which could significantly speed up the matrix operations in `kernel_2mm`.
+- Function passes: `instcombine` and `early-cse<memssa>`. `instcombine` simplifies instructions which can improve the performance of the `kernel_2mm` function. `early-cse<memssa>` performs global common subexpression elimination which can speed up the function.
+
+Step 4: From the LLVM manual, the `loop-vectorize` pass seems impactful for the `kernel_2mm` function as it combines instructions inside basic blocks to form vector instructions, potentially speeding up the matrix operations.
+
+Output:
+- Most impactful passes for execution speed:
+  [
+    {"loop-unroll": "Increases the degree of instruction-level parallelism and reduces loop control overhead."},
+    {"loop-rotate": "Makes other loop optimizations simpler."},
+    {"indvars": "Simplifies induction variables for subsequent analysis and transformations."},
+    {"gvn": "Performs global value numbering to eliminate redundant instructions and redundant load elimination."},
+    {"dse": "Performs a trivial dead store elimination."},
+    {"memcpyopt": "Eliminates memcpy calls or transforms sets of stores into memsets."},
+    {"slp-vectorizer": "Combines instructions into vector instructions to speed up matrix operations."},
+    {"vector-combine": "Combines vector instructions to speed up matrix operations."},
+    {"instcombine": "Simplifies instructions to improve function performance."},
+    {"early-cse<memssa>": "Performs global common subexpression elimination to speed up function."}
+  ]
+- Additional impactful passes found outside expert groups:
+  [
+    {"loop-vectorize": "Combines instructions inside basic blocks to form vector instructions, potentially speeding up matrix operations."}
+  ]

@@ -1,0 +1,5 @@
+-check
+-unroll
+-unroll
+-unroll"
+-vectorize"

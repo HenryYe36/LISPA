@@ -1,0 +1,10 @@
+-contiguous
+-rotate'
+-cse<memssa>'
+-execution'
+-check
+-checking
+-unroll"
+-vectorize"
+-unroll"
+-vectorize"

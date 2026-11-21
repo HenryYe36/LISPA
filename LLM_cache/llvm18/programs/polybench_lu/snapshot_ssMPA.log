@@ -1,0 +1,9 @@
+-check
+-unroll'
+-vectorize'
+-vectorizer'
+-combine'
+-unroll"
+-vectorize"
+-vectorizer"
+-combine"

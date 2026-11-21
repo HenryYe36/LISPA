@@ -1,0 +1,17 @@
+[37m
+    	    ____                            
+    	   / __ )____  __  ______  ________
+    	  / __  / __ \/ / / / __ \/ ___/ _ \
+    	 / /_/ / /_/ / /_/ / / / / /__/  __/
+    	/_____/\____/\__,_/_/ /_/\___/\___/
+    
+    [ Bounce: Reliable High-Dimensional Bayesian Optimization     ] 
+    [ Algorithm for Combinatorial and Mixed Spaces ]
+    [0m
+Starting Bounce optimization...
+[lispa] evals=20 t=5929.3s batch_speedup=[1.1409, 0.633, 1.1063, 1.0575, 0.6229, 0.8817, 1.0839, 0.9932, 0.8412, 1.0758, 0.6289, 1.3077, 0.6124, 0.5537, 0.6288, 1.0721, 0.6073, 0.7787, 1.0422, 0.8467] best_speedup=1.3077
+[lispa] evals=24 t=6922.6s batch_speedup=[1.3491, 1.3143, 1.2761, 1.3167] best_speedup=1.3491
+✨ Iteration 20 Time 5929.328636884689: [92mNew incumbent function value -1.349[0m
+🔎 Adjusting trust region by factor 0.164. Remaining budget: 6
+📏 Trust region has length 15.000 and minium l 1.000
+Bounce optimization completed.

@@ -1,0 +1,24 @@
+{
+  "_comment": "Copy to llm_config.json (git-ignored) and fill in. api_key may be a literal or ${ENV_VAR}. provider: openai | azure | openai_compatible",
+  "provider": "openai",
+  "model": "gpt-4.1-2025-04-14",
+  "api_key": "${OPENAI_API_KEY}",
+  "api_url": "https://api.openai.com/v1/chat/completions",
+  "azure": {
+    "endpoint": "https://YOUR-RESOURCE.openai.azure.com",
+    "deployment": "gpt-4.1",
+    "api_version": "2025-04-01-preview"
+  },
+  "temperature": {
+    "doc": 0.3,
+    "program": 0.7,
+    "integration": 0.7
+  },
+  "sleep_between_calls_s": 10,
+  "max_retries": 3,
+  "timeout_s": 180,
+  "pricing_usd_per_1m_tokens": {
+    "prompt": 2.0,
+    "completion": 8.0
+  }
+}

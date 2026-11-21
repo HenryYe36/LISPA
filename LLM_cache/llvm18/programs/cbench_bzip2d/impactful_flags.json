@@ -1,0 +1,26 @@
+{
+  "benchmark": "cbench_bzip2d",
+  "impactful_flags": [
+    "function(dse)",
+    "function(early-cse<memssa>)",
+    "function(gvn)",
+    "function(instcombine)",
+    "function(jump-threading)",
+    "function(loop-rotate)",
+    "function(loop-vectorize)",
+    "function(mem2reg)",
+    "function(memcpyopt)",
+    "function(slp-vectorizer)",
+    "function(sroa)",
+    "function(tailcallelim)"
+  ],
+  "n_impactful": 12,
+  "rejected_by_validator": [
+    "indvars",
+    "loop-deletion"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (bzip2d_4_ZCoT)",
+    "imported": true
+  }
+}

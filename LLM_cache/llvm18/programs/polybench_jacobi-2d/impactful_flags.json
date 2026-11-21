@@ -1,0 +1,19 @@
+{
+  "benchmark": "polybench_jacobi-2d",
+  "impactful_flags": [
+    "function(dse)",
+    "function(early-cse<memssa>)",
+    "function(gvn)",
+    "function(instcombine)",
+    "function(loop-vectorize)",
+    "function(sroa)"
+  ],
+  "n_impactful": 6,
+  "rejected_by_validator": [
+    "loop-deletion"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (jacobi-2d_4_ZCoT)",
+    "imported": true
+  }
+}

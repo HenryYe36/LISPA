@@ -1,0 +1,1 @@
+LZ4 1.10.0 library (lz4/lz4, BSD-2): lz4.c lz4hc.c lz4frame.c xxhash.c. Workload: driver.c runs LZ4_compress_default and LZ4_compress_HC (level 9) + decompress + verify on corpus.txt, LOOPS times; prints sizes + checksum.

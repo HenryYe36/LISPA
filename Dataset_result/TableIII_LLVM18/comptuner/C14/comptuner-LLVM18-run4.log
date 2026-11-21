@@ -1,0 +1,382 @@
+iteration:0 run:1 speedup:0.8570 time_opt:7.2383
+iteration:0 run:2 speedup:0.8391 time_opt:7.1997
+iteration:0 run:3 speedup:0.8559 time_opt:7.0370
+iteration:0 run:4 speedup:0.8561 time_opt:7.0416
+iteration:0 run:5 speedup:0.8564 time_opt:7.0267
+iteration:0 run:1 speedup:0.6743 time_opt:9.0847
+iteration:0 run:2 speedup:0.6594 time_opt:9.1232
+iteration:0 run:3 speedup:0.6636 time_opt:9.0818
+iteration:0 run:4 speedup:0.6617 time_opt:9.0988
+iteration:0 run:5 speedup:0.6599 time_opt:9.1226
+151: best_seq 0.8561394236222445, best_per [0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1]
+iteration:100086 run:1 speedup:1.0030 time_opt:6.0183
+iteration:100086 run:2 speedup:1.0023 time_opt:6.0314
+iteration:100086 run:3 speedup:1.0027 time_opt:6.0142
+iteration:100086 run:4 speedup:1.0038 time_opt:6.0027
+iteration:100086 run:5 speedup:1.0093 time_opt:5.9948
+iteration:100086 run:1 speedup:0.6124 time_opt:10.1491
+iteration:100086 run:2 speedup:0.6024 time_opt:10.2933
+iteration:100086 run:3 speedup:0.6064 time_opt:10.2212
+iteration:100086 run:4 speedup:0.6030 time_opt:9.9775
+iteration:100086 run:5 speedup:0.6052 time_opt:9.9806
+336: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.8606 time_opt:7.0632
+iteration:100086 run:2 speedup:0.8628 time_opt:7.0547
+iteration:100086 run:3 speedup:0.8497 time_opt:7.2244
+iteration:100086 run:4 speedup:0.8590 time_opt:7.0618
+iteration:100086 run:5 speedup:0.8654 time_opt:7.0651
+iteration:100086 run:1 speedup:0.6785 time_opt:8.9787
+iteration:100086 run:2 speedup:0.6864 time_opt:8.9267
+iteration:100086 run:3 speedup:0.6794 time_opt:8.9158
+iteration:100086 run:4 speedup:0.6882 time_opt:8.8745
+iteration:100086 run:5 speedup:0.6828 time_opt:8.8298
+519: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5598 time_opt:11.0754
+iteration:100086 run:2 speedup:0.5294 time_opt:11.6862
+iteration:100086 run:3 speedup:0.5379 time_opt:11.5171
+iteration:100086 run:4 speedup:0.5467 time_opt:11.0751
+iteration:100086 run:5 speedup:0.5288 time_opt:11.4071
+iteration:100086 run:1 speedup:0.8484 time_opt:7.0905
+iteration:100086 run:2 speedup:0.8532 time_opt:7.0637
+iteration:100086 run:3 speedup:0.8574 time_opt:7.0283
+iteration:100086 run:4 speedup:0.8334 time_opt:7.2341
+iteration:100086 run:5 speedup:0.8584 time_opt:7.0535
+714: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.6125 time_opt:9.9380
+iteration:100086 run:2 speedup:0.5988 time_opt:10.0857
+iteration:100086 run:3 speedup:0.5953 time_opt:10.1303
+iteration:100086 run:4 speedup:0.5953 time_opt:10.1193
+iteration:100086 run:5 speedup:0.5963 time_opt:10.1203
+iteration:100086 run:1 speedup:0.8533 time_opt:7.0525
+iteration:100086 run:2 speedup:0.8585 time_opt:7.0358
+iteration:100086 run:3 speedup:0.8536 time_opt:7.2608
+iteration:100086 run:4 speedup:0.8547 time_opt:7.2510
+iteration:100086 run:5 speedup:0.8455 time_opt:7.2511
+903: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.6843 time_opt:8.8267
+iteration:100086 run:2 speedup:0.6840 time_opt:8.8166
+iteration:100086 run:3 speedup:0.6739 time_opt:9.0285
+iteration:100086 run:4 speedup:0.6779 time_opt:8.8784
+iteration:100086 run:5 speedup:0.6706 time_opt:9.1032
+iteration:100086 run:1 speedup:0.8512 time_opt:7.1785
+iteration:100086 run:2 speedup:0.8453 time_opt:7.1213
+iteration:100086 run:3 speedup:0.8546 time_opt:7.0596
+iteration:100086 run:4 speedup:0.8532 time_opt:7.0845
+iteration:100086 run:5 speedup:0.8547 time_opt:7.0531
+1086: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5317 time_opt:11.3919
+iteration:100086 run:2 speedup:0.5311 time_opt:11.3435
+iteration:100086 run:3 speedup:0.5352 time_opt:11.5782
+iteration:100086 run:4 speedup:0.5309 time_opt:11.6590
+iteration:100086 run:5 speedup:0.5315 time_opt:11.6538
+iteration:100086 run:1 speedup:0.8193 time_opt:7.3702
+iteration:100086 run:2 speedup:0.8261 time_opt:7.2825
+iteration:100086 run:3 speedup:0.8331 time_opt:7.2403
+iteration:100086 run:4 speedup:0.8314 time_opt:7.2382
+iteration:100086 run:5 speedup:0.8293 time_opt:7.2563
+1284: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.8583 time_opt:7.0416
+iteration:100086 run:2 speedup:0.8569 time_opt:7.0514
+iteration:100086 run:3 speedup:0.8526 time_opt:7.0570
+iteration:100086 run:4 speedup:0.8498 time_opt:7.1287
+iteration:100086 run:5 speedup:0.8622 time_opt:7.0828
+iteration:100086 run:1 speedup:1.0064 time_opt:6.0219
+iteration:100086 run:2 speedup:0.9975 time_opt:6.0366
+iteration:100086 run:3 speedup:1.0000 time_opt:6.0253
+iteration:100086 run:4 speedup:0.9982 time_opt:6.0430
+iteration:100086 run:5 speedup:0.9956 time_opt:6.0510
+1452: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.9987 time_opt:6.2028
+iteration:100086 run:2 speedup:0.9877 time_opt:6.1432
+iteration:100086 run:3 speedup:1.0035 time_opt:6.0421
+iteration:100086 run:4 speedup:0.9990 time_opt:6.0395
+iteration:100086 run:5 speedup:0.9996 time_opt:6.0468
+iteration:100086 run:1 speedup:0.6126 time_opt:9.8169
+iteration:100086 run:2 speedup:0.6192 time_opt:9.9363
+iteration:100086 run:3 speedup:0.6161 time_opt:10.0160
+iteration:100086 run:4 speedup:0.6109 time_opt:9.8683
+iteration:100086 run:5 speedup:0.6077 time_opt:10.0908
+1635: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5080 time_opt:11.9683
+iteration:100086 run:2 speedup:0.5088 time_opt:11.8758
+iteration:100086 run:3 speedup:0.5264 time_opt:11.4918
+iteration:100086 run:4 speedup:0.5233 time_opt:11.5345
+iteration:100086 run:5 speedup:0.5356 time_opt:11.4165
+iteration:100086 run:1 speedup:0.6820 time_opt:9.0827
+iteration:100086 run:2 speedup:0.6829 time_opt:9.0737
+iteration:100086 run:3 speedup:0.6830 time_opt:9.0638
+iteration:100086 run:4 speedup:0.6817 time_opt:9.0518
+iteration:100086 run:5 speedup:0.6767 time_opt:8.9380
+1843: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5507 time_opt:10.9629
+iteration:100086 run:2 speedup:0.5515 time_opt:10.9768
+iteration:100086 run:3 speedup:0.5565 time_opt:10.9247
+iteration:100086 run:4 speedup:0.5432 time_opt:11.0827
+iteration:100086 run:5 speedup:0.5590 time_opt:10.9018
+iteration:100086 run:1 speedup:0.8370 time_opt:7.2359
+iteration:100086 run:2 speedup:0.8278 time_opt:7.2732
+iteration:100086 run:3 speedup:0.8300 time_opt:7.2518
+iteration:100086 run:4 speedup:0.8297 time_opt:7.2578
+iteration:100086 run:5 speedup:0.8303 time_opt:7.2419
+2037: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5277 time_opt:11.7471
+iteration:100086 run:2 speedup:0.5218 time_opt:11.6402
+iteration:100086 run:3 speedup:0.5262 time_opt:11.5116
+iteration:100086 run:4 speedup:0.5181 time_opt:11.6679
+iteration:100086 run:5 speedup:0.5386 time_opt:11.4186
+iteration:100086 run:1 speedup:1.0034 time_opt:6.0540
+iteration:100086 run:2 speedup:0.9916 time_opt:6.1382
+iteration:100086 run:3 speedup:0.9930 time_opt:6.0556
+iteration:100086 run:4 speedup:0.9908 time_opt:6.0961
+iteration:100086 run:5 speedup:1.0052 time_opt:6.0658
+2229: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5552 time_opt:11.0785
+iteration:100086 run:2 speedup:0.5580 time_opt:10.8068
+iteration:100086 run:3 speedup:0.5527 time_opt:10.9081
+iteration:100086 run:4 speedup:0.5463 time_opt:11.0335
+iteration:100086 run:5 speedup:0.5617 time_opt:10.7196
+iteration:100086 run:1 speedup:1.0127 time_opt:6.0743
+iteration:100086 run:2 speedup:0.9976 time_opt:6.2091
+iteration:100086 run:3 speedup:0.9989 time_opt:6.2037
+iteration:100086 run:4 speedup:0.9974 time_opt:6.2119
+iteration:100086 run:5 speedup:0.9934 time_opt:6.2027
+2418: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5303 time_opt:11.3459
+iteration:100086 run:2 speedup:0.5388 time_opt:11.1994
+iteration:100086 run:3 speedup:0.5400 time_opt:11.1896
+iteration:100086 run:4 speedup:0.5382 time_opt:11.1940
+iteration:100086 run:5 speedup:0.5299 time_opt:11.4147
+iteration:100086 run:1 speedup:0.8686 time_opt:7.0968
+iteration:100086 run:2 speedup:0.8534 time_opt:7.1667
+iteration:100086 run:3 speedup:0.8529 time_opt:7.1665
+iteration:100086 run:4 speedup:0.8518 time_opt:7.0990
+iteration:100086 run:5 speedup:0.8511 time_opt:7.1131
+2613: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.6734 time_opt:9.0613
+iteration:100086 run:2 speedup:0.6519 time_opt:9.5117
+iteration:100086 run:3 speedup:0.6646 time_opt:9.3216
+iteration:100086 run:4 speedup:0.6521 time_opt:9.5016
+iteration:100086 run:5 speedup:0.6494 time_opt:9.3013
+iteration:100086 run:1 speedup:0.9918 time_opt:6.1096
+iteration:100086 run:2 speedup:1.0020 time_opt:6.0475
+iteration:100086 run:3 speedup:0.9973 time_opt:6.0525
+iteration:100086 run:4 speedup:0.9990 time_opt:6.0327
+iteration:100086 run:5 speedup:1.0001 time_opt:6.0958
+2793: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5203 time_opt:11.6531
+iteration:100086 run:2 speedup:0.5215 time_opt:11.5791
+iteration:100086 run:3 speedup:0.5231 time_opt:11.5829
+iteration:100086 run:4 speedup:0.5210 time_opt:11.6290
+iteration:100086 run:5 speedup:0.5218 time_opt:11.6422
+iteration:100086 run:1 speedup:1.0066 time_opt:6.0534
+iteration:100086 run:2 speedup:0.9956 time_opt:6.0617
+iteration:100086 run:3 speedup:1.0049 time_opt:6.0403
+iteration:100086 run:4 speedup:1.0023 time_opt:6.1864
+iteration:100086 run:5 speedup:1.0014 time_opt:6.1855
+2986: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5374 time_opt:11.3645
+iteration:100086 run:2 speedup:0.5302 time_opt:11.4885
+iteration:100086 run:3 speedup:0.5070 time_opt:11.9155
+iteration:100086 run:4 speedup:0.5097 time_opt:11.9867
+iteration:100086 run:5 speedup:0.5375 time_opt:11.3232
+iteration:100086 run:1 speedup:0.7774 time_opt:7.8289
+iteration:100086 run:2 speedup:0.7699 time_opt:7.8616
+iteration:100086 run:3 speedup:0.7866 time_opt:7.8502
+iteration:100086 run:4 speedup:0.7610 time_opt:7.9187
+iteration:100086 run:5 speedup:0.7744 time_opt:7.8105
+3187: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5220 time_opt:11.6200
+iteration:100086 run:2 speedup:0.5269 time_opt:11.4475
+iteration:100086 run:3 speedup:0.5289 time_opt:11.7029
+iteration:100086 run:4 speedup:0.5288 time_opt:11.7246
+iteration:100086 run:5 speedup:0.5469 time_opt:11.6926
+iteration:100086 run:1 speedup:0.9969 time_opt:6.0544
+iteration:100086 run:2 speedup:1.0054 time_opt:6.0527
+iteration:100086 run:3 speedup:0.9859 time_opt:6.1997
+iteration:100086 run:4 speedup:0.9855 time_opt:6.1990
+iteration:100086 run:5 speedup:0.9838 time_opt:6.1591
+3380: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5233 time_opt:11.6039
+iteration:100086 run:2 speedup:0.5237 time_opt:11.7478
+iteration:100086 run:3 speedup:0.5277 time_opt:11.5259
+iteration:100086 run:4 speedup:0.5294 time_opt:11.5052
+iteration:100086 run:5 speedup:0.5319 time_opt:11.5618
+iteration:100086 run:1 speedup:0.6497 time_opt:9.3911
+iteration:100086 run:2 speedup:0.6368 time_opt:9.5257
+iteration:100086 run:3 speedup:0.6468 time_opt:9.3413
+iteration:100086 run:4 speedup:0.6353 time_opt:9.7572
+iteration:100086 run:5 speedup:0.6447 time_opt:9.6042
+3590: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5427 time_opt:11.1737
+iteration:100086 run:2 speedup:0.5410 time_opt:11.1595
+iteration:100086 run:3 speedup:0.5452 time_opt:11.1061
+iteration:100086 run:4 speedup:0.5401 time_opt:11.1781
+iteration:100086 run:5 speedup:0.5414 time_opt:11.1295
+3714: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5180 time_opt:11.6280
+iteration:100086 run:2 speedup:0.5142 time_opt:11.7196
+iteration:100086 run:3 speedup:0.5219 time_opt:11.5445
+iteration:100086 run:4 speedup:0.5140 time_opt:11.7575
+iteration:100086 run:5 speedup:0.5181 time_opt:11.6295
+iteration:100086 run:1 speedup:0.9991 time_opt:6.0358
+iteration:100086 run:2 speedup:1.0163 time_opt:6.1025
+iteration:100086 run:3 speedup:0.9966 time_opt:6.2077
+iteration:100086 run:4 speedup:0.9984 time_opt:6.1970
+iteration:100086 run:5 speedup:0.9984 time_opt:6.2025
+3906: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5293 time_opt:11.4110
+iteration:100086 run:2 speedup:0.5324 time_opt:11.3074
+iteration:100086 run:3 speedup:0.5182 time_opt:11.7434
+iteration:100086 run:4 speedup:0.5116 time_opt:11.8114
+iteration:100086 run:5 speedup:0.5309 time_opt:11.4090
+4032: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5633 time_opt:10.7567
+iteration:100086 run:2 speedup:0.5588 time_opt:10.9850
+iteration:100086 run:3 speedup:0.5683 time_opt:10.5998
+iteration:100086 run:4 speedup:0.5784 time_opt:10.5791
+iteration:100086 run:5 speedup:0.5480 time_opt:11.0387
+4154: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5201 time_opt:11.9061
+iteration:100086 run:2 speedup:0.5110 time_opt:11.9096
+iteration:100086 run:3 speedup:0.5202 time_opt:11.6258
+iteration:100086 run:4 speedup:0.5013 time_opt:12.0256
+iteration:100086 run:5 speedup:0.5192 time_opt:11.5899
+iteration:100086 run:1 speedup:0.8635 time_opt:6.9769
+iteration:100086 run:2 speedup:0.8693 time_opt:6.9492
+iteration:100086 run:3 speedup:0.8615 time_opt:6.9849
+iteration:100086 run:4 speedup:0.8654 time_opt:6.9799
+iteration:100086 run:5 speedup:0.8744 time_opt:6.9647
+4352: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5205 time_opt:11.5545
+iteration:100086 run:2 speedup:0.5291 time_opt:11.3825
+iteration:100086 run:3 speedup:0.5211 time_opt:11.5660
+iteration:100086 run:4 speedup:0.5047 time_opt:12.0422
+iteration:100086 run:5 speedup:0.5287 time_opt:11.7398
+4478: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5110 time_opt:11.7950
+iteration:100086 run:2 speedup:0.5090 time_opt:11.8508
+iteration:100086 run:3 speedup:0.5096 time_opt:11.8344
+iteration:100086 run:4 speedup:0.5092 time_opt:11.8241
+iteration:100086 run:5 speedup:0.5171 time_opt:11.8339
+iteration:100086 run:1 speedup:0.9967 time_opt:6.1158
+iteration:100086 run:2 speedup:0.9824 time_opt:6.1748
+iteration:100086 run:3 speedup:1.0003 time_opt:6.0404
+iteration:100086 run:4 speedup:0.9968 time_opt:6.0624
+iteration:100086 run:5 speedup:1.0004 time_opt:6.0786
+4671: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5136 time_opt:11.7650
+iteration:100086 run:2 speedup:0.5234 time_opt:11.7194
+iteration:100086 run:3 speedup:0.5147 time_opt:12.0045
+iteration:100086 run:4 speedup:0.5194 time_opt:11.9260
+iteration:100086 run:5 speedup:0.5181 time_opt:11.9519
+4798: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+iteration:100086 run:1 speedup:0.5225 time_opt:11.5338
+iteration:100086 run:2 speedup:0.5220 time_opt:11.5328
+iteration:100086 run:3 speedup:0.5233 time_opt:11.5113
+iteration:100086 run:4 speedup:0.5037 time_opt:11.9457
+iteration:100086 run:5 speedup:0.5046 time_opt:11.9363
+4925: best_seq 1.0029591450444968, best_per [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+4925: best 1.0029591450444968, cur-best-seq [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 1]
+4925: cur-best 1.0029591450444968, cur-best-seq [1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0]
+iteration:1000086 run:1 speedup:0.9988 time_opt:6.0434
+iteration:1000086 run:2 speedup:1.0012 time_opt:6.0499
+iteration:1000086 run:3 speedup:1.0106 time_opt:6.0454
+iteration:1000086 run:4 speedup:1.0009 time_opt:6.0372
+iteration:1000086 run:5 speedup:0.9885 time_opt:6.1027
+4991: cur-best 1.0029591450444968, cur-best-seq [1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0]
+iteration:1000086 run:1 speedup:0.9888 time_opt:6.1017
+iteration:1000086 run:2 speedup:1.0038 time_opt:6.0160
+iteration:1000086 run:3 speedup:0.9993 time_opt:6.0405
+iteration:1000086 run:4 speedup:1.0070 time_opt:6.0268
+iteration:1000086 run:5 speedup:0.9977 time_opt:6.0361
+5056: cur-best 1.0029591450444968, cur-best-seq [0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0]
+iteration:1000086 run:1 speedup:0.9913 time_opt:6.2558
+iteration:1000086 run:2 speedup:0.9865 time_opt:6.2879
+iteration:1000086 run:3 speedup:0.9851 time_opt:6.2838
+iteration:1000086 run:4 speedup:0.9588 time_opt:6.2808
+iteration:1000086 run:5 speedup:0.9853 time_opt:6.1221
+5123: cur-best 1.0029591450444968, cur-best-seq [0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1]
+iteration:1000086 run:1 speedup:1.0072 time_opt:6.0213
+iteration:1000086 run:2 speedup:1.0260 time_opt:6.1048
+iteration:1000086 run:3 speedup:1.0044 time_opt:6.0782
+iteration:1000086 run:4 speedup:1.0063 time_opt:6.0189
+iteration:1000086 run:5 speedup:1.0004 time_opt:6.0466
+5188: cur-best 1.0063154917604689, cur-best-seq [1, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1]
+iteration:1000086 run:1 speedup:0.9962 time_opt:6.0892
+iteration:1000086 run:2 speedup:0.9979 time_opt:6.0526
+iteration:1000086 run:3 speedup:1.0010 time_opt:6.0370
+iteration:1000086 run:4 speedup:0.9980 time_opt:6.0999
+iteration:1000086 run:5 speedup:0.9946 time_opt:6.1044
+5254: cur-best 1.0063154917604689, cur-best-seq [0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0]
+iteration:1000086 run:1 speedup:1.0036 time_opt:6.0669
+iteration:1000086 run:2 speedup:0.9998 time_opt:6.0477
+iteration:1000086 run:3 speedup:0.9974 time_opt:6.0404
+iteration:1000086 run:4 speedup:0.9971 time_opt:6.0590
+iteration:1000086 run:5 speedup:1.0015 time_opt:6.0408
+5319: cur-best 1.0063154917604689, cur-best-seq [0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1]
+iteration:1000086 run:1 speedup:0.9944 time_opt:6.0551
+iteration:1000086 run:2 speedup:0.9975 time_opt:6.0722
+iteration:1000086 run:3 speedup:1.0065 time_opt:6.0461
+iteration:1000086 run:4 speedup:1.0006 time_opt:6.2117
+iteration:1000086 run:5 speedup:0.9974 time_opt:6.2076
+5385: cur-best 1.0063154917604689, cur-best-seq [1, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1]
+iteration:1000086 run:1 speedup:0.9988 time_opt:6.2049
+iteration:1000086 run:2 speedup:0.9985 time_opt:6.2018
+iteration:1000086 run:3 speedup:0.9833 time_opt:6.1625
+iteration:1000086 run:4 speedup:0.9954 time_opt:6.0784
+iteration:1000086 run:5 speedup:0.9996 time_opt:6.0419
+5452: cur-best 1.0063154917604689, cur-best-seq [1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0]
+iteration:1000086 run:1 speedup:0.9971 time_opt:6.0458
+iteration:1000086 run:2 speedup:0.9991 time_opt:6.0235
+iteration:1000086 run:3 speedup:1.0095 time_opt:6.0278
+iteration:1000086 run:4 speedup:0.9964 time_opt:6.0347
+iteration:1000086 run:5 speedup:0.9997 time_opt:6.0156
+5517: cur-best 1.0063154917604689, cur-best-seq [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1]
+iteration:1000086 run:1 speedup:0.8252 time_opt:7.2865
+iteration:1000086 run:2 speedup:0.8239 time_opt:7.3129
+iteration:1000086 run:3 speedup:0.8274 time_opt:7.2728
+iteration:1000086 run:4 speedup:0.8177 time_opt:7.3677
+iteration:1000086 run:5 speedup:0.8216 time_opt:7.3485
+5589: cur-best 1.0063154917604689, cur-best-seq [0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1]
+iteration:1000086 run:1 speedup:0.9977 time_opt:6.0278
+iteration:1000086 run:2 speedup:1.0079 time_opt:6.0204
+iteration:1000086 run:3 speedup:0.9957 time_opt:6.0799
+iteration:1000086 run:4 speedup:0.9991 time_opt:6.1287
+iteration:1000086 run:5 speedup:0.9915 time_opt:6.0741
+5654: cur-best 1.0063154917604689, cur-best-seq [1, 0, 0, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0]
+iteration:1000086 run:1 speedup:1.0104 time_opt:6.1368
+iteration:1000086 run:2 speedup:0.9955 time_opt:6.2262
+iteration:1000086 run:3 speedup:0.9967 time_opt:6.2127
+iteration:1000086 run:4 speedup:0.9931 time_opt:6.2345
+iteration:1000086 run:5 speedup:0.9693 time_opt:6.2228
+5721: cur-best 1.0063154917604689, cur-best-seq [1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0]
+iteration:1000086 run:1 speedup:1.0156 time_opt:6.0388
+iteration:1000086 run:2 speedup:0.9951 time_opt:6.0631
+iteration:1000086 run:3 speedup:1.0035 time_opt:6.0514
+iteration:1000086 run:4 speedup:0.9990 time_opt:6.0574
+iteration:1000086 run:5 speedup:1.0079 time_opt:6.0231
+5787: cur-best 1.0063154917604689, cur-best-seq [1, 1, 1, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 1, 0]
+iteration:1000086 run:1 speedup:0.9891 time_opt:6.1064
+iteration:1000086 run:2 speedup:1.0081 time_opt:6.0184
+iteration:1000086 run:3 speedup:0.9919 time_opt:6.0640
+iteration:1000086 run:4 speedup:1.0084 time_opt:6.0127
+iteration:1000086 run:5 speedup:0.9979 time_opt:6.0374
+5852: cur-best 1.0063154917604689, cur-best-seq [0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0]
+iteration:1000086 run:1 speedup:0.9989 time_opt:6.0198
+iteration:1000086 run:2 speedup:1.0020 time_opt:6.0151
+iteration:1000086 run:3 speedup:0.9983 time_opt:6.0310
+iteration:1000086 run:4 speedup:1.0044 time_opt:6.0712
+iteration:1000086 run:5 speedup:0.9922 time_opt:6.0874
+5918: cur-best 1.0063154917604689, cur-best-seq [0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1, 0]
+iteration:1000086 run:1 speedup:1.0010 time_opt:6.0453
+iteration:1000086 run:2 speedup:0.9982 time_opt:6.0310
+iteration:1000086 run:3 speedup:0.9978 time_opt:6.0202
+iteration:1000086 run:4 speedup:1.0006 time_opt:6.1950
+iteration:1000086 run:5 speedup:0.9963 time_opt:6.1979
+5984: cur-best 1.0063154917604689, cur-best-seq [1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 1, 0]
+iteration:1000086 run:1 speedup:0.7838 time_opt:7.8874
+iteration:1000086 run:2 speedup:0.7831 time_opt:7.9044
+iteration:1000086 run:3 speedup:0.7718 time_opt:7.8630
+iteration:1000086 run:4 speedup:0.7827 time_opt:7.6908
+iteration:1000086 run:5 speedup:0.7817 time_opt:7.6835
+6058: cur-best 1.0063154917604689, cur-best-seq [0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0]

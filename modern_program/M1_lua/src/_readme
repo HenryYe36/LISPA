@@ -1,0 +1,1 @@
+Lua 5.4.7 interpreter (lua.org, MIT). luac.c removed (second main). Workload: data/bench.lua (deterministic mix of recursion, nbody, string ops, table sort, spectral-norm). Output = checksums.

@@ -1,0 +1,26 @@
+{
+  "benchmark": "cbench_automotive_susan_e",
+  "impactful_flags": [
+    "function(bdce)",
+    "function(dse)",
+    "function(early-cse<memssa>)",
+    "function(gvn)",
+    "function(instcombine)",
+    "function(loop-rotate)",
+    "function(loop-vectorize)",
+    "function(mem2reg)",
+    "function(memcpyopt)",
+    "function(sccp)",
+    "function(sroa)"
+  ],
+  "n_impactful": 11,
+  "rejected_by_validator": [
+    "indvars",
+    "loop-deletion",
+    "loop-unroll"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (automotive_susan_e_4_ZCoT)",
+    "imported": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "benchmark": "polybench_3mm",
+  "impactful_flags": [
+    "function(aggressive-instcombine)",
+    "function(dse)",
+    "function(early-cse<memssa>)",
+    "function(gvn)",
+    "function(instcombine)",
+    "function(loop-rotate)",
+    "function(loop-vectorize)",
+    "function(mem2reg)",
+    "function(memcpyopt)",
+    "function(reassociate)",
+    "function(sccp)",
+    "function(sroa)"
+  ],
+  "n_impactful": 12,
+  "rejected_by_validator": [
+    "indvars"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (3mm_4_ZCoT)",
+    "imported": true
+  }
+}

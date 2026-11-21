@@ -1,0 +1,32 @@
+Step 1:
+Based on the program analysis, the most impactful code structures are loops, function calls, and memory access.
+
+Step 2 & 3:
+For each structure, relevant passes are selected from the expert groupings and cross-checked with their descriptions to ensure significant performance impact. 
+
+Loops:
+- 'loop-unroll': This pass can reduce the overhead of loop control which aligns with the recommendation of loop unrolling for the nested loops in `init_array` and `kernel_covariance`.
+- 'loop-vectorize': According to the analysis, the code seems to be a good candidate for vectorization, given the arithmetic computations inside loops.
+
+Function Calls:
+- The analysis suggests function inlining could be beneficial, however, there is no explicit 'function inlining' pass mentioned in the expert groupings or the manual.
+
+Memory Access:
+- 'mem2reg': This pass promotes memory references to be register references, which can improve cache performance. 
+
+Vectorization:
+- 'slp-vectorizer': The code is a good candidate for vectorization as mentioned in the analysis.
+
+Step 4:
+No additional impactful passes were found outside the expert groupings.
+
+Output:
+
+Most impactful passes for execution speed:
+- {"loop-unroll": "Reduces loop control overhead in `init_array` and `kernel_covariance` functions"},
+- {"loop-vectorize": "Can transform loop iterations to run in parallel, thereby improving performance"},
+- {"mem2reg": "Promotes memory references to register references, improving cache performance"},
+- {"slp-vectorizer": "Can vectorize the arithmetic computations inside loops, thereby improving performance"}
+
+Additional impactful passes found outside expert groups:
+- None

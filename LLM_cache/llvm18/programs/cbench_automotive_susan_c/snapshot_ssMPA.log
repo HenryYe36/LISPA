@@ -1,0 +1,8 @@
+-optimized
+-rotate'
+-cse<memssa>'
+-checking
+-unroll"
+-vectorize"
+-instcombine"
+-vectorizer"

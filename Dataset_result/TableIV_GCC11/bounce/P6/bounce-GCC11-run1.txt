@@ -1,0 +1,94 @@
+[37m
+    	    ____                            
+    	   / __ )____  __  ______  ________
+    	  / __  / __ \/ / / / __ \/ ___/ _ \
+    	 / /_/ / /_/ / /_/ / / / / /__/  __/
+    	/_____/\____/\__,_/_/ /_/\___/\___/
+    
+    [ Bounce: Reliable High-Dimensional Bayesian Optimization     ] 
+    [ Algorithm for Combinatorial and Mixed Spaces ]
+    [0m
+Starting Bounce optimization...
+[bounce] evals=20 t=1391.5s batch_speedup=[1.0506, 1.1188, 0.9409, 0.771, 0.8238, 0.9776, 1.0339, 1.107, 0.9846, 0.7923, 0.9876, 1.0014, 0.8055, 0.7798, 1.0823, 0.7744, 1.1311, 0.8037, 1.0291, 1.1367] best_speedup=1.1367
+[bounce] evals=24 t=1649.2s batch_speedup=[0.9919, 1.1697, 1.1328, 1.1347] best_speedup=1.1697
+✨ Iteration 20 Time 1391.4776191711426: [92mNew incumbent function value -1.170[0m
+🔎 Adjusting trust region by factor 0.004. Remaining budget: 1
+📏 Trust region has length 4.000 and minium l 1.000
+[bounce] evals=28 t=1908.4s batch_speedup=[1.1552, 0.9974, 1.13, 1.076] best_speedup=1.1697
+🚀 Iteration 24 Time 1649.1897766590118: No improvement. Best function value -1.170
+🔎 Adjusting trust region by factor 0.004. Remaining budget: 1
+📏 Trust region has length 0.016 and minium l 1.000
+✂️ Splitting trust region
+[bounce] evals=32 t=2165.9s batch_speedup=[1.1223, 1.1011, 1.0819, 1.1271] best_speedup=1.1697
+🚀 Iteration 28 Time 1908.4409794807434: No improvement. Best function value -1.170
+🔎 Adjusting trust region by factor 0.062. Remaining budget: 3
+📏 Trust region has length 0.500 and minium l 1.000
+✂️ Splitting trust region
+[bounce] evals=36 t=2422.5s batch_speedup=[1.0979, 1.0736, 1.0557, 1.1117] best_speedup=1.1697
+🚀 Iteration 32 Time 2165.9011709690094: No improvement. Best function value -1.170
+🔎 Adjusting trust region by factor 0.157. Remaining budget: 6
+📏 Trust region has length 2.520 and minium l 1.000
+[bounce] evals=40 t=2676.4s batch_speedup=[1.1479, 1.1556, 1.135, 1.1361] best_speedup=1.1697
+🚀 Iteration 36 Time 2422.458126306534: No improvement. Best function value -1.170
+🔎 Adjusting trust region by factor 0.157. Remaining budget: 2
+📏 Trust region has length 0.397 and minium l 1.000
+✂️ Splitting trust region
+[bounce] evals=44 t=2933.5s batch_speedup=[1.1052, 1.0763, 1.1131, 1.1112] best_speedup=1.1697
+🚀 Iteration 40 Time 2676.410328388214: No improvement. Best function value -1.170
+🔎 Adjusting trust region by factor 0.284. Remaining budget: 11
+📏 Trust region has length 9.075 and minium l 1.000
+[bounce] evals=48 t=3192.2s batch_speedup=[1.1028, 1.1316, 1.1421, 1.1291] best_speedup=1.1697
+🚀 Iteration 44 Time 2933.4962079524994: No improvement. Best function value -1.170
+🔎 Adjusting trust region by factor 0.284. Remaining budget: 7
+📏 Trust region has length 2.573 and minium l 1.000
+[bounce] evals=52 t=3455.4s batch_speedup=[1.1276, 1.0666, 1.1079, 1.1523] best_speedup=1.1697
+🚀 Iteration 48 Time 3192.23455286026: No improvement. Best function value -1.170
+🔎 Adjusting trust region by factor 0.284. Remaining budget: 3
+📏 Trust region has length 0.730 and minium l 1.000
+✂️ Splitting trust region
+[bounce] evals=56 t=3716.1s batch_speedup=[1.169, 1.138, 1.1348, 1.1809] best_speedup=1.1809
+✨ Iteration 52 Time 3455.420083999634: [92mNew incumbent function value -1.181[0m
+🔎 Adjusting trust region by factor 0.526. Remaining budget: 23
+📏 Trust region has length 64.000 and minium l 1.000
+[bounce] evals=60 t=3975.1s batch_speedup=[1.1467, 1.1384, 1.1329, 1.2023] best_speedup=1.2023
+✨ Iteration 56 Time 3716.1075150966644: [92mNew incumbent function value -1.202[0m
+🔎 Adjusting trust region by factor 0.417. Remaining budget: 19
+📏 Trust region has length 64.000 and minium l 1.000
+[bounce] evals=64 t=4235.3s batch_speedup=[1.1624, 1.1097, 1.1635, 1.1787] best_speedup=1.2023
+🚀 Iteration 60 Time 3975.10800075531: No improvement. Best function value -1.202
+🔎 Adjusting trust region by factor 0.330. Remaining budget: 15
+📏 Trust region has length 21.112 and minium l 1.000
+[bounce] evals=68 t=4493.2s batch_speedup=[1.1494, 1.123, 1.0908, 1.1933] best_speedup=1.2023
+🚀 Iteration 64 Time 4235.264853239059: No improvement. Best function value -1.202
+🔎 Adjusting trust region by factor 0.330. Remaining budget: 11
+📏 Trust region has length 6.964 and minium l 1.000
+[bounce] evals=72 t=4753.9s batch_speedup=[1.137, 0.9895, 1.066, 1.1452] best_speedup=1.2023
+🚀 Iteration 68 Time 4493.172124147415: No improvement. Best function value -1.202
+🔎 Adjusting trust region by factor 0.330. Remaining budget: 7
+📏 Trust region has length 2.297 and minium l 1.000
+[bounce] evals=76 t=5011.4s batch_speedup=[1.1352, 1.1396, 1.0971, 1.121] best_speedup=1.2023
+🚀 Iteration 72 Time 4753.878937721252: No improvement. Best function value -1.202
+🔎 Adjusting trust region by factor 0.330. Remaining budget: 3
+📏 Trust region has length 0.758 and minium l 1.000
+✂️ Splitting trust region
+[bounce] evals=80 t=5279.0s batch_speedup=[1.2087, 1.1013, 1.1612, 1.0704] best_speedup=1.2087
+✨ Iteration 76 Time 5011.431898117065: [92mNew incumbent function value -1.209[0m
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 45
+📏 Trust region has length 55.522 and minium l 1.000
+[bounce] evals=84 t=5547.9s batch_speedup=[1.0499, 1.1412, 1.1268, 1.0947] best_speedup=1.2087
+🚀 Iteration 80 Time 5278.982047557831: No improvement. Best function value -1.209
+🔎 Adjusting trust region by factor 0.676. Remaining budget: 41
+📏 Trust region has length 37.521 and minium l 1.000
+[bounce] evals=88 t=5819.7s batch_speedup=[1.1156, 1.0919, 1.116, 1.0662] best_speedup=1.2087
+🚀 Iteration 84 Time 5547.946242570877: No improvement. Best function value -1.209
+🔎 Adjusting trust region by factor 0.676. Remaining budget: 37
+📏 Trust region has length 25.356 and minium l 1.000
+[bounce] evals=92 t=6090.6s batch_speedup=[1.114, 1.1104, 1.1237, 1.1439] best_speedup=1.2087
+🚀 Iteration 88 Time 5819.702393054962: No improvement. Best function value -1.209
+🔎 Adjusting trust region by factor 0.676. Remaining budget: 33
+📏 Trust region has length 17.135 and minium l 1.000
+[bounce] evals=96 t=6356.3s batch_speedup=[1.1479, 1.1948, 1.1642, 1.0977] best_speedup=1.2087
+🚀 Iteration 92 Time 6090.616391658783: No improvement. Best function value -1.209
+🔎 Adjusting trust region by factor 0.676. Remaining budget: 29
+📏 Trust region has length 11.580 and minium l 1.000
+Bounce optimization completed.

@@ -1,0 +1,77 @@
+Most impactful flags for execution speed:
+[
+  {"flag": "-floop-vectorize", "reason": "Enables SIMD vectorization of loops, crucial for speeding up the triple-nested loops in both matrix initialization and Cholesky kernel."},
+  {"flag": "-ftree-loop-distribution", "reason": "Distributes loops to expose vectorization and improve cache locality in matrix-matrix multiplication."},
+  {"flag": "-ftree-loop-distribute-patterns", "reason": "Helps split complex loop bodies, aiding further vectorization and unrolling."},
+  {"flag": "-floop-interchange", "reason": "Enables loop interchange, improving cache utilization for row-major arrays during matrix computations."},
+  {"flag": "-faggressive-loop-optimizations", "reason": "Permits the loop optimizer to use language constraints for more aggressive unrolling and peeling, boosting speed in O(n³) loops."},
+  {"flag": "-funroll-loops", "reason": "Aggressively unrolls loops, increasing instruction-level parallelism and reducing loop overhead."},
+  {"flag": "-fversion-loops-for-strides", "reason": "Creates optimized versions of loops for stride-1 accesses, improving vectorization for contiguous memory."},
+  {"flag": "-fmove-loop-invariants", "reason": "Moves invariant computations outside loops, reducing redundant operations in performance-critical nested loops."},
+  {"flag": "-ftree-loop-im", "reason": "Performs loop invariant motion at the SSA-tree level, further optimizing loop bodies."},
+  {"flag": "-fpeel-loops", "reason": "Removes low-iteration loops entirely or peels iterations, reducing overhead for small inner loops."},
+  {"flag": "-funswitch-loops", "reason": "Hoists loop-invariant conditional branches out of loops, simplifying control flow and enabling further optimizations."},
+  {"flag": "-ftree-loop-ivcanon", "reason": "Canonicalizes loop counters for easier analysis and optimization, facilitating vectorization and unrolling."},
+  {"flag": "-ftree-loop-linear", "reason": "Improves data locality and parallelism in nested loops, enhancing speed for O(n³) kernels."},
+  {"flag": "-ftree-loop-optimize", "reason": "General loop optimizations to improve execution efficiency, essential for performance-critical triple-nested loops."},
+  {"flag": "-ftree-slp-vectorize", "reason": "Vectorizes straight-line code, allowing SIMD for innermost computations."},
+  {"flag": "-finline-functions", "reason": "Inlines functions to reduce call overhead, especially for frequently called math operations."},
+  {"flag": "-finline-functions-called-once", "reason": "Eliminates call overhead for local static functions called only once, exposing further optimization opportunities."},
+  {"flag": "-findirect-inlining", "reason": "Enables inlining of indirect calls known at compile time, improving speed in critical math routines."},
+  {"flag": "-fipa-pta", "reason": "Performs interprocedural pointer analysis, improving optimization across function boundaries for array accesses."},
+  {"flag": "-flto", "reason": "Link-time optimization enables cross-file inlining and constant propagation, important for math-heavy code."},
+  {"flag": "-ffast-math", "reason": "Enables aggressive floating-point optimizations, trading some IEEE compliance for speed in matrix operations."},
+  {"flag": "-funsafe-math-optimizations", "reason": "Further relaxes floating-point rules for faster math, suitable for scientific code where absolute accuracy is not critical."},
+  {"flag": "-fassociative-math", "reason": "Allows reordering of floating-point operations, increasing vectorization and parallelism."},
+  {"flag": "-march=native", "reason": "Targets the host CPU, unlocking advanced SIMD instructions for maximum performance."},
+  {"flag": "-mtune=native", "reason": "Tunes instruction scheduling for the host CPU pipeline, improving execution speed."}
+]
+
+Additional impactful flags found outside expert groups (max 3):
+[
+  {"flag": "-floop-block", "reason": "Enables loop blocking, which greatly improves cache locality in matrix-matrix multiplication, directly addressing a major bottleneck."}
+]
+
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-funroll-loops", "reason": "Unrolling inner loops in O(n³) regions reduces overhead and exposes more ILP for vectorization and scheduling."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Explicitly enables vectorization; critical for exploiting SIMD in dense numerical kernels."},
+  {"flag": "-fvect-cost-model=dynamic", "reason": "Lets the compiler make better vectorization choices based on runtime cost, which is important for matrix code with varying access patterns."},
+  {"flag": "-fassociative-math", "reason": "Allows more aggressive reordering of floating-point operations, which enhances SIMD and vectorization in compute-bound code."},
+  {"flag": "-ffast-math", "reason": "Enables aggressive math optimizations, trading strict IEEE compliance for speed in compute-intensive code (acceptable in Cholesky/BLAS-style kernels)."},
+  {"flag": "-funsafe-math-optimizations", "reason": "Further relaxes math rules for more transformations, helping vectorization and speed."},
+  {"flag": "-fno-math-errno", "reason": "Prevents math library calls from setting errno, allowing them to be fully inlined and optimized."},
+  {"flag": "-fno-signed-zeros", "reason": "Simplifies floating-point operations, reducing code complexity and enabling more optimizations."},
+  {"flag": "-ffinite-math-only", "reason": "Assumes no NaNs or infinities, allowing more efficient floating-point code generation."},
+  {"flag": "-fno-trapping-math", "reason": "Removes checks for floating-point traps, further optimizing math-heavy loops."},
+  {"flag": "-fcx-limited-range", "reason": "Improves speed of complex arithmetic, which may be used in BLAS or extended math routines."},
+  {"flag": "-fsingle-precision-constant", "reason": "Promotes use of single-precision constants, reducing computation overhead in inner loops (if single-precision is used)."},
+  {"flag": "-fmove-loop-invariants", "reason": "Hoists invariant computations out of loops, reducing repeated work in critical O(n³) loops."},
+  {"flag": "-ftree-loop-im", "reason": "Performs loop-invariant motion at the SSA tree level, further optimizing inner loops."},
+  {"flag": "-ftree-loop-distribution", "reason": "Splits loops to isolate vectorizable and non-vectorizable code, increasing effectiveness of SIMD and unrolling."},
+  {"flag": "-ftree-loop-distribute-patterns", "reason": "Identifies and splits recognized loop patterns (like matrix multiplies), enabling specialized vectorization and unrolling."},
+  {"flag": "-floop-interchange", "reason": "Enables loop interchange, improving cache locality in matrix-matrix multiplication and decomposition."},
+  {"flag": "-fipa-pta", "reason": "Performs interprocedural pointer analysis, allowing better optimization of array accesses across function calls."},
+  {"flag": "-flto", "reason": "Enables link-time optimization, helping with interprocedural analysis and inlining for hot functions."},
+  {"flag": "-finline-functions", "reason": "Hot function call sites (like SQRT_FUN) are inlined, reducing call overhead and enabling further optimizations."},
+  {"flag": "-fipa-cp", "reason": "Allows propagation of constants across functions, eliminating redundant calculations in loop bodies."},
+  {"flag": "-fgcse-after-reload", "reason": "Eliminates redundant computations after register allocation, which can be common in large unrolled code regions."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Inserts prefetch instructions for loop-based memory accesses, reducing cache miss penalties in large matrix operations."},
+  {"flag": "-fprofile-use", "reason": "Directs the optimizer to use profile data for better unrolling, inlining, and code layout, which is highly effective in compute-bound kernels."},
+  {"flag": "-ftracer", "reason": "Reorders and duplicates blocks along hot paths, reducing branch mispredictions in deeply nested loops."},
+  {"flag": "-fbranch-probabilities", "reason": "Uses runtime branch data to improve prediction and layout, particularly helpful in triangular (j <= i) loop regions."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fdata-sections", "reason": "Places data into separate sections, allowing the linker to improve cache locality—especially useful with large matrices."},
+  {"flag": "-ffunction-sections", "reason": "Places each function in its own section to improve code locality and startup time when used with an optimizing linker."}
+]
+```
+
+**Notes on flag selection:**
+- All main-section flags are either from the expert groupings or directly justified by the analysis/manual (and selected for direct high impact on the Cholesky code structures: nested loops, math, memory access, and function calls).
+- The two additional flags outside groupings are included for their measurable impact on code/data locality, relevant for large dense matrix computations. No third extra flag is needed (none with clear additional benefit for this code).

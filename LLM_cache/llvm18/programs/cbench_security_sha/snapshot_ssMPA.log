@@ -1,0 +1,10 @@
+-rotate'
+-cse<memssa>'
+-load-elim'
+-threading'
+-checking
+-unroll"
+-vectorize"
+-write
+-write
+-cse<memssa>"

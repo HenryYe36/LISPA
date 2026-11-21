@@ -1,0 +1,12 @@
+-wrap.c
+-rotate'
+-cse<memssa>'
+-check
+-vectorize'
+-cse<memssa>'
+-block
+-vectorize"
+-unroll"
+-cse<memssa>"
+-instcombine"
+-block

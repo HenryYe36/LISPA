@@ -1,0 +1,11 @@
+-loops
+-unroll
+-vectorizer
+-cse<memssa>`.
+-vectorize
+-unroll"
+-rotate"
+-vectorizer"
+-combine"
+-cse<memssa>"
+-vectorize"

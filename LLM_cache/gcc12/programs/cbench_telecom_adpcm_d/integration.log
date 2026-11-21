@@ -1,0 +1,72 @@
+Most impactful flags for execution speed:
+[
+  {"flag": "-finline-functions", "reason": "Inlining eliminates call overhead for performance-critical functions like adpcm_decoder in tight loops."},
+  {"flag": "-finline-small-functions", "reason": "Further reduces call overhead for very small functions, exposing more optimization opportunities."},
+  {"flag": "-finline-functions-called-once", "reason": "Ensures that static functions used only once are inlined, minimizing function call overhead."},
+  {"flag": "-funroll-loops", "reason": "Unrolls inner loops, reducing loop control overhead and increasing instruction-level parallelism."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables automatic SIMD vectorization of hot loops, critical for sample-by-sample processing in adpcm routines."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant branches outside loops, reducing branch overhead inside performance-critical loops."},
+  {"flag": "-faggressive-loop-optimizations", "reason": "Enables more aggressive loop transformations, such as unrolling and peeling, for speed in main computational loops."},
+  {"flag": "-ftree-loop-im", "reason": "Moves invariant computations out of loops, cutting redundant work in each iteration."},
+  {"flag": "-fpeel-loops", "reason": "Peels loops with a small constant iteration count, allowing further loop elimination and speedup."},
+  {"flag": "-ftree-loop-distribution", "reason": "Splits complex loops for better cache locality and optimization potential."},
+  {"flag": "-ftree-loop-distribute-patterns", "reason": "Enables distribution of loop patterns, facilitating vectorization and unrolling of critical loops."},
+  {"flag": "-freorder-blocks", "reason": "Reorders basic blocks to improve code locality and branch prediction, reducing stalls in branch-heavy routines."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Partitions hot/cold blocks, improving cache and paging for loops repeatedly called in hot paths."},
+  {"flag": "-fif-conversion", "reason": "Transforms conditional branches into branchless equivalents, reducing branch misprediction in branch-heavy loops."},
+  {"flag": "-fif-conversion2", "reason": "Further branchless conversion for architectures supporting conditional execution, improving pipeline efficiency."},
+  {"flag": "-foptimize-sibling-calls", "reason": "Optimizes tail and sibling recursive calls, minimizing call overhead in function-heavy code."},
+  {"flag": "-fstrict-aliasing", "reason": "Allows aggressive alias analysis, enabling speed optimizations for pointer-heavy memory access patterns."},
+  {"flag": "-flto", "reason": "Link-time optimization allows cross-file inlining and constant propagation, improving hot path performance."},
+  {"flag": "-fprofile-use", "reason": "Profile-guided optimization targets hot execution paths, enhancing critical loop and branch performance."},
+  {"flag": "-fipa-cp-clone", "reason": "Clones functions for constant arguments, enabling more aggressive optimization and inlining in computation kernels."},
+  {"flag": "-fipa-sra", "reason": "Performs scalar replacement for aggregates, reducing memory accesses and improving register allocation in state handling."},
+  {"flag": "-fipa-pure-const", "reason": "Discovers pure/const functions, enabling better inlining and constant folding for computation-heavy routines."},
+  {"flag": "-fcaller-saves", "reason": "Reduces memory accesses by efficiently saving/restoring registers during function calls."},
+  {"flag": "-fomit-frame-pointer", "reason": "Frees up a register and reduces instruction overhead, improving execution speed in tight loops."},
+  {"flag": "-ftree-dce", "reason": "Removes dead code in SSA trees, keeping only the essential instructions in hot loops and functions."},
+  {"flag": "-ftree-dse", "reason": "Eliminates unnecessary stores, minimizing memory traffic in computation-intensive routines."}
+]
+
+Additional impactful flags found outside expert groups (max 3):
+[
+  {"flag": "-fprefetch-loop-arrays", "reason": "Prefetches array data in loops, reducing cache miss penalties and improving throughput in sample-processing loops."},
+  {"flag": "-fassociative-math", "reason": "Allows reordering of arithmetic operations, enabling more aggressive math optimizations for the bit/arithmetic-heavy adpcm routines."}
+]
+
+Most impactful flags for execution speed:
+[
+  {"flag": "-finline-functions", "reason": "Inlining eliminates function call overhead for frequently called functions, especially in the inner loop."},
+  {"flag": "-finline-functions-called-once", "reason": "Ensures one-shot functions, such as adpcm_decoder, are inlined for maximum speed in tight loops."},
+  {"flag": "-funroll-loops", "reason": "Reduces loop control overhead and increases instruction-level parallelism, critical in branch-heavy loops."},
+  {"flag": "-funswitch-loops", "reason": "Moves invariant code out of loops, reducing unnecessary computations in the main processing loop."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables SIMD vectorization, allowing the compiler to exploit data-level parallelism in sample processing."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Improves memory access by prefetching arrays used in loops, reducing cache miss penalties."},
+  {"flag": "-fstrict-aliasing", "reason": "Allows more aggressive optimization of pointer accesses, benefiting pointer-based buffer operations."},
+  {"flag": "-flto", "reason": "Link-time optimization enables whole-program analysis and cross-file inlining."},
+  {"flag": "-fprofile-use", "reason": "Profile-guided optimization targets hot paths for speed improvements in core computation."},
+  {"flag": "-fbranch-probabilities", "reason": "Uses branch profile data to optimize prediction and layout, reducing pipeline stalls from frequent branching."},
+  {"flag": "-fassociative-math", "reason": "Permits re-association of arithmetic operations, enabling further simplification and speedup in math-heavy loops."},
+  {"flag": "-funsafe-math-optimizations", "reason": "Allows floating-point arithmetic optimizations that may violate standards but improve speed; relevant for arithmetic-heavy loops."},
+  {"flag": "-freciprocal-math", "reason": "Replaces division with reciprocal operations, speeding up arithmetic in codec loops."},
+  {"flag": "-ffinite-math-only", "reason": "Assumes no NaNs/infs, enabling faster execution where floating-point correctness is not critical."},
+  {"flag": "-fno-signed-zeros", "reason": "Ignores signedness of zero, simplifying floating-point operations for speed."},
+  {"flag": "-fno-trapping-math", "reason": "Assumes no exceptions from floating-point ops, enabling faster math execution."},
+  {"flag": "-fcx-limited-range", "reason": "Enables optimizations for complex arithmetic, skipping range reduction for speed."},
+  {"flag": "-fsingle-precision-constant", "reason": "Treats floating-point constants as single precision, reducing computation overhead."},
+  {"flag": "-fmove-loop-invariants", "reason": "Hoists invariant computations out of loops, decreasing redundant work in hot inner loops."},
+  {"flag": "-ftree-loop-im", "reason": "Identifies and moves loop-invariant code, improving loop execution speed."},
+  {"flag": "-fmove-loop-stores", "reason": "Moves invariant stores after loops to reduce memory operations inside critical loops."},
+  {"flag": "-freorder-functions", "reason": "Reorders functions in the binary for better cache locality, accelerating function execution."},
+  {"flag": "-ftree-sra", "reason": "Promotes scalar replacement of aggregates, reducing struct copy overhead in the inner loop."},
+  {"flag": "-fgcse-after-reload", "reason": "Eliminates redundant computations after register allocation, improving speed in register-bound code."},
+  {"flag": "-fcprop-registers", "reason": "Propagates register copies to minimize unnecessary register moves, improving tight loop performance."},
+  {"flag": "-frename-registers", "reason": "Avoids false dependencies and improves instruction scheduling, benefiting inner loop throughput."}
+]
+
+Additional impactful flags found outside expert groups (max 3):
+[
+  {"flag": "-fvect-cost-model=dynamic", "reason": "Uses a dynamic cost model for vectorization, allowing the compiler to make better decisions about when to vectorize for speed."},
+  {"flag": "-fprofile-reorder-functions", "reason": "Reorders functions based on profile data for optimal cache locality and faster startup; especially useful in programs with hot functions called in tight loops."},
+  {"flag": "-fpredictive-commoning", "reason": "Reduces redundant computations in loops by predicting and reusing common expressions, directly improving speed in repetitive processing code."}
+]

@@ -1,0 +1,17 @@
+{
+  "benchmark": "polybench_symm",
+  "impactful_flags": [
+    "function(dse)",
+    "function(gvn)",
+    "function(loop-vectorize)",
+    "function(mem2reg)",
+    "function(memcpyopt)",
+    "function(sroa)"
+  ],
+  "n_impactful": 6,
+  "rejected_by_validator": [],
+  "_meta": {
+    "source": "imported from the submission run (symm_4_ZCoT)",
+    "imported": true
+  }
+}

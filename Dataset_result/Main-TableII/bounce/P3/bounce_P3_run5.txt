@@ -1,0 +1,34 @@
+[37m
+    	    ____                            
+    	   / __ )____  __  ______  ________
+    	  / __  / __ \/ / / / __ \/ ___/ _ \
+    	 / /_/ / /_/ / /_/ / / / / /__/  __/
+    	/_____/\____/\__,_/_/ /_/\___/\___/
+    
+    [ Bounce: Reliable High-Dimensional Bayesian Optimization     ] 
+    [ Algorithm for Combinatorial and Mixed Spaces ]
+    [0m
+[bounce-rerun] P3 polybench/cholesky run=5 name=bounce_P3_run5 pid=1 start=2026-11-17 11:28:31 +0000 cpus=[16, 17] torch_threads=2
+[bounce-rerun] -O3 build 0.15s, -O3 run 24.21s; run time limit per execution 243s, build time limit 300s
+[bounce-rerun] flag order of this run (pool shuffled, seed 256042774): ['-floop-parallelize-all', '-ftree-slsr', '-fif-conversion', '-fsplit-wide-types', '-fcx-fortran-rules', '-fif-conversion2', '-fsplit-wide-types-early', '-ftree-fre', '-finline-small-functions', '-ftree-loop-optimize', '-freorder-blocks-and-partition', '-fcprop-registers', '-fselective-scheduling2', '-ftree-ch', '-fhoist-adjacent-loads', '-fira-loop-pressure', '-ftree-ccp', '-fmodulo-sched-allow-regmoves', '-ftree-tail-merge', '-flra-remat', '-fkeep-static-consts', '-fivopts', '-falign-labels', '-fsignaling-nans', '-ftree-scev-cprop', '-fsched-spec-load', '-fstrict-aliasing', '-fcse-follow-jumps', '-ffast-math', '-fsplit-paths', '-fsingle-precision-constant', '-fssa-backprop', '-free', '-falign-loops', '-fdelete-null-pointer-checks', '-ftree-loop-linear', '-fauto-inc-dec', '-fcaller-saves', '-fipa-sra', '-ftree-partial-pre', '-fgcse-lm', '-ftree-copy-prop', '-ftree-bit-ccp', '-fipa-pta', '-fdse', '-fcx-limited-range', '-ftree-loop-if-convert', '-fthread-jumps', '-fsel-sched-pipelining', '-fsplit-ivs-in-unroller', '-fcrossjumping', '-ftree-loop-distribution', '-ffloat-store', '-fearly-inlining', '-fsched-rank-heuristic', '-fsched-spec-load-dangerous', '-fforward-propagate', '-fsched-last-insn-heuristic', '-ftree-forwprop', '-ftree-loop-vectorize', '-faggressive-loop-optimizations', '-ftree-builtin-call-dce', '-ftree-loop-distribute-patterns', '-freorder-blocks', '-fipa-profile', '-fprefetch-loop-arrays', '-ffinite-loops', '-fgcse-sm', '-ftree-dce', '-falign-functions', '-fsched-group-heuristic', '-flive-range-shrinkage', '-frename-registers', '-fisolate-erroneous-paths-dereference', '-ftree-vectorize', '-ftree-reassoc', '-fsched-critical-path-heuristic', '-freschedule-modulo-scheduled-loops', '-fipa-pure-const', '-ftree-loop-im', '-fmerge-constants', '-ftree-phiprop', '-fpeel-loops', '-fselective-scheduling', '-ffinite-math-only', '-frerun-cse-after-loop', '-fsemantic-interposition', '-fexpensive-optimizations', '-fipa-reference', '-fcse-skip-blocks', '-fallow-store-data-races', '-freciprocal-math', '-fschedule-fusion', '-funsafe-math-optimizations', '-fcombine-stack-adjustments', '-fconserve-stack', '-fsched-dep-count-heuristic', '-fsplit-loops', '-floop-strip-mine', '-fkeep-inline-functions', '-fshrink-wrap', '-ftree-pta', '-ftree-switch-conversion', '-fipa-vrp', '-fipa-ra', '-ftree-pre', '-fkeep-static-functions', '-fmodulo-sched', '-fschedule-insns2', '-fgcse-after-reload', '-fdevirtualize', '-fpartial-inlining', '-finline-functions-called-once', '-ftree-loop-ivcanon', '-ftree-ter', '-funswitch-loops', '-fipa-bit-cp', '-fpredictive-commoning', '-ftree-dominator-opts', '-findirect-inlining', '-falign-jumps', '-fipa-stack-alignment', '-fisolate-erroneous-paths-attribute', '-fsel-sched-pipelining-outer-loops', '-fdevirtualize-at-ltrans', '-fschedule-insns', '-fshrink-wrap-separate', '-fgcse', '-fdevirtualize-speculatively', '-fcode-hoisting', '-ftree-vrp', '-ftree-sra', '-floop-interchange', '-floop-unroll-and-jam', '-fmerge-all-constants', '-fipa-modref', '-ffunction-sections', '-fipa-icf', '-flimit-function-alignment', '-fsched-pressure', '-fmove-loop-invariants', '-fgcse-las', '-fipa-cp-clone', '-ftree-dse', '-fssa-phiopt', '-fsched-spec-insn-heuristic', '-freorder-functions', '-fsched2-use-superblocks', '-fdelayed-branch', '-fomit-frame-pointer', '-ftree-sink', '-fdce', '-fipa-reference-addressable', '-funconstrained-commons', '-finline-functions', '-fstdarg-opt', '-fcompare-elim', '-foptimize-sibling-calls', '-fstore-merging', '-fgraphite-identity', '-ftree-coalesce-vars', '-fira-hoist-pressure']
+Updating number of new bins from 2 to 1
+🤖 Bounce will split at most 6 times.
+Parameter type ParameterType.BINARY gets 4/4 bins.
+Total number of bins: 4
+src_dir=/mnt/polybench/P3_cholesky D=162 n_impactful=0 n_init=20 ws_rows=0 initial_bins=4 max_runtime=6100s n_measure=5 vanilla=True
+maximum_number_evaluations_until_input_dim=200
+Starting Bounce optimization...
+[bounce-rerun] evals=20 t=5013.7s batch_speedup=[0.97, 1.2817, 1.2763, 1.2074, 1.2617, 1.1446, 0.7087, 1.2762, 0.6603, 1.2904, 0.7432, 0.7111, 0.734, 0.7138, 0.6918, 0.996, 0.9456, 1.272, 0.7375, 0.7148] best_speedup=1.2904
+[bounce-rerun] evals=24 t=5876.4s batch_speedup=[1.2367, 1.3302, 1.4104, 1.1952] best_speedup=1.4104
+✨ Iteration 20 Time 5013.674769878387: [92mNew incumbent function value -1.410[0m
+🔎 Adjusting trust region by factor 0.004. Remaining budget: 1
+📏 Trust region has length 4.000 and minium l 1.000
+[bounce-rerun] evals=28 t=6816.6s batch_speedup=[0.7433, 1.1259, 1.2931, 0.9519] best_speedup=1.4104
+🚀 Iteration 24 Time 5876.389701604843: No improvement. Best function value -1.410
+🔎 Adjusting trust region by factor 0.004. Remaining budget: 1
+📏 Trust region has length 0.016 and minium l 1.000
+✂️ Splitting trust region
+Bounce optimization completed.
+Results saved to /mnt/ExpBounceLog/bounce_P3_run5.csv and /mnt/ExpBounceLog/bounce_P3_run5.pkl (28 evaluations)
+Total time: 6816.61 seconds
+BASELINE_RUN_COMPLETE name=bounce_P3_run5 evals=28 best_speedup=1.410416 opt_time=6816.6s flag_seed=256042774

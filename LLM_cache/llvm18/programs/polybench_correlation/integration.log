@@ -1,0 +1,37 @@
+Step 1: Most impactful code structures:
+- Nested loops: Found in `init_array` and `kernel_correlation` functions.
+- Memory access patterns: In the nested loops, causing cache misses.
+- Redundant computations: In `kernel_correlation`, involving multiple calculations of the same square root or division.
+
+Step 2: Relevant passes for each structure from the expert groupings:
+- For nested loops: 'loop-rotate', 'indvars','loop-vectorize', 'loop-unroll','loop-deletion'
+- For memory access patterns: 'gvn', 'dse', 'memcpyopt', 'sroa', 'mem2reg'
+- For redundant computations: 'reassociate','sccp', 'correlated-propagation',  'adce', 'constraint-elimination'
+
+Step 3: Cross-checking with the manual for significant performance impact:
+- For nested loops: 'loop-unroll', 'loop-vectorize'
+- For memory access patterns: 'gvn', 'dse', 'mem2reg'
+- For redundant computations: 'reassociate', 'sccp', 'adce'
+
+Step 4: Additional impactful passes from the manual:
+- 'instcombine': Combines instructions to form fewer, simpler instructions, which can help reduce redundant computations.
+
+Output:
+- Most impactful passes for execution speed:
+
+[
+  {"loop-unroll": "Reduces loop control overhead and increases instruction-level parallelism."},
+  {"loop-vectorize": "Transforms loops to operate on packed data types, improving use of SIMD units."},
+  {"gvn": "Eliminates fully and partially redundant instructions, reducing cache misses."},
+  {"dse": "Eliminates redundant stores, reducing cache misses."},
+  {"mem2reg": "Promotes memory references to be register references, reducing cache misses."},
+  {"reassociate": "Reassociates commutative expressions to promote better constant propagation, reducing redundant computations."},
+  {"sccp": "Performs sparse conditional constant propagation and merging, reducing redundant computations."},
+  {"adce": "Aggressively eliminates code, reducing redundant computations."}
+]
+
+- Additional impactful passes found outside expert groups:
+
+[
+  {"instcombine": "Combines instructions to form fewer, simpler instructions, reducing redundant computations."}
+]

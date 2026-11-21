@@ -1,0 +1,21 @@
+{
+  "benchmark": "cbench_security_blowfish_d",
+  "impactful_flags": [
+    "function(gvn)",
+    "function(instcombine)",
+    "function(jump-threading)",
+    "function(loop-rotate)",
+    "function(loop-vectorize)",
+    "function(memcpyopt)",
+    "function(sccp)",
+    "function(slp-vectorizer)"
+  ],
+  "n_impactful": 8,
+  "rejected_by_validator": [
+    "indvars"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (security_blowfish_d_4_ZCoT)",
+    "imported": true
+  }
+}

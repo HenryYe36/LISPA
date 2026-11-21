@@ -1,0 +1,81 @@
+Step 1: Identifying most impactful code structures
+Based on the program analysis, the most impactful structures in the code are loops (especially nested loops), function calls, memory access patterns, and conditional statements.
+
+Step 2 & Step 3: For each structure, select relevant passes from the expert groupings and cross-check with the manual
+
+- Loops: 
+  - 'loop-unroll': Unrolling the loops could potentially increase the execution speed by decreasing the loop overhead.
+  - 'loop-rotate': Rotation of loops could simplify the structure, making subsequent optimizations easier.
+  - 'loop-vectorize': Vectorizing instructions inside basic blocks could improve performance, especially in nested loops.
+  - 'indvars': Simplifying induction variables and computations derived from them could make subsequent transformations more effective.
+
+- Function Calls:
+  - 'inline': Inlining function calls can reduce the overhead associated with these calls, thereby speeding up execution.
+  - 'instcombine': Combining instructions can reduce the number of operations, thereby reducing the execution time.
+
+- Memory Access Patterns:
+  - 'gvn': Global Value Numbering can eliminate redundant load and store instructions, thereby improving memory access efficiency.
+  - 'memcpyopt': Transforming sets of stores into memsets or eliminating memcpy calls can improve memory access efficiency.
+
+- Conditional Statements:
+  - 'jump-threading': By identifying and optimizing distinct threads of control flow, this pass can improve performance of conditional statements.
+  - 'simplifycfg': This pass can improve branch prediction by optimizing the control flow graph.
+
+Step 4: Identifying additional impactful passes in the manual not in expert groupings
+- Additional impactful passes found outside expert groups:
+  - 'sccp': This pass can improve performance by propagating constants and assuming values are constant unless proven otherwise. This can lead to elimination of dead code and simplification of expressions.
+  - 'slp-vectorizer': This pass can improve performance by combining instructions into vector instructions, which can be beneficial for operations inside loops.
+
+Output:
+
+- Most impactful passes for execution speed:
+  [
+    {"passes": "loop-unroll", "reason": "Unrolling the loops could potentially increase the execution speed by decreasing the loop overhead."},
+    {"passes": "loop-rotate", "reason": "Rotation of loops could simplify the structure, making subsequent optimizations easier."},
+    {"passes": "loop-vectorize", "reason": "Vectorizing instructions inside basic blocks could improve performance, especially in nested loops."},
+    {"passes": "indvars", "reason": "Simplifying induction variables and computations derived from them could make subsequent transformations more effective."},
+    {"passes": "inline", "reason": "Inlining function calls can reduce the overhead associated with these calls, thereby speeding up execution."},
+    {"passes": "instcombine", "reason": "Combining instructions can reduce the number of operations, thereby reducing the execution time."},
+    {"passes": "gvn", "reason": "Global Value Numbering can eliminate redundant load and store instructions, thereby improving memory access efficiency."},
+    {"passes": "memcpyopt", "reason": "Transforming sets of stores into memsets or eliminating memcpy calls can improve memory access efficiency."},
+    {"passes": "jump-threading", "reason": "By identifying and optimizing distinct threads of control flow, this pass can improve performance of conditional statements."},
+    {"passes": "simplifycfg", "reason": "This pass can improve branch prediction by optimizing the control flow graph."}
+  ]
+- Additional impactful passes found outside expert groups:
+  [
+    {"passes": "sccp", "reason": "This pass can improve performance by propagating constants and assuming values are constant unless proven otherwise."},
+    {"passes": "slp-vectorizer", "reason": "This pass can improve performance by combining instructions into vector instructions, which can be beneficial for operations inside loops."}
+  ]
+Step 1: Identify the most impactful code structures
+
+Based on the provided program analysis, the most impactful code structures for this specific performance-critical program are loops, function calls, and memory access.
+
+Step 2: For each structure, select relevant passes from the expert groupings above.
+
+- Loops: Relevant passes from the expert groupings include 'loop-rotate', 'indvars', 'loop-vectorize', 'loop-unroll', and 'loop-deletion'.
+- Function calls: Relevant passes from the expert groupings include 'instcombine', 'early-cse<memssa>', 'simplifycfg', 'aggressive-instcombine', 'sccp', 'bdce', and 'div-rem-pairs'.
+- Memory access: Relevant passes from the expert groupings include 'gvn', 'dse', 'memcpyopt', 'sroa', 'mem2reg', and 'loop-load-elim'.
+
+Step 3: Cross-check those passes with their descriptions in the manual and keep only those with significant performance impact according to the analysis.
+
+- For loops: 'loop-unroll' (because it performs a simple loop unroller and works well when loops have been canonicalized by the 'indvars' pass, allowing it to determine the trip counts of loops easily)
+- For function calls: 'instcombine' (because it combines instructions to form fewer, simple instructions and this is where algebraic simplification happens)
+- For memory access: 'gvn' (because this pass performs global value numbering to eliminate fully and partially redundant instructions and it also performs redundant load elimination)
+
+Step 4: If you identify additional impactful passes in the manual not in expert groupings, include them in a separate section.
+
+From the provided optimization flag descriptions, additional impactful passes include 'loop-vectorize' (because this pass can transform the loops to use vector operations, which can significantly improve performance).
+
+Output:
+
+- Most impactful passes for execution speed:
+  [
+    {"passes": "loop-unroll", "reason": "This pass performs a simple loop unroller which can reduce the overhead of the loops."},
+    {"passes": "instcombine", "reason": "This pass combines instructions to form fewer, simple instructions. This can reduce the overhead of function calls."},
+    {"passes": "gvn", "reason": "This pass performs global value numbering to eliminate redundant instructions and it also performs redundant load elimination which can increase memory access speed."},
+  ]
+
+- Additional impactful passes found outside expert groups:
+  [
+    {"passes": "loop-vectorize", "reason": "This pass transforms the loops to use vector operations, which can significantly improve performance."},
+  ]

@@ -1,0 +1,73 @@
+Based on the provided program analysis, the most impactful code structures are loops, function calls, memory access patterns, and control flow conditionals.
+
+Step 1:
+- For bf.c: Loops, Function Calls, Memory Access Patterns, Control Flow
+- For bf_enc.c: Function Calls, Conditional Statements, Unrolled Loops, Conditional Compilation
+- For bf_skey.c: Loops, Function Calls, Memory Access Patterns
+- For bf_cfb64.c: Loops, Function Calls, Memory Access Patterns, Control Flow
+
+Step 2 & 3:
+For Loops:
+- 'loop-unroll': Unrolling loops can reduce the overhead of loop control and increase instruction-level parallelism, which is beneficial for bf.c, bf_skey.c, and bf_cfb64.c.
+- 'loop-vectorize': Vectorizing loops can increase data-level parallelism when the hardware supports it, which can be useful in bf_skey.c.
+
+For Function Calls:
+- 'inline': Inlining function calls can reduce the overhead of function calls which is beneficial for bf.c, bf_enc.c, bf_skey.c, and bf_cfb64.c.
+- 'gvn': This can eliminate redundant load operations reducing the overhead of function calls which is beneficial for bf_enc.c and bf_skey.c.
+
+For Memory Access Patterns:
+- 'mem2reg': This promotes memory references to be register references, reducing the overhead of memory accesses, which is beneficial for bf.c, bf_skey.c, and bf_cfb64.c.
+- 'memcpyopt': This eliminates memcpy calls, which is beneficial for bf.c.
+
+For Control Flow:
+- 'simplifycfg': This simplifies the control flow graph, reducing the overhead caused by branch misprediction, which is beneficial for bf.c and bf_cfb64.c.
+- 'jump-threading': This optimizes branch prediction efficiency which is beneficial for bf_cfb64.c.
+
+Step 4:
+No additional impactful passes identified outside expert groups.
+
+Output:
+- Most impactful passes for execution speed:
+  [
+    {"pass": "loop-unroll", "reason": "Reduces the overhead of loop control and increases instruction-level parallelism."},
+    {"pass": "loop-vectorize", "reason": "Increases data-level parallelism when the hardware supports it."},
+    {"pass": "inline", "reason": "Reduces the overhead of function calls."},
+    {"pass": "gvn", "reason": "Eliminates redundant load operations, reducing the overhead of function calls."},
+    {"pass": "mem2reg", "reason": "Promotes memory references to be register references, reducing the overhead of memory accesses."},
+    {"pass": "memcpyopt", "reason": "Eliminates memcpy calls."},
+    {"pass": "simplifycfg", "reason": "Simplifies the control flow graph, reducing the overhead caused by branch misprediction."},
+    {"pass": "jump-threading", "reason": "Optimizes branch prediction efficiency."}
+  ]
+- Additional impactful passes found outside expert groups: []
+Step 1: Identifying impactful code structures based on the provided program analysis:
+- Loops: All three programs contain loops, which can be computationally intensive and can significantly impact the speed of the program.
+- Function calls: The functions `BF_encrypt` and `BF_ecb_encrypt` are used extensively in all three programs. These function calls can add overhead and slow down the execution of the program.
+- Memory access patterns: The programs make frequent reads and writes to memory. Efficient memory access can significantly improve the speed of a program.
+- Control flow: The programs contain control flow structures such as if-else statements, which can affect the prediction accuracy of the branch predictor in modern processors, impacting execution speed.
+
+Step 2: For each structure, selecting relevant passes from the expert groupings:
+- Loops: 'loop-rotate', 'indvars','loop-vectorize', 'loop-unroll','loop-deletion'
+- Function calls: 'inline' pass from function_passes can be used to eliminate the overhead of function calls.
+- Memory access patterns: 'gvn', 'dse', 'memcpyopt', 'sroa', 'mem2reg'
+- Control flow: 'jump-threading', 'tailcallelim', 'break-crit-edges'
+
+Step 3: Cross-checking these passes with their descriptions in the manual:
+- Most impactful passes for execution speed:
+  [
+    {"loop-rotate": "It simplifies other loop optimizations."},
+    {"indvars": "It simplifies induction variables for subsequent analysis and transformation."},
+    {"loop-vectorize": "It combines instructions to form vector instructions, which can increase performance."},
+    {"loop-unroll": "It reduces loop overhead by unrolling loops."},
+    {"loop-deletion": "It removes unnecessary loops, reducing computational overhead."},
+    {"inline": "It eliminates the overhead of function calls by replacing calls with the function's body."},
+    {"gvn": "It eliminates redundant instructions, reducing computational overhead."},
+    {"dse": "It eliminates redundant store operations, reducing computational overhead."},
+    {"memcpyopt": "It eliminates redundant memcpy calls, reducing computational overhead."},
+    {"sroa": "It optimizes memory usage by breaking up aggregate types into individual types."},
+    {"mem2reg": "It reduces memory access overhead by promoting memory references to register references."},
+    {"jump-threading": "It optimizes control flow by finding distinct threads of control flow."},
+    {"tailcallelim": "It moves instructions to successor blocks, so they aren’t executed on paths where their results aren’t needed."},
+    {"break-crit-edges": "It breaks critical edges in the CFG, potentially improving control flow."}
+  ]
+
+Step 4: No additional impactful passes were found outside expert groups.

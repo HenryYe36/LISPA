@@ -1,0 +1,25 @@
+{
+  "benchmark": "cbench_office_rsynth",
+  "impactful_flags": [
+    "function(dse)",
+    "function(gvn)",
+    "function(instcombine)",
+    "function(jump-threading)",
+    "function(loop-vectorize)",
+    "function(mem2reg)",
+    "function(sink)",
+    "function(speculative-execution)",
+    "function(sroa)",
+    "function(tailcallelim)"
+  ],
+  "n_impactful": 10,
+  "rejected_by_validator": [
+    "loop-deletion",
+    "loop-unroll",
+    "simplifycfg"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (office_rsynth_4_ZCoT)",
+    "imported": true
+  }
+}

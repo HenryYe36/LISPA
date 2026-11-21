@@ -1,0 +1,78 @@
+Most impactful flags for execution speed:
+[
+  {"flag": "-floop-vectorize", "reason": "Loops dominate runtime and this flag enables SIMD vectorization for the 3D stencil updates."},
+  {"flag": "-funroll-loops", "reason": "Unrolling the innermost loops increases instruction-level parallelism and helps vectorization."},
+  {"flag": "-ftree-loop-im", "reason": "Moves loop-invariant computations outside of loops, reducing redundant arithmetic in the hot kernel."},
+  {"flag": "-ftree-loop-linear", "reason": "Optimizes loop nests for improved data locality and parallelism, critical for cache-bound 3D loops."},
+  {"flag": "-ftree-loop-optimize", "reason": "General loop optimizations improve execution efficiency of deeply nested loops."},
+  {"flag": "-faggressive-loop-optimizations", "reason": "Enables aggressive loop transformations (unrolling, peeling) based on language-level constraints."},
+  {"flag": "-falign-loops", "reason": "Ensures loop alignment for better instruction fetch and cache utilization, benefiting hot loop execution."},
+  {"flag": "-fversion-loops-for-strides", "reason": "Generates optimized loop versions for stride-1 accesses, maximizing vectorization and memory throughput."},
+  {"flag": "-fsplit-loops", "reason": "Splits loops with uniform conditions to enable better optimization and vectorization."},
+  {"flag": "-fpeel-loops", "reason": "Peels loops with small constant iterations, reducing overhead and exposing further optimization opportunities."},
+  {"flag": "-ftree-loop-distribution", "reason": "Distributes large loop bodies to improve cache performance and enable vectorization/parallelization."},
+  {"flag": "-ftree-loop-distribute-patterns", "reason": "Identifies and distributes loop patterns for improved vectorization and unrolling."},
+  {"flag": "-fmove-loop-invariants", "reason": "RTL-level loop invariant motion further reduces redundant calculations in inner loops."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop invariant branches outside loops, simplifying control flow and enabling better optimization."},
+  {"flag": "-floop-strip-mine", "reason": "Enables loop nest transformations for improved locality and parallelism, useful for large 3D arrays."},
+  {"flag": "-floop-unroll-and-jam", "reason": "Unrolls and fuses loop nests, increasing ILP and improving cache utilization."},
+  {"flag": "-finline-functions", "reason": "Inlines functions to reduce call overhead and expose further optimization in the kernel."},
+  {"flag": "-finline-small-functions", "reason": "Inlines small functions, reducing call overhead and aiding vectorization opportunities."},
+  {"flag": "-finline-functions-called-once", "reason": "Eliminates call overhead for static functions called only once, allowing more aggressive optimization."},
+  {"flag": "-flto", "reason": "Enables link-time optimization, allowing whole-program analysis for improved inlining and constant propagation."},
+  {"flag": "-ffast-math", "reason": "Allows reassociation and elimination of redundant floating-point operations, reducing arithmetic cost."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Enables software prefetching in loop arrays, mitigating memory latency for large working sets."},
+  {"flag": "-fstrict-aliasing", "reason": "Allows the compiler to assume strict aliasing, improving type-based alias analysis for better optimization."},
+  {"flag": "-falign-functions", "reason": "Aligns function entry points for better instruction fetch and cache utilization."},
+  {"flag": "-foptimize-strlen", "reason": "Optimizes standard string functions, though not critical for this kernel, it can improve speed in the full benchmark."},
+  {"flag": "-ftree-slp-vectorize", "reason": "Enables vectorization of straight-line code, supplementing loop vectorization in the kernel."}
+]
+
+Additional impactful flags found outside expert groups (max 3):
+[
+  {"flag": "-march=native", "reason": "Enables all SIMD and CPU-specific instructions available on the host, maximizing vectorization and throughput for the 3D stencil."},
+  {"flag": "-fopenmp", "reason": "Activates OpenMP multithreading support, allowing parallel execution across spatial loops for significant speedup on multicore systems."}
+]
+
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables SIMD vectorization of the innermost loops, crucial for exploiting the regular, large, floating-point loop nests of the stencil."},
+  {"flag": "-funroll-loops", "reason": "Unrolls loops with known bounds, increasing ILP and aiding vectorization in the main 3D loop nests."},
+  {"flag": "-ftree-loop-im", "reason": "Hoists loop-invariant computations to reduce redundant work inside the deeply nested loops."},
+  {"flag": "-ftree-loop-optimize", "reason": "Enables a collection of loop optimizations that target redundant computation removal and canonicalization."},
+  {"flag": "-fmove-loop-invariants", "reason": "Moves invariant expressions out of inner loop bodies for reduced instruction count."},
+  {"flag": "-ftree-loop-ivcanon", "reason": "Canonicalizes induction variables, making further loop optimizations and vectorization more effective."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant conditionals out of loops, reducing branches inside hot loops (minor for this code, but sometimes helps with compiler heuristics)."},
+  {"flag": "-ftree-vectorize", "reason": "Explicitly triggers GCC's vectorization pass, which is critical for this regular floating-point kernel."},
+  {"flag": "-falign-loops", "reason": "Aligns loop headers to cache-line boundaries, improving prefetching and reducing branch mispredictions in large loop nests."},
+  {"flag": "-falign-functions", "reason": "Aligns function entry points to cache lines, reducing instruction fetch stalls in the main compute kernel."},
+  {"flag": "-finline-functions", "reason": "Ensures any trivial wrapper or math functions are inlined, lowering call overhead even if minimal in this code."},
+  {"flag": "-ffast-math", "reason": "Allows reassociation and contraction of floating-point math, crucial for maximizing speed in regular floating-point stencils."},
+  {"flag": "-fassociative-math", "reason": "Permits more aggressive floating-point transformations, enabling further vectorization and contraction."},
+  {"flag": "-funsafe-math-optimizations", "reason": "Enables non-IEEE-conforming math optimizations, further improving floating-point throughput."},
+  {"flag": "-fno-signed-zeros", "reason": "Removes the need to distinguish signed zero, allowing greater simplification and vectorization."},
+  {"flag": "-ffinite-math-only", "reason": "Assumes no NaN or infinity, enabling more aggressive floating-point optimizations."},
+  {"flag": "-fno-math-errno", "reason": "Prevents setting errno in fast math operations, lowering overhead for math-heavy kernels."},
+  {"flag": "-fcx-limited-range", "reason": "Enables further floating-point optimizations for complex arithmetic, relevant if complex numbers are used or libraries are linked."},
+  {"flag": "-fsingle-precision-constant", "reason": "Reduces precision of floating-point constants when safe, improving throughput if single precision is used."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Emits prefetch instructions for array accesses in loops, which helps hide memory latency in large 3D grids."},
+  {"flag": "-ftree-loop-block", "reason": "Performs loop tiling/blocking to improve cache reuse in large stencil loops (especially if code is manually tiled)."},
+  {"flag": "-fmove-loop-stores", "reason": "Moves invariant stores out of loops, reducing memory write traffic when feasible."},
+  {"flag": "-flto", "reason": "Enables link-time optimization, allowing interprocedural optimization and further inlining and vectorization across translation units."},
+  {"flag": "-fvect-cost-model=dynamic", "reason": "Uses a dynamic cost model to decide when to vectorize, improving vectorization decisions in large loop nests."},
+  {"flag": "-fprofile-use", "reason": "Allows profile-guided optimizations to focus on real hot paths, further improving code layout and unrolling for the main kernel."},
+  {"flag": "-fgcse-after-reload", "reason": "Eliminates redundant computations after register allocation, reducing instruction count in register-heavy loops."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fbranch-probabilities", "reason": "If profile data is available, further improves code layout and branch prediction, even if heat-3d has few branches."}
+]
+```
+**Notes:**
+- Flags like `-fprofile-use`, `-flto`, and `-fbranch-probabilities` are especially effective when profile data or LTO is feasible in the build system.
+- The above main list is 26 flags, focusing on memory, loop, vectorization, and floating-point optimizations, which are the top bottlenecks for this kernel.
+- `-fbranch-probabilities` is added from the manual (with clear relevance if PGO is used, even though branches are rare, it improves global code layout).

@@ -1,0 +1,85 @@
+[37m
+    	    ____                            
+    	   / __ )____  __  ______  ________
+    	  / __  / __ \/ / / / __ \/ ___/ _ \
+    	 / /_/ / /_/ / /_/ / / / / /__/  __/
+    	/_____/\____/\__,_/_/ /_/\___/\___/
+    
+    [ Bounce: Reliable High-Dimensional Bayesian Optimization     ] 
+    [ Algorithm for Combinatorial and Mixed Spaces ]
+    [0m
+[bounce-rerun] C19 cbench/consumer_mad run=4 name=bounce_C19_run4 pid=1 start=2026-11-17 09:43:26 +0000 cpus=[8, 9] torch_threads=2
+[bounce-rerun] -O3 build 4.20s, -O3 run 4.15s; run time limit per execution 60s, build time limit 300s
+[bounce-rerun] flag order of this run (pool shuffled, seed 3345035129): ['-foptimize-sibling-calls', '-fipa-icf', '-fkeep-static-functions', '-fforward-propagate', '-fssa-phiopt', '-faggressive-loop-optimizations', '-ftree-reassoc', '-fcombine-stack-adjustments', '-fisolate-erroneous-paths-attribute', '-fsemantic-interposition', '-fipa-modref', '-frename-registers', '-floop-strip-mine', '-fmodulo-sched-allow-regmoves', '-ftree-ch', '-fsched-rank-heuristic', '-ftree-forwprop', '-fisolate-erroneous-paths-dereference', '-fsched-critical-path-heuristic', '-ftree-bit-ccp', '-ftree-copy-prop', '-ftree-sink', '-ftree-tail-merge', '-fexpensive-optimizations', '-fdelayed-branch', '-ftree-loop-distribute-patterns', '-fcrossjumping', '-fssa-backprop', '-ftree-slsr', '-findirect-inlining', '-fgcse', '-ftree-loop-ivcanon', '-fthread-jumps', '-ftree-vrp', '-fsched-dep-count-heuristic', '-ftree-pre', '-ftree-fre', '-fmodulo-sched', '-floop-parallelize-all', '-fipa-profile', '-falign-labels', '-fauto-inc-dec', '-finline-functions-called-once', '-ftree-loop-optimize', '-fsched-last-insn-heuristic', '-fcse-skip-blocks', '-funswitch-loops', '-ftree-dce', '-ftree-loop-if-convert', '-fira-hoist-pressure', '-ftree-builtin-call-dce', '-fpeel-loops', '-fgcse-after-reload', '-fprefetch-loop-arrays', '-fcx-limited-range', '-ffunction-sections', '-ffinite-math-only', '-fgcse-las', '-fstdarg-opt', '-fpartial-inlining', '-ftree-loop-distribution', '-fschedule-fusion', '-falign-functions', '-fcprop-registers', '-fhoist-adjacent-loads', '-fselective-scheduling2', '-fsplit-wide-types', '-fif-conversion2', '-fsplit-wide-types-early', '-ftree-partial-pre', '-fdelete-null-pointer-checks', '-fsignaling-nans', '-fshrink-wrap-separate', '-fsplit-loops', '-fcompare-elim', '-fipa-reference', '-finline-small-functions', '-fsched-spec-load-dangerous', '-ftree-pta', '-fcse-follow-jumps', '-fipa-vrp', '-fearly-inlining', '-freciprocal-math', '-fdce', '-ftree-dse', '-ftree-loop-vectorize', '-fgraphite-identity', '-floop-unroll-and-jam', '-ftree-scev-cprop', '-fstrict-aliasing', '-fipa-sra', '-fshrink-wrap', '-fschedule-insns2', '-ftree-ccp', '-fselective-scheduling', '-fcaller-saves', '-fdevirtualize-at-ltrans', '-fschedule-insns', '-frerun-cse-after-loop', '-fsplit-paths', '-fipa-pta', '-freschedule-modulo-scheduled-loops', '-ftree-ter', '-falign-jumps', '-ftree-phiprop', '-floop-interchange', '-fipa-stack-alignment', '-freorder-functions', '-fmove-loop-invariants', '-freorder-blocks-and-partition', '-fsched-spec-load', '-fkeep-static-consts', '-fira-loop-pressure', '-finline-functions', '-ftree-vectorize', '-fsplit-ivs-in-unroller', '-fipa-ra', '-fconserve-stack', '-ffloat-store', '-fsel-sched-pipelining', '-funsafe-math-optimizations', '-ftree-loop-linear', '-fmerge-constants', '-fdevirtualize', '-fmerge-all-constants', '-flra-remat', '-fsingle-precision-constant', '-fsched-spec-insn-heuristic', '-fgcse-sm', '-ftree-coalesce-vars', '-fipa-reference-addressable', '-flimit-function-alignment', '-ftree-loop-im', '-fgcse-lm', '-fdevirtualize-speculatively', '-fsched2-use-superblocks', '-fstore-merging', '-fpredictive-commoning', '-falign-loops', '-fsched-pressure', '-fdse', '-fcode-hoisting', '-ftree-dominator-opts', '-fsched-group-heuristic', '-free', '-ffast-math', '-freorder-blocks', '-fif-conversion', '-fomit-frame-pointer', '-ftree-sra', '-ftree-switch-conversion', '-fipa-pure-const', '-fallow-store-data-races', '-fipa-cp-clone', '-flive-range-shrinkage', '-fcx-fortran-rules', '-fipa-bit-cp', '-fsel-sched-pipelining-outer-loops', '-ffinite-loops', '-funconstrained-commons', '-fivopts', '-fkeep-inline-functions']
+Updating number of new bins from 2 to 1
+🤖 Bounce will split at most 6 times.
+Parameter type ParameterType.BINARY gets 4/4 bins.
+Total number of bins: 4
+src_dir=/mnt/cbench/C19_consumer_mad/src D=162 n_impactful=0 n_init=20 ws_rows=0 initial_bins=4 max_runtime=6100s n_measure=5 vanilla=True
+maximum_number_evaluations_until_input_dim=200
+Starting Bounce optimization...
+[bounce-rerun] evals=20 t=1600.4s batch_speedup=[1.0054, 0.9756, 0.8894, 1.0077, 0.9081, 0.9956, 0.885, 0.9017, 1.0059, 1.0067, 1.008, 0.9958, 0.8891, 0.8897, 0.926, 0.922, 0.884, 0.8842, 0.8869, 0.9255] best_speedup=1.0080
+[bounce-rerun] evals=24 t=1928.2s batch_speedup=[0.9677, 0.9695, 0.9508, 0.9947] best_speedup=1.0080
+🚀 Iteration 20 Time 1600.4076719284058: No improvement. Best function value -1.008
+🔎 Adjusting trust region by factor 0.004. Remaining budget: 1
+📏 Trust region has length 0.016 and minium l 1.000
+✂️ Splitting trust region
+[bounce-rerun] evals=28 t=2250.2s batch_speedup=[0.9779, 1.0284, 1.0074, 0.982] best_speedup=1.0284
+✨ Iteration 24 Time 1928.2071764469147: [92mNew incumbent function value -1.028[0m
+🔎 Adjusting trust region by factor 0.062. Remaining budget: 3
+📏 Trust region has length 8.000 and minium l 1.000
+[bounce-rerun] evals=32 t=2577.5s batch_speedup=[0.9642, 0.9615, 1.0329, 1.0362] best_speedup=1.0362
+✨ Iteration 28 Time 2250.19433927536: [92mNew incumbent function value -1.036[0m
+🔎 Adjusting trust region by factor 0.000. Remaining budget: 1
+📏 Trust region has length 8.000 and minium l 1.000
+[bounce-rerun] evals=36 t=2903.2s batch_speedup=[1.0207, 0.9282, 1.0256, 1.0343] best_speedup=1.0362
+🚀 Iteration 32 Time 2577.4954810142517: No improvement. Best function value -1.036
+🔎 Adjusting trust region by factor 0.000. Remaining budget: 1
+📏 Trust region has length 0.002 and minium l 1.000
+✂️ Splitting trust region
+[bounce-rerun] evals=40 t=3230.2s batch_speedup=[1.0331, 1.0397, 1.0285, 1.0241] best_speedup=1.0397
+✨ Iteration 36 Time 2903.215120077133: [92mNew incumbent function value -1.040[0m
+🔎 Adjusting trust region by factor 0.157. Remaining budget: 6
+📏 Trust region has length 16.000 and minium l 1.000
+[bounce-rerun] evals=44 t=3553.7s batch_speedup=[1.0429, 0.9937, 1.0441, 0.9918] best_speedup=1.0441
+✨ Iteration 40 Time 3230.245829820633: [92mNew incumbent function value -1.044[0m
+🔎 Adjusting trust region by factor 0.004. Remaining budget: 2
+📏 Trust region has length 16.000 and minium l 1.000
+[bounce-rerun] evals=48 t=3874.1s batch_speedup=[1.0061, 1.0506, 1.0513, 1.0414] best_speedup=1.0513
+✨ Iteration 44 Time 3553.700833797455: [92mNew incumbent function value -1.051[0m
+🔎 Adjusting trust region by factor 0.000. Remaining budget: 1
+📏 Trust region has length 16.000 and minium l 1.000
+[bounce-rerun] evals=52 t=4195.7s batch_speedup=[1.0654, 1.0429, 1.0447, 1.0397] best_speedup=1.0654
+✨ Iteration 48 Time 3874.150944709778: [92mNew incumbent function value -1.065[0m
+🔎 Adjusting trust region by factor 0.000. Remaining budget: 1
+📏 Trust region has length 16.000 and minium l 1.000
+[bounce-rerun] evals=56 t=4515.4s batch_speedup=[1.0582, 1.0019, 1.054, 1.0532] best_speedup=1.0654
+🚀 Iteration 52 Time 4195.687673091888: No improvement. Best function value -1.065
+🔎 Adjusting trust region by factor 0.000. Remaining budget: 1
+📏 Trust region has length 0.000 and minium l 1.000
+✂️ Splitting trust region
+[bounce-rerun] evals=60 t=4836.4s batch_speedup=[1.0475, 1.0541, 1.06, 1.0612] best_speedup=1.0654
+🚀 Iteration 56 Time 4515.42397403717: No improvement. Best function value -1.065
+🔎 Adjusting trust region by factor 0.284. Remaining budget: 11
+📏 Trust region has length 9.075 and minium l 1.000
+[bounce-rerun] evals=64 t=5159.9s batch_speedup=[1.0434, 1.0645, 1.0656, 1.0461] best_speedup=1.0656
+✨ Iteration 60 Time 4836.436195373535: [92mNew incumbent function value -1.066[0m
+🔎 Adjusting trust region by factor 0.284. Remaining budget: 7
+📏 Trust region has length 2.573 and minium l 1.000
+[bounce-rerun] evals=68 t=5478.9s batch_speedup=[1.058, 1.0543, 1.0624, 1.0647] best_speedup=1.0656
+🚀 Iteration 64 Time 5159.894374132156: No improvement. Best function value -1.066
+🔎 Adjusting trust region by factor 0.284. Remaining budget: 3
+📏 Trust region has length 0.730 and minium l 1.000
+✂️ Splitting trust region
+[bounce-rerun] evals=72 t=5800.6s batch_speedup=[1.0454, 1.0624, 1.0579, 1.062] best_speedup=1.0656
+🚀 Iteration 68 Time 5478.892825126648: No improvement. Best function value -1.066
+🔎 Adjusting trust region by factor 0.526. Remaining budget: 23
+📏 Trust region has length 21.059 and minium l 1.000
+[bounce-rerun] evals=76 t=6120.3s batch_speedup=[1.056, 1.0541, 1.0606, 1.0631] best_speedup=1.0656
+🚀 Iteration 72 Time 5800.611826181412: No improvement. Best function value -1.066
+🔎 Adjusting trust region by factor 0.526. Remaining budget: 19
+📏 Trust region has length 11.087 and minium l 1.000
+Bounce optimization completed.
+Results saved to /mnt/ExpBounceLog/bounce_C19_run4.csv and /mnt/ExpBounceLog/bounce_C19_run4.pkl (76 evaluations)
+Total time: 6120.34 seconds
+BASELINE_RUN_COMPLETE name=bounce_C19_run4 evals=76 best_speedup=1.065579 opt_time=6120.3s flag_seed=3345035129

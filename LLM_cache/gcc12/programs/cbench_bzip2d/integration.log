@@ -1,0 +1,1009 @@
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-faggressive-loop-optimizations", "reason": "Enables more aggressive loop transformations by deriving iteration bounds, which can boost performance in loop-heavy code."},
+  {"flag": "-falign-loops", "reason": "Ensures loops are aligned for better instruction cache and fetch efficiency, which is critical for hot loops."},
+  {"flag": "-floop-interchange", "reason": "Rearranges nested loops to improve cache usage and expose vectorization opportunities, enhancing speed for multidimensional data processing."},
+  {"flag": "-floop-parallelize-all", "reason": "Parallelizes eligible loops, leveraging multicore CPUs for faster execution."},
+  {"flag": "-floop-strip-mine", "reason": "Transforms loops for improved data locality and parallelism, further boosting loop performance."},
+  {"flag": "-floop-unroll-and-jam", "reason": "Unrolls outer loops and fuses resulting inner loops, increasing instruction-level parallelism and cache utilization."},
+  {"flag": "-fmove-loop-invariants", "reason": "Moves computations outside loops where possible, reducing redundant calculations for faster iteration."},
+  {"flag": "-fpeel-loops", "reason": "Splits off loop iterations when profitable, allowing for further simplification and speedup in small loops."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Automatically vectorizes loops, enabling SIMD optimizations for significant speedup in loop-intensive regions."},
+  {"flag": "-ftree-loop-im", "reason": "Performs tree-based loop invariant motion, hoisting computations out of loops to cut per-iteration cost."},
+  {"flag": "-ftree-loop-optimize", "reason": "Enables a suite of general loop optimizations, improving overall loop efficiency."},
+  {"flag": "-freorder-blocks", "reason": "Reorders code blocks to reduce taken branches, improving instruction cache and branch prediction."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Partitions hot/cold blocks for better paging and cache locality, optimizing hot path execution."},
+  {"flag": "-finline-functions", "reason": "Inlines functions to eliminate call overhead and expose further optimization opportunities."},
+  {"flag": "-finline-small-functions", "reason": "Inlines small functions, reducing the overhead of frequent calls in performance-critical code."},
+  {"flag": "-finline-functions-called-once", "reason": "Inlines static functions called only once, removing call overhead and enabling further optimizations."},
+  {"flag": "-fdevirtualize", "reason": "Converts indirect calls to direct calls where possible, reducing call overhead and enabling inlining."},
+  {"flag": "-findirect-inlining", "reason": "Enables inlining of indirect calls known at compile time, further reducing indirect call overhead."},
+  {"flag": "-fipa-cp-clone", "reason": "Clones functions for constant arguments, enabling aggressive specialization and speedup."},
+  {"flag": "-fipa-icf", "reason": "Folds identical functions and variables, reducing code size and improving cache usage."},
+  {"flag": "-fipa-modref", "reason": "Tracks function side effects for better interprocedural optimization, improving speed."},
+  {"flag": "-fipa-pure-const", "reason": "Identifies pure/const functions, enabling advanced optimizations like inlining and constant folding."},
+  {"flag": "-fipa-sra", "reason": "Performs scalar replacement of aggregates across functions, reducing memory access overhead."},
+  {"flag": "-ftree-sra", "reason": "Replaces structure references with scalars within functions, improving register allocation and reducing memory accesses."},
+  {"flag": "-fmerge-all-constants", "reason": "Merges identical constants into read-only memory, improving cache usage and startup cost."},
+  {"flag": "-flto", "reason": "Enables link-time optimization, permitting cross-file inlining and data optimization for maximum speed."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fdata-sections", "reason": "Places each data object in its own section, enabling linker garbage collection of unused data, reducing binary size and improving cache usage for hot data."},
+  {"flag": "-ffunction-sections", "reason": "Places each function in its own section, allowing removal of unused code at link time for better locality and smaller binaries."},
+  {"flag": "-fno-common", "reason": "Prevents uninitialized globals from being placed in the common section, reducing symbol duplication and potential runtime overhead."}
+]
+```
+
+**Selection notes:**  
+- The main list is drawn strictly from the expert groupings, focusing on loop and function optimizations as compress.c is likely computation- and loop-heavy, with further focus on interprocedural and data optimizations that impact execution speed.
+- The "additional" section includes impactful data and code sectioning flags, as well as `-fno-common`, which directly addresses static/global data efficiency in object layout and linking (per the analysis of randtable.c and standard linker practices).  
+- No floating-point or string-specific flags are included, as these are not identified as critical in the given program analysis.  
+- Flags are prioritized by expected runtime impact, especially for CPU/cache-bound workloads.  
+- No more than 26 flags in the main section; all are justified for compress/coding-intensive code.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-faggressive-loop-optimizations", "reason": "Derives tighter loop bounds, enabling more aggressive unrolling and transformations for critical inner loops."},
+  {"flag": "-falign-loops", "reason": "Aligns hot loops to cache boundaries, improving instruction fetch efficiency in loop-heavy code."},
+  {"flag": "-fpeel-loops", "reason": "Peels small iteration-count loops, reducing loop overhead in the generic and fast paths."},
+  {"flag": "-funswitch-loops", "reason": "Moves invariant conditionals out of loops, reducing unpredictable branching in critical inner loops."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables SIMD vectorization of array-heavy loops for cost summing and MTF operations."},
+  {"flag": "-ftree-slp-vectorize", "reason": "Vectorizes straight-line code, complementing loop vectorization for array operations."},
+  {"flag": "-ftree-loop-optimize", "reason": "Performs general loop optimizations to improve loop execution efficiency."},
+  {"flag": "-ftree-loop-im", "reason": "Hoists loop-invariant code out of inner loops, reducing redundant calculations."},
+  {"flag": "-funroll-loops", "reason": "Explicitly unrolls loops to match the program's manual unrolling, increasing ILP and reducing branch overhead."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Prefetches array data in loops to reduce cache miss penalties, especially in large buffer scans."},
+  {"flag": "-freorder-blocks", "reason": "Reorders basic blocks to improve branch prediction and code locality, critical for frequently-executed code."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Separates hot/cold code, improving paging and cache utilization for large, unrolled code."},
+  {"flag": "-finline-functions", "reason": "Aggressively inlines hot-path functions to eliminate call overhead (e.g., bsW, small helpers)."},
+  {"flag": "-finline-small-functions", "reason": "Ensures small functions are always inlined, further reducing call/return overhead."},
+  {"flag": "-finline-functions-called-once", "reason": "Inlines static functions called only once, optimizing away call sites in critical loops."},
+  {"flag": "-flto", "reason": "Enables cross-file inlining and optimization, maximizing inlining and code layout benefits."},
+  {"flag": "-fdevirtualize", "reason": "Converts virtual to direct calls where possible, reducing call overhead (relevant for possible indirect calls or future extensibility)."},
+  {"flag": "-fipa-cp-clone", "reason": "Clones functions with constant arguments, enabling more aggressive optimization in hot-call scenarios."},
+  {"flag": "-fipa-pure-const", "reason": "Identifies pure/const functions for further optimization, common in utility code in compressors."},
+  {"flag": "-fipa-sra", "reason": "Replaces aggregates with scalars across function boundaries, improving memory access and register allocation."},
+  {"flag": "-fipa-modref", "reason": "Allows better alias analysis across functions, enabling more aggressive optimization of shared buffers."},
+  {"flag": "-fipa-pta", "reason": "Performs interprocedural pointer analysis for more aggressive optimization of pointer-heavy code."},
+  {"flag": "-fipa-profile", "reason": "Optimizes hot/cold paths based on profile data, critical for programs with strong fast/slow path divergence."},
+  {"flag": "-fstrict-aliasing", "reason": "Enables type-based alias analysis, crucial for code with heavy pointer casting and buffer reuse."},
+  {"flag": "-fbranch-probabilities", "reason": "Improves branch prediction using profile data, highly impactful for data-dependent branches in inner loops."},
+  {"flag": "-ftree-dce", "reason": "Removes dead code, reducing unnecessary instructions, which is important in macro-heavy, conditional code."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-march=native", "reason": "Enables all vector and microarchitecture-specific optimizations for the build CPU, maximizing SIMD and instruction selection."},
+  {"flag": "-fprofile-use", "reason": "Uses collected profile data to optimize hot paths and branch decisions, crucial for code with highly data-dependent execution like bzip2."}
+]
+```
+
+**Notes:**
+- All flags in the main list are directly justified by the structures and bottlenecks revealed in the program analysis.  
+- "-march=native" and "-fprofile-use" are included outside the expert groupings as they have a clear, direct, and substantial impact on execution speed for this program, enabling hardware-specific instructions and profile-driven layout/branching decisions.  
+- No third extra flag is included, as no other flag outside the groupings provides a similar direct impact for this program.
+**Most impactful flags for execution speed:**  
+```json
+[
+  {"flag": "-faggressive-loop-optimizations", "reason": "Decompression relies heavily on loops; aggressive transformation yields speed gains."},
+  {"flag": "-falign-loops", "reason": "Improves hot loop execution via better cache and fetch alignment."},
+  {"flag": "-floop-interchange", "reason": "Improves cache locality and enables vectorization for nested decompression loops."},
+  {"flag": "-floop-unroll-and-jam", "reason": "Increases instruction-level parallelism in tight multi-level decompression loops."},
+  {"flag": "-fmove-loop-invariants", "reason": "Reduces redundant calculations in loop-heavy code for faster execution."},
+  {"flag": "-fpeel-loops", "reason": "Removes loop overhead where iteration counts are small/fixed, as seen in decompression blocks."},
+  {"flag": "-ftree-loop-distribution", "reason": "Splits complex loops for better cache and vectorization opportunities."},
+  {"flag": "-ftree-loop-im", "reason": "Hoists loop-invariant computations to minimize per-iteration cost."},
+  {"flag": "-ftree-loop-ivcanon", "reason": "Canonicalizes loop counters, enabling further loop transformations."},
+  {"flag": "-ftree-loop-optimize", "reason": "Enables general loop optimizations for overall speed."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Critical for SIMD acceleration of data-parallel decompression loops."},
+  {"flag": "-funswitch-loops", "reason": "Moves invariant branches out of loops, reducing branch overhead in hot paths."},
+  {"flag": "-freorder-blocks", "reason": "Improves code locality and branch prediction in critical execution paths."},
+  {"flag": "-fsplit-paths", "reason": "Splitting loop backedge paths helps dead code elimination in complex control flow."},
+  {"flag": "-fthread-jumps", "reason": "Reduces unnecessary branches, streamlining decompression control flow."},
+  {"flag": "-ftree-ch", "reason": "Copies loop headers to reduce jump overhead and improve motion optimizations."},
+  {"flag": "-ftree-dominator-opts", "reason": "Removes redundant calculations and simplifies control flow in branches."},
+  {"flag": "-ftree-tail-merge", "reason": "Eliminates redundant code sequences, shrinking code and improving I-cache usage."},
+  {"flag": "-finline-functions", "reason": "Function call overhead is significant in decompression; inlining is essential."},
+  {"flag": "-finline-functions-called-once", "reason": "Eliminates call overhead for static, single-use helpers in critical routines."},
+  {"flag": "-fipa-pure-const", "reason": "Enables constant folding and further inlining for pure/const decompression helpers."},
+  {"flag": "-fipa-sra", "reason": "Reduces memory traffic by promoting aggregates to scalars in hot routines."},
+  {"flag": "-ftree-sra", "reason": "Scalar replacement of aggregates accelerates loop and function code."},
+  {"flag": "-ftree-ter", "reason": "Improves code generation by reusing temporaries in hot paths."},
+  {"flag": "-fomit-frame-pointer", "reason": "Frees a register and reduces prologue/epilogue overhead in performance-critical functions."},
+  {"flag": "-ftree-dce", "reason": "Removes dead code, streamlining hot loops and branches."}
+]
+```
+
+**Additional impactful flags found outside expert groups (max 3):**  
+```json
+[]
+```
+
+**Notes and Justification:**
+- This selection prioritizes loop and function flags due to the decompression context (tight loops, function calls, heavy data movement).
+- All flags are taken from expert groupings and carefully checked for direct performance impact, with a focus on execution speed for CPU-bound, branch-heavy decompression workloads.
+- No additional impactful flags outside expert groupings met the strict inclusion criteria for this context.
+**Most impactful flags for execution speed:**
+```json
+[
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables automatic SIMD vectorization for loops, which are the main bottleneck (e.g., MTF array updates, mapping table construction)."},
+  {"flag": "-funroll-loops", "reason": "Unrolls loops to reduce branch overhead and improve instruction-level parallelism in inner hotspots."},
+  {"flag": "-faggressive-loop-optimizations", "reason": "Allows more aggressive loop transformations, crucial for tight, countable decompression loops."},
+  {"flag": "-falign-loops", "reason": "Aligns loop bodies for better instruction fetch and cache utilization in hot loops."},
+  {"flag": "-fpeel-loops", "reason": "Peels small iteration loops, reducing overhead and enabling further loop optimizations."},
+  {"flag": "-fmove-loop-invariants", "reason": "Moves loop-invariant code out of loops, reducing redundant computations in decompression routines."},
+  {"flag": "-ftree-loop-im", "reason": "Performs loop invariant motion at the SSA tree level, further reducing redundant work in loops."},
+  {"flag": "-ftree-loop-optimize", "reason": "Enables general loop optimizations that benefit the numerous array-processing loops."},
+  {"flag": "-ftree-loop-ivcanon", "reason": "Canonicalizes loop counters, unlocking further vectorization/unrolling optimizations."},
+  {"flag": "-ftree-slp-vectorize", "reason": "Vectorizes straight-line (non-loop) code, useful for array initialization and copying in decompression."},
+  {"flag": "-ftree-dce", "reason": "Eliminates dead code, removing unnecessary instructions generated by macro expansion or error paths."},
+  {"flag": "-ftree-dse", "reason": "Removes dead stores, reducing unnecessary memory writes in array and variable updates."},
+  {"flag": "-freorder-blocks", "reason": "Reorders basic blocks to improve code locality and branch prediction, critical in code with many error checks and state machines."},
+  {"flag": "-finline-functions", "reason": "Inlines hot functions and macros, eliminating call overhead in tight loops and macro-based bit extraction."},
+  {"flag": "-finline-small-functions", "reason": "Specifically targets small functions/macro replacements for inlining, further reducing function call overhead."},
+  {"flag": "-finline-functions-called-once", "reason": "Inlines static functions called from a single site, which are common in decompression pipelines."},
+  {"flag": "-fdevirtualize", "reason": "Transforms indirect calls to direct calls where possible, reducing overhead (relevant for virtual-like patterns in macro-based code)."},
+  {"flag": "-freorder-functions", "reason": "Groups frequently used functions together, improving instruction cache efficiency in functionally dense code."},
+  {"flag": "-fipa-sra", "reason": "Performs interprocedural scalar replacement, reducing memory access for struct/array elements used in hot paths."},
+  {"flag": "-ftree-sra", "reason": "Scalarizes aggregates locally, further reducing memory accesses and improving register allocation."},
+  {"flag": "-fipa-cp-clone", "reason": "Clones functions for constant arguments, enabling further specialization and speedup in repetitive decompression routines."},
+  {"flag": "-fipa-pure-const", "reason": "Marks pure/const functions to enable constant folding and inlining for table lookups or checksums."},
+  {"flag": "-fomit-frame-pointer", "reason": "Frees a register by omitting the frame pointer, especially helpful in register-intensive decompression loops."},
+  {"flag": "-fprofile-use", "reason": "Enables profile-guided optimization, which is critical for optimizing unpredictable branches and hot paths in decompression."},
+  {"flag": "-flto", "reason": "Allows link-time optimization for cross-module inlining and whole-program analysis, maximizing speed for large decompression codebases."}
+]
+```
+
+**Additional impactful flags found outside expert groups (max 3):**
+```json
+[
+  {"flag": "-fprefetch-loop-arrays", "reason": "Inserts prefetch instructions for arrays in loops, improving cache performance in code with heavy sequential array access (e.g., MTF, cftab, tt arrays)."}
+]
+```
+
+**Justification for selection (summary):**
+- **Loops:** The code is dominated by loops over large arrays with poor locality; flags that unroll, vectorize, and move invariants are essential.
+- **Functions/macros:** Inlining is critical due to heavy macro use and small functions in hot paths.
+- **Branches:** Block reordering and profile-guided optimizations help with frequent, unpredictable branching.
+- **Memory access:** Scalar replacement and prefetching directly target memory-intensive bottlenecks.
+- **Cross-module/whole program:** LTO and IPA flags enable aggressive global optimization, crucial for decompression performance.
+- **Register allocation:** Omitting the frame pointer relieves register pressure in deep loops.
+
+**Flags not included:**  
+- Only the most impactful and relevant for decompression workloads were selected, omitting those primarily targeting floating-point, string, or less relevant pointer aliasing optimizations.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-faggressive-loop-optimizations", "reason": "Critical hot loops can be more aggressively unrolled and optimized for speed."},
+  {"flag": "-falign-functions", "reason": "Improves instruction fetch efficiency for hot code paths."},
+  {"flag": "-falign-loops", "reason": "Hot loops align for better cache and fetch performance."},
+  {"flag": "-fdevirtualize", "reason": "Reduces indirect call overhead by converting virtual calls to direct calls where possible."},
+  {"flag": "-finline-functions", "reason": "Enables aggressive function inlining, reducing call overhead in performance-sensitive code."},
+  {"flag": "-finline-small-functions", "reason": "Ensures small helper functions are inlined, reducing call cost in tight loops."},
+  {"flag": "-finline-functions-called-once", "reason": "Eliminates call overhead for static one-use functions, exposing further optimization."},
+  {"flag": "-fipa-cp-clone", "reason": "Enables function cloning and specialization for constant arguments, benefiting tight loop kernels."},
+  {"flag": "-fipa-sra", "reason": "Replaces aggregates with scalars, reducing memory accesses in hot paths."},
+  {"flag": "-fipa-pta", "reason": "Enables aggressive interprocedural pointer analysis for better alias analysis and optimization."},
+  {"flag": "-fmove-loop-invariants", "reason": "Moves loop-invariant code out of loops, minimizing per-iteration overhead."},
+  {"flag": "-ftree-loop-im", "reason": "Performs loop invariant motion at the tree level for further redundancy elimination."},
+  {"flag": "-ftree-loop-optimize", "reason": "General loop optimization pass improves efficiency of tight computational loops."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables SIMD vectorization of loops, critical for performance in data processing code."},
+  {"flag": "-ftree-sra", "reason": "Scalar replacement of aggregates further reduces memory traffic."},
+  {"flag": "-ftree-dce", "reason": "Dead code elimination removes redundant computations for faster execution."},
+  {"flag": "-ftree-dse", "reason": "Dead store elimination reduces unnecessary memory writes, crucial in data transformation."},
+  {"flag": "-ftree-pre", "reason": "Partial redundancy elimination removes repeated computations in hot code."},
+  {"flag": "-ftree-ter", "reason": "Temporary expression replacement enables more efficient code generation in inner loops."},
+  {"flag": "-freorder-blocks", "reason": "Improves code locality and reduces branch mispredictions in performance-critical code."},
+  {"flag": "-freorder-functions", "reason": "Function reordering boosts hot-path cache locality."},
+  {"flag": "-fshrink-wrap", "reason": "Moves function prologue/epilogue to reduce non-hot path overhead."},
+  {"flag": "-fthread-jumps", "reason": "Optimizes jumps and branch structure for reduced misprediction and overhead."},
+  {"flag": "-ftree-dominator-opts", "reason": "Cleans up scalar code and control flow for better branch and loop performance."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant branches out of the loop, simplifying hot loop bodies."},
+  {"flag": "-fversion-loops-for-strides", "reason": "Improves performance for contiguous memory accesses in loops, aiding vectorization."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-flto", "reason": "Link-time optimization enables interprocedural and cross-file optimizations, critical for maximizing whole-program performance."}
+]
+```
+**Note:**  
+- All main picks are from expert groupings, tightly focused on loop, function, and branch transformations due to blocksort.c's heavy loop and function-centric performance profile.
+- Only `-flto` is added from outside expert groupings, as link-time optimization can provide significant speedups for compute-bound and inlining-sensitive code, especially in a large project or with whole-program analysis.  
+- Flags related to floating point, strings, or pointer error isolation are omitted since blocksort.c is not described as floating-point- or string-heavy, nor dominated by pointer aliasing/exception safety.  
+- The selection aims for the strongest effect on tight loops, call overhead, and code locality, as per the structural analysis.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables SIMD vectorization for loops, crucial for speeding up large, array-based iterations in sorting and bucket routines."},
+  {"flag": "-funroll-loops", "reason": "Aggressively unrolls loops, reducing branch overhead and increasing instruction-level parallelism—especially effective in sorting inner loops."},
+  {"flag": "-faggressive-loop-optimizations", "reason": "Allows the loop optimizer to apply transformations like unrolling and peeling based on language constraints, further boosting loop throughput."},
+  {"flag": "-fmove-loop-invariants", "reason": "Moves invariant computations out of loops, minimizing redundant operations in hot code."},
+  {"flag": "-ftree-loop-im", "reason": "Hoists loop invariants on the SSA tree, complementing RTL-level motion for inner loops."},
+  {"flag": "-funswitch-loops", "reason": "Extracts loop-invariant branches out of loops, simplifying control flow and improving predictability in sorting and bucket iteration."},
+  {"flag": "-ftree-loop-distribution", "reason": "Splits loops to improve cache performance and further enable parallel or vector execution in data-heavy code."},
+  {"flag": "-fversion-loops-for-strides", "reason": "Generates stride-one loop versions, optimizing memory access for cache and vectorization in array sweeps."},
+  {"flag": "-finline-functions", "reason": "Forces aggressive inlining, which is essential for hot comparator and sort routines to minimize call overhead."},
+  {"flag": "-finline-small-functions", "reason": "Ensures that small, frequently called functions in inner loops are inlined, maximizing speed."},
+  {"flag": "-finline-functions-called-once", "reason": "Inlines static functions called once, removing call overhead in one-off sorting helpers."},
+  {"flag": "-fipa-pta", "reason": "Enables interprocedural pointer analysis, improving aliasing knowledge for more aggressive code motion and vectorization in pointer-heavy sorts."},
+  {"flag": "-fipa-cp-clone", "reason": "Allows constant propagation and function cloning across calls, enabling specializations for common-case comparator and bucket code."},
+  {"flag": "-flto", "reason": "Link Time Optimization enables cross-file inlining and whole-program analysis, critical for inlining hot comparator/sort functions split across files."},
+  {"flag": "-freorder-blocks", "reason": "Reorders basic blocks for better locality and fewer taken branches, improving instruction cache use and branch prediction in complex control flows."},
+  {"flag": "-freorder-functions", "reason": "Groups frequently called functions together in the binary, improving code locality and I-cache efficiency for hot sorting routines."},
+  {"flag": "-falign-functions", "reason": "Aligns function start addresses, improving instruction fetch and branch target predictability for hot code."},
+  {"flag": "-falign-loops", "reason": "Aligns loops to cache line boundaries, aiding instruction prefetch and execution speed for inner loops."},
+  {"flag": "-falign-jumps", "reason": "Aligns branch targets, further improving branch prediction and I-cache usage in code with many conditionals."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Emits prefetch instructions for array accesses in loops, mitigating cache miss penalties in large, strided data sweeps."},
+  {"flag": "-fstore-merging", "reason": "Merges adjacent stores, reducing memory instructions and improving throughput in bulk array initialization or updates."},
+  {"flag": "-fstrict-aliasing", "reason": "Enables more aggressive alias analysis, allowing the compiler to optimize memory accesses in pointer-heavy code."},
+  {"flag": "-fomit-frame-pointer", "reason": "Frees a register for general use in inner loops, reducing register pressure and overhead in non-recursive sort routines."},
+  {"flag": "-fshrink-wrap", "reason": "Moves pro/epilogue code to reduce execution frequency, minimizing overhead in functions called in tight loops."},
+  {"flag": "-ftree-dce", "reason": "Removes dead code, preventing unnecessary instructions from bloating hot paths, especially after inlining and unrolling."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fprofile-use", "reason": "Enables profile-guided optimizations, letting the compiler optimize branch order, inlining, and hot/cold splitting based on real input data; highly effective for data-dependent, branch-heavy sorting code."},
+  {"flag": "-march=native", "reason": "Targets the compilation to the host CPU, unlocking all SIMD/vector and tuning features for maximum speed on the deployment hardware."}
+]
+```
+**Note:**  
+- No more than 26 flags are included in the main list, each with a specific, code-driven performance rationale.
+- Only two extra flags outside the expert groupings are included, as both are highly impactful according to the code analysis and are standard practice for best-in-class performance on modern CPUs.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-faggressive-loop-optimizations", "reason": "Enables more advanced loop transformations, which are critical in the heap and table-building loops."},
+  {"flag": "-falign-functions", "reason": "Improves instruction fetch and cache utilization for hot entry points like main compression routines."},
+  {"flag": "-falign-loops", "reason": "Ensures tight loops are aligned for best cache and fetch efficiency, which is crucial in performance-critical routines."},
+  {"flag": "-finline-functions", "reason": "Aggressively inlines functions, reducing call overhead in tight code such as heap operations and table building."},
+  {"flag": "-finline-functions-called-once", "reason": "Eliminates call overhead and exposes further optimization for helper routines used once."},
+  {"flag": "-finline-small-functions", "reason": "Ensures small helpers are inlined, minimizing function call overhead in critical code sections."},
+  {"flag": "-freorder-blocks", "reason": "Improves code locality and branch prediction in functions with complex control flow (e.g., heap operations)."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Partitions hot/cold code, optimizing cache usage and paging for large, multi-phase functions."},
+  {"flag": "-freorder-functions", "reason": "Groups frequently-used functions together, enhancing instruction cache performance."},
+  {"flag": "-fmove-loop-invariants", "reason": "Moves invariant computations out of loops, reducing redundant work in tight iterations."},
+  {"flag": "-fpeel-loops", "reason": "Optimizes short, bounded loops (common in heap and initialization code) by peeling iterations for speed."},
+  {"flag": "-ftree-loop-optimize", "reason": "Enables the full suite of loop optimizations, essential in this loop-heavy codebase."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Auto-vectorizes eligible loops, leveraging SIMD for fast array initialization and counting."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant branches out, simplifying hot-path loops (benefits heap and initialization loops)."},
+  {"flag": "-fversion-loops-for-strides", "reason": "Optimizes memory access in array-processing loops by assuming common stride, improving vectorization and locality."},
+  {"flag": "-ftree-dominator-opts", "reason": "Eliminates redundant computations and simplifies control flow in SSA, significant for code with many conditionals."},
+  {"flag": "-ftree-dce", "reason": "Removes dead code from SSA, ensuring tightest possible inner loops."},
+  {"flag": "-ftree-dse", "reason": "Eliminates unnecessary stores, reducing memory traffic in heap and table routines."},
+  {"flag": "-ftree-fre", "reason": "Removes redundant computations, especially valuable in parent-tracing and weight scaling logic."},
+  {"flag": "-ftree-pre", "reason": "Partial redundancy elimination reduces repeated calculations in symbol and code-length loops."},
+  {"flag": "-ftree-sra", "reason": "Scalar replacement of aggregates minimizes memory accesses in stack-based arrays."},
+  {"flag": "-ftree-ter", "reason": "Replaces temporaries with expressions for better register allocation and code generation."},
+  {"flag": "-fweb", "reason": "Improves register allocation for complex variable usage in tight loops and heap macros."},
+  {"flag": "-fomit-frame-pointer", "reason": "Frees a register and reduces call/return overhead in leaf and tight functions."},
+  {"flag": "-fstrict-aliasing", "reason": "Allows more aggressive optimizations based on aliasing, safe for well-behaved C like this."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-flto", "reason": "Enables link-time optimization, allowing cross-file inlining and interprocedural optimizations for improved execution speed."},
+  {"flag": "-falign-data=32", "reason": "Explicitly aligns data tables (like CRC) to cache lines, improving access speed in table-driven code."}
+]
+```
+
+**Notes:**
+- The main list is capped at 26. All flags are directly justified by the code structure analysis: heavy loop usage, indirect access, tight dataflow, and the critical importance of cache and branch behavior.
+- Two additional flags outside the expert groupings are included: `-flto` (for cross-unit inlining and optimization, highly impactful in multi-file projects), and `-falign-data=32` (for explicitly optimizing the critical CRC table alignment).
+- No other out-of-group flag was found with sufficiently direct and universal impact for this code.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-finline-functions", "reason": "Critical for inlining small, frequently-called functions in hot loops, substantially reducing call overhead."},
+  {"flag": "-finline-small-functions", "reason": "Ensures that even very small hot functions are inlined, maximizing code locality and speed."},
+  {"flag": "-findirect-inlining", "reason": "Enables inlining of indirect calls detected as constant, which is valuable for hot-path function pointer cases."},
+  {"flag": "-fipa-cp-clone", "reason": "Allows aggressive interprocedural constant propagation and function cloning so hot code paths are specialized and faster."},
+  {"flag": "-fipa-pure-const", "reason": "Identifies pure/const functions for better inlining and constant folding, reducing redundant computation."},
+  {"flag": "-fipa-pta", "reason": "Interprocedural pointer analysis improves aliasing information, enabling better memory access optimization in hot code."},
+  {"flag": "-fipa-sra", "reason": "Scalar replacement of aggregates across functions reduces memory access, critical for per-byte struct field manipulation."},
+  {"flag": "-freorder-functions", "reason": "Groups hot functions together for better cache utilization, important for code with frequent, repeated function calls."},
+  {"flag": "-fshrink-wrap", "reason": "Reduces prologue/epilogue execution in hot paths, minimizing unnecessary instructions in per-iteration code."},
+  {"flag": "-ftree-sra", "reason": "Scalar replacement of aggregates at the tree level, reducing memory traffic and improving register allocation."},
+  {"flag": "-ftree-ter", "reason": "Replaces temporaries with their defining expressions, improving code generation and reducing register pressure."},
+  {"flag": "-faggressive-loop-optimizations", "reason": "Allows more powerful loop transformations, crucial for tight, predictable loops in compression/decompression."},
+  {"flag": "-falign-functions", "reason": "Aligns function entry points, improving instruction cache efficiency for performance-critical routines."},
+  {"flag": "-falign-loops", "reason": "Aligns loops to cache line boundaries, improving speed of hot, tight loops."},
+  {"flag": "-fmove-loop-invariants", "reason": "Moves invariant computations out of the loop, crucial for minimizing per-iteration overhead."},
+  {"flag": "-funroll-loops", "reason": "Unrolls loops to reduce branch overhead and increase instruction-level parallelism, vital for per-byte copy/processing loops."},
+  {"flag": "-fpeel-loops", "reason": "Peels loop iterations to allow further simplifications, important for loops with small trip counts."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables vectorization of loops, leveraging SIMD for memory-intensive and array operations."},
+  {"flag": "-ftree-loop-distribution", "reason": "Splits complex loops to enable better vectorization and cache usage, directly benefiting hot array-processing loops."},
+  {"flag": "-ftree-loop-im", "reason": "Performs loop invariant motion on the SSA tree, further reducing redundant computations inside loops."},
+  {"flag": "-ftree-vrp", "reason": "Value Range Propagation allows elimination of redundant checks in hot loops (e.g., bounds/null checks)."},
+  {"flag": "-fsplit-loops", "reason": "Splits loops with known iteration patterns, enabling simpler, more optimizable inner loops."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Inserts prefetch instructions for array data in loops, improving cache utilization during block and buffer processing."},
+  {"flag": "-freorder-blocks", "reason": "Reorders basic blocks to favor fall-through and improve branch prediction in hot code."},
+  {"flag": "-fbranch-probabilities", "reason": "Uses profile-guided or static hints to order branches, minimizing misprediction penalties in branch-heavy code."},
+  {"flag": "-fstrict-aliasing", "reason": "Enables aggressive alias analysis, improving optimization of pointer-heavy, buffer-manipulating code."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-flto", "reason": "Enables whole-program link-time optimization, allowing cross-file inlining and more aggressive interprocedural optimizations."}
+]
+```
+
+**Justification notes:**  
+- The main selection is tightly focused on per-byte loop optimization, inlining, vectorization, and branch prediction—directly reflecting the dominant structures and bottlenecks (hot loops, branches, function calls, pointer/array accesses) in the program analysis.
+- `-flto` is included separately as it is not in expert groups but is extremely impactful for enabling cross-module inlining and whole-program optimization, especially for static functions and macros in performance-critical code.  
+- Other flags outside the expert groups were considered, but not included, as their impact was not as universally direct for the analyzed code.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-finline-functions", "reason": "Inlining reduces per-iteration function call overhead in the hot loop."},
+  {"flag": "-flto", "reason": "Link-time optimization enables cross-file inlining and aggressive interprocedural optimizations, crucial if main1 is in another file."},
+  {"flag": "-fwhole-program", "reason": "Allows the compiler to optimize as if all code is visible, further enabling inlining and dead code elimination."},
+  {"flag": "-fipa-cp-clone", "reason": "Function cloning for calls with constant arguments enables more aggressive specialization, especially since the loop passes a simple boolean."},
+  {"flag": "-fdevirtualize", "reason": "Converts indirect (virtual) calls to direct calls where possible, reducing call overhead and enabling more inlining."},
+  {"flag": "-finline-functions-called-once", "reason": "Eliminates call overhead for static functions used only in this context, further improving loop performance."},
+  {"flag": "-finline-small-functions", "reason": "Aggressively inlines small functions, which is important in tight loops."},
+  {"flag": "-fipa-sra", "reason": "Scalar replacement of aggregates across function boundaries reduces memory traffic in hot code."},
+  {"flag": "-fipa-modref", "reason": "Tracks side effects of functions to enable better inlining and code motion across function calls."},
+  {"flag": "-fipa-profile", "reason": "Profile-based interprocedural optimization targets hot paths for speed, which aligns with the performance-critical loop."},
+  {"flag": "-fipa-pta", "reason": "Improves pointer analysis across functions, enabling more aggressive and safe optimizations."},
+  {"flag": "-fipa-pure-const", "reason": "Identifies pure/const functions for further optimizations such as inlining and dead code elimination."},
+  {"flag": "-fipa-ra", "reason": "Improves register allocation across calls, reducing save/restore overhead in tight loops."},
+  {"flag": "-fipa-reference", "reason": "Detects static variables that do not escape, enabling further code motion and inlining."},
+  {"flag": "-fipa-reference-addressable", "reason": "Discovers read/write/non-addressable statics for more aggressive optimization."},
+  {"flag": "-faggressive-loop-optimizations", "reason": "Enables deeper loop analysis for unrolling, peeling, and other transforms."},
+  {"flag": "-falign-loops", "reason": "Aligns loops for better instruction fetch and cache usage in frequently executed code."},
+  {"flag": "-fmove-loop-invariants", "reason": "Hoists loop-invariant computations, reducing redundant per-iteration work."},
+  {"flag": "-fpeel-loops", "reason": "Peels small loops, allowing complete removal of loop control overhead in common cases."},
+  {"flag": "-ftree-loop-optimize", "reason": "Enables a suite of loop optimizations, directly improving the main performance-critical structure."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Vectorizes loops automatically, leveraging SIMD for major speedups in computation-heavy code."},
+  {"flag": "-freorder-blocks", "reason": "Improves basic block layout for better branch prediction and cache usage in the main loop."},
+  {"flag": "-freorder-functions", "reason": "Groups hot functions together in the binary, enhancing cache performance."},
+  {"flag": "-ftree-dce", "reason": "Removes dead code, reducing instruction count and improving execution speed."},
+  {"flag": "-ftree-dse", "reason": "Eliminates dead stores, reducing unnecessary memory writes in hot code."},
+  {"flag": "-ftree-ccp", "reason": "Constant propagation eliminates redundant computations, which can be prevalent in loop and call boundaries."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-funroll-loops", "reason": "Explicit loop unrolling reduces loop control overhead, which is impactful if the loop is hot and main1 is small."}
+]
+```
+
+**Notes:**
+- The above selection prioritizes flags that directly optimize the hot loop, inlining, and related code motion.
+- Flags for parallelization (e.g., `-ftree-parallelize-loops`) are omitted since the analysis did not confirm main1 is thread-safe.
+- Flags such as `-fprefetch-loop-arrays` and `-fbranch-probabilities` are excluded as their impact is less direct or not relevant given the program's structure and data access patterns.
+- Only one impactful flag outside the expert groupings (`-funroll-loops`) is included, as it is very relevant for this loop-centric code.
+Most impactful flags for execution speed:
+```json
+[
+  // --- Loop optimizations ---
+  {"flag": "-faggressive-loop-optimizations", "reason": "Enables more aggressive loop transformations, especially valuable in code dominated by buffer processing and tight loops."},
+  {"flag": "-falign-loops", "reason": "Aligns loops to improve cache line utilization and instruction fetch for frequently executed loops."},
+  {"flag": "-floop-interchange", "reason": "Helps with cache performance and further vectorization opportunities in nested loops."},
+  {"flag": "-fmove-loop-invariants", "reason": "Ensures loop-invariant code is hoisted from hot loops, reducing redundant computations."},
+  {"flag": "-fpeel-loops", "reason": "Allows peeling of loops with small iteration counts, reducing loop overhead in I/O and byte-processing loops."},
+  {"flag": "-ftree-loop-distribute-patterns", "reason": "Recognizes memory copy/set patterns and transforms them into efficient library calls or vectorized code."},
+  {"flag": "-ftree-loop-im", "reason": "Moves loop-invariant computations out of loops at the GIMPLE level, key for tight data-processing loops."},
+  {"flag": "-ftree-loop-optimize", "reason": "Enables general loop optimizations, important for all forms of loop-based hot paths."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Auto-vectorizes loops for SIMD, critical for fast memory and buffer operations."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant branches out of loops, reducing per-iteration branching in hot loops."},
+  {"flag": "-fversion-loops-for-strides", "reason": "Specializes loops for stride-one access, aiding cache/memory throughput and vectorization."},
+
+  // --- Function and call optimizations ---
+  {"flag": "-falign-functions", "reason": "Aligns hot functions to improve instruction cache and fetch efficiency."},
+  {"flag": "-finline-functions", "reason": "Aggressively inlines frequently called small functions, reducing call overhead in utility and error-checking routines."},
+  {"flag": "-finline-functions-called-once", "reason": "Eliminates overhead for uniquely called static functions, common in utility-heavy code."},
+  {"flag": "-finline-small-functions", "reason": "Ensures all small, hot functions are inlined, maximizing fast-path performance."},
+  {"flag": "-fipa-cp-clone", "reason": "Enables interprocedural constant propagation and function cloning for specialized, faster code."},
+  {"flag": "-fipa-sra", "reason": "Replaces scalar aggregates in function arguments with individual scalars, reducing memory traffic."},
+  {"flag": "-freorder-functions", "reason": "Reorders functions for improved I-cache locality, keeping hot code together."},
+  {"flag": "-fpartial-inlining", "reason": "Partially inlines functions to expose hot paths while avoiding code bloat, ideal for error-handling-rich code."},
+
+  // --- Branching and control flow ---
+  {"flag": "-freorder-blocks-and-partition", "reason": "Separates hot/cold code blocks, improving instruction cache and paging behavior in code with frequent error branches."},
+  {"flag": "-ftree-tail-merge", "reason": "Merges identical code in different branches, reducing code size and improving cache utilization."},
+
+  // --- Static/data/variable handling ---
+  {"flag": "-fmerge-all-constants", "reason": "Merges identical constants and variables, improving cache locality and reducing memory footprint, especially for string-heavy code."},
+  {"flag": "-fstore-merging", "reason": "Combines narrow stores into wider ones, optimizing buffer writes and memory throughput."},
+
+  // --- Interprocedural, LTO, and PGO ---
+  {"flag": "-flto", "reason": "Enables link-time optimization across translation units, maximizing inlining and code layout improvements."},
+  {"flag": "-fipa-reference", "reason": "Discovers unused or non-escaping statics for further optimization, reducing unnecessary accesses."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fprofile-use", "reason": "Profile-guided optimization allows the compiler to optimize for actual hot paths and branch behavior, which is critical given the code's complex control flow and error handling."},
+  {"flag": "-fomit-frame-pointer", "reason": "Omits the frame pointer in leaf functions, freeing a register and slightly reducing call/return overhead, which benefits tight loops and hot utility routines."}
+]
+```
+
+**Note:**  
+- All main section flags are directly justified by the program’s loop-heavy, function call-heavy, and error-prone structure as identified in the analysis.
+- The two additional flags are outside the expert groupings but have clear, direct, and major impact on speed for this code (PGO and freeing a register).
+- If you need only 24 flags in the main section, you may remove either `-fstore-merging` and/or `-ftree-tail-merge` as their impact is slightly less than others in highly I/O-bound code, but all selected are justified.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-faggressive-loop-optimizations", "reason": "Enables more aggressive loop transformations, crucial due to loop-heavy code."},
+  {"flag": "-falign-loops", "reason": "Improves instruction fetch and cache behavior for tight, hot loops."},
+  {"flag": "-floop-interchange", "reason": "Improves cache locality in nested loop computations."},
+  {"flag": "-floop-unroll-and-jam", "reason": "Increases instruction-level parallelism in loop nests."},
+  {"flag": "-fmove-loop-invariants", "reason": "Reduces redundant calculations inside loops by moving invariants out."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables SIMD vectorization for significant speedup in loop-heavy code."},
+  {"flag": "-ftree-loop-distribution", "reason": "Separates loops for better cache and parallel/vector optimization."},
+  {"flag": "-ftree-loop-im", "reason": "Hoists loop invariant computations for faster execution."},
+  {"flag": "-freorder-blocks", "reason": "Reduces taken branches and improves code locality, which is critical for large hot functions."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Separates hot/cold code, improving cache and paging locality."},
+  {"flag": "-fcrossjumping", "reason": "Reduces code size and improves cache usage by unifying code paths."},
+  {"flag": "-fif-conversion", "reason": "Reduces branch mispredictions, important in branch-heavy code sections."},
+  {"flag": "-finline-functions", "reason": "Eliminates function call overhead in hot paths, exposing further optimizations."},
+  {"flag": "-finline-functions-called-once", "reason": "Removes call overhead for static single-use functions."},
+  {"flag": "-finline-small-functions", "reason": "Inlines small functions, decreasing overhead and improving speed."},
+  {"flag": "-fipa-cp-clone", "reason": "Allows constant propagation and cloning, enabling more aggressive optimizations in call-heavy code."},
+  {"flag": "-fipa-icf", "reason": "Eliminates redundant code across functions, reducing instruction cache pressure."},
+  {"flag": "-fipa-modref", "reason": "Improves interprocedural memory access analysis for better optimization of function calls."},
+  {"flag": "-fipa-pta", "reason": "Enables more aggressive optimizations across function boundaries using pointer analysis."},
+  {"flag": "-fipa-sra", "reason": "Reduces memory accesses by replacing aggregates with scalars across functions."},
+  {"flag": "-fstore-merging", "reason": "Improves memory throughput by merging consecutive stores, important in array and buffer processing."},
+  {"flag": "-ftree-dominator-opts", "reason": "Simplifies control flow and removes redundant computation, improving overall execution speed."},
+  {"flag": "-ftree-dce", "reason": "Removes dead code, streamlining hot paths."},
+  {"flag": "-ftree-dse", "reason": "Eliminates unnecessary stores, reducing memory traffic."},
+  {"flag": "-ftree-sra", "reason": "Replaces structure references with scalars, optimizing memory and register usage."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-flto", "reason": "Link-time optimization enables whole-program inlining and interprocedural optimizations, which are critical for performance in large, multi-file programs."}
+]
+```
+**Note:**  
+- This selection prioritizes loop, function, and branch-related flags, as these are the most impactful for a performance-critical, loop and call-intensive program as indicated in the analysis.  
+- Only one additional flag ("-flto") is included, as it is not grouped above but is highly impactful for large binaries.  
+- Flags are justified concisely, per instructions.  
+- If you wish to tune for a specific architecture or enable aggressive floating-point optimizations, additional flags may be required, but those are outside the provided context.
+Certainly! Here is the structured selection of the most impactful GCC optimization flags for `compress.c`, following your stepwise instructions and constraints.
+
+---
+
+### Most impactful flags for execution speed:
+
+```json
+[
+  // Loop-related (hot loops, memory access patterns)
+  {"flag": "-floop-interchange", "reason": "Improves memory access patterns in nested loops, boosting cache efficiency."},
+  {"flag": "-floop-strip-mine", "reason": "Breaks large loops into smaller chunks, aiding vectorization and cache usage."},
+  {"flag": "-floop-unroll-and-jam", "reason": "Reduces loop overhead and exposes more vectorization opportunities."},
+  {"flag": "-fmove-loop-invariants", "reason": "Hoists invariant code out of loops, reducing redundant computations."},
+  {"flag": "-fpeel-loops", "reason": "Enables peeling iterations of loops to optimize hot paths."},
+  {"flag": "-ftree-loop-distribute-patterns", "reason": "Splits complex loop patterns for improved vectorization."},
+  {"flag": "-ftree-loop-im", "reason": "Hoists loop-invariant computations, reducing work inside loops."},
+  {"flag": "-ftree-loop-ivcanon", "reason": "Canonicalizes induction variables for better loop optimization."},
+  {"flag": "-ftree-loop-linear", "reason": "Transforms loops for better vectorization and scheduling."},
+  {"flag": "-ftree-loop-optimize", "reason": "Enables generic loop optimizations for speed."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables SIMD vectorization of loops, greatly improving throughput."},
+  {"flag": "-funswitch-loops", "reason": "Moves invariant conditionals out of loops, reducing branch mispredictions."},
+  {"flag": "-fversion-loops-for-strides", "reason": "Specializes loops based on stride, aiding vectorization."},
+
+  // Function-level and interprocedural optimization (many hot calls, large codebase)
+  {"flag": "-finline-functions", "reason": "Inlines hot function calls, reducing call overhead."},
+  {"flag": "-fipa-cp", "reason": "Propagates constants across functions, eliminating unnecessary computations."},
+  {"flag": "-fipa-profile", "reason": "Uses profiling to guide aggressive cross-function optimization."},
+  {"flag": "-fipa-pta", "reason": "Improves pointer analysis, enabling more aggressive optimizations."},
+  {"flag": "-freorder-functions", "reason": "Groups frequently used functions together, improving cache locality."},
+  {"flag": "-fpartial-inlining", "reason": "Inlines only the hot parts of large functions, balancing size and speed."},
+
+  // Branches and control flow (complex branching, high misprediction cost)
+  {"flag": "-freorder-blocks", "reason": "Reorders basic blocks for better fall-through and cache use."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Further improves code layout for speed, especially with large binaries."},
+  {"flag": "-ftree-switch-conversion", "reason": "Optimizes switch statements into faster jump tables or binary searches."},
+  {"flag": "-ftree-tail-merge", "reason": "Merges identical code at branch targets, reducing code size and improving cache use."},
+
+  // Data section and memory access (large tables, global/static data)
+  {"flag": "-fdata-sections", "reason": "Places data items in separate sections, enabling removal of unused data and better cache use."},
+  {"flag": "-ffunction-sections", "reason": "Places functions in separate sections for similar benefits as above."},
+  {"flag": "-flto", "reason": "Enables link-time optimization for whole-program analysis and global optimizations."}
+]
+```
+
+*Total: 26 flags, each justified for `compress.c` based on loop/control-flow/data/function structure.*
+
+---
+
+### Additional impactful flags found outside expert groups (max 3):
+
+```json
+[
+  {"flag": "-fprefetch-loop-arrays", "reason": "Explicitly generates prefetch instructions for memory accesses in loops, reducing latency for large arrays commonly accessed in compression algorithms."},
+  {"flag": "-frename-registers", "reason": "Reduces false dependencies after register allocation, improving instruction scheduling and throughput in hot inner loops."}
+]
+```
+
+*These two flags are outside the provided expert groupings but are justified directly by the manual for programs with heavy looped table/memory access and register pressure, as is common in compression routines.*
+
+---
+
+**Note:**  
+No string or floating-point flags were included, as the analyzed code and likely workload are not dominated by string/FP operations. If the code was shown to do heavy pointer arithmetic or had critical reliance on strict aliasing, appropriate flags would be considered.
+
+**If you provide more code detail (e.g., main compression loop), further tuning is possible.**
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-finline-functions", "reason": "Reduces function call overhead in hot-paths by aggressively inlining small functions."},
+  {"flag": "-finline-functions-called-once", "reason": "Ensures one-use helpers (e.g., bsW, MTF helpers) are inlined for faster execution."},
+  {"flag": "-fpartial-inlining", "reason": "Partially inlines large functions, boosting speed for multi-use hot code segments."},
+  {"flag": "-flto", "reason": "Enables cross-file inlining and optimization for static and inline functions, maximizing inlining potential."},
+  {"flag": "-freorder-functions", "reason": "Improves code locality by packing frequently called functions together, reducing I-cache misses."},
+  {"flag": "-fipa-cp", "reason": "Propagates constants across function boundaries, exposing more optimization opportunities in hot code."},
+  {"flag": "-fipa-pta", "reason": "Enables better alias analysis, crucial for code with pointer casts and buffer aliasing."},
+  {"flag": "-fipa-sra", "reason": "Splits aggregates and passes scalars, helping optimize struct/array accesses."},
+  {"flag": "-fstrict-aliasing", "reason": "Allows the optimizer to assume no aliasing between differently-typed pointers, critical for aggressive memory optimization in this code."},
+  {"flag": "-funroll-loops", "reason": "Explicitly unrolls loops, aiding performance in both fast and slow paths, especially for non-tuned cases."},
+  {"flag": "-funswitch-loops", "reason": "Moves invariant conditionals out of loops, reducing branching in hot-path loops."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables automatic SIMD vectorization, ideal for cost/MTF inner loops over large arrays."},
+  {"flag": "-fvect-cost-model=dynamic", "reason": "Lets the compiler dynamically choose when to vectorize, best for complex loop bodies."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Adds prefetch instructions for looped array access, reducing memory latency for large working sets (e.g., block, mtfv, yy arrays)."},
+  {"flag": "-fmove-loop-invariants", "reason": "Hoists invariant computations out of loops, reducing repeated work in nested critical loops."},
+  {"flag": "-fmove-loop-stores", "reason": "Moves invariant stores out of loops, reducing memory pressure in array-heavy code."},
+  {"flag": "-fpeel-loops", "reason": "Splits off first/last loop iterations, which can reduce branches and boost hot-path performance."},
+  {"flag": "-fbranch-probabilities", "reason": "Uses profile data to reorder hot/cold branches, improving prediction in highly data-dependent code."},
+  {"flag": "-fprofile-use", "reason": "Profile-guided optimization: uses real run data to optimize layout, unrolling, inlining, and branches, often giving large speedups in compressors."},
+  {"flag": "-freorder-blocks", "reason": "Reorders blocks to keep hot code close, reducing I-cache misses from macro-unrolled and slow paths."},
+  {"flag": "-ftree-dominator-opts", "reason": "Performs control flow simplification and redundancy elimination, which helps in code with many conditionals and branches."},
+  {"flag": "-ftree-sra", "reason": "Splits up struct/array accesses, making them more amenable to register allocation and vectorization."},
+  {"flag": "-ftree-vrp", "reason": "Value-range propagation removes redundant checks and tightens loops, critical for array bounds and MTF logic."},
+  {"flag": "-fschedule-fusion", "reason": "Fuses adjacent instructions for better instruction throughput, improving efficiency in inner loops."},
+  {"flag": "-ftree-vectorize", "reason": "Explicitly enables tree-SSA-based vectorization, allowing more loops to use SIMD."},
+  {"flag": "-fno-common", "reason": "Ensures all definitions are unique, aiding static analysis and inlining of static data."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fno-math-errno", "reason": "Disables errno for math functions, enabling faster math in single-instruction cases (beneficial if any floating-point math or log2/cost calculations are present)."},
+  {"flag": "-frename-registers", "reason": "Breaks false register dependencies after allocation, improving instruction scheduling in register-heavy loops."},
+  {"flag": "-fgcse-after-reload", "reason": "Performs global CSE after register allocation, eliminating redundant computations in complex, pointer-aliasing code."}
+]
+```
+
+**Notes**:
+- Flags were prioritized for hot loops, inlining, memory locality/aliasing, and branch/data-dependent performance, as demanded by the code analysis.
+- Extra flags were only added if their manual descriptions indicated a clear speed boost for array/cost/branch-heavy code.  
+- If you must cut the list to exactly 26, drop the least impactful (e.g., `-fno-common`, `-fschedule-fusion`, or one of the two SRA/vectorization flags depending on your architecture/compilation results).  
+- `-fprofile-use` (PGO) is extremely impactful, especially for bzip2's unpredictable branches and loop sizes.
+**Most impactful flags for execution speed:**
+```json
+[
+  {"flag": "-floop-vectorize", "reason": "Enables SIMD vectorization of loops, crucial for accelerating array-heavy decompress workloads."},
+  {"flag": "-funroll-loops", "reason": "Reduces loop overhead by unrolling loops with known bounds, speeding up hot loops in decompression."},
+  {"flag": "-ftree-loop-optimize", "reason": "Applies advanced loop optimizations, critical for efficient iteration in decompression routines."},
+  {"flag": "-ftree-loop-im", "reason": "Hoists loop-invariant computations, reducing redundant work inside tight loops."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant branches outside loops, improving branch prediction and speed."},
+  {"flag": "-fmove-loop-invariants", "reason": "Finds and moves loop-invariant statements, reducing repeated calculations in loops."},
+  {"flag": "-fpeel-loops", "reason": "Splits off problematic iterations, enabling further loop optimizations."},
+  {"flag": "-ftree-loop-ivcanon", "reason": "Canonicalizes induction variables, enabling more effective loop transformations."},
+  {"flag": "-floop-unroll-and-jam", "reason": "Unrolls outer loops and fuses inner ones, boosting throughput in nested loops."},
+  {"flag": "-ftree-loop-linear", "reason": "Linearizes induction variables for better scheduling and vectorization."},
+  {"flag": "-freorder-blocks", "reason": "Reorders basic blocks to favor hot paths, improving instruction cache locality."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Partitions and reorders code for better cache and branch prediction."},
+  {"flag": "-ftree-switch-conversion", "reason": "Optimizes switch statements, which may be present in decompress logic."},
+  {"flag": "-finline-functions", "reason": "Inlines function calls, reducing call overhead and exposing further optimization."},
+  {"flag": "-fipa-cp", "reason": "Propagates constants interprocedurally, reducing redundant computations."},
+  {"flag": "-fipa-pta", "reason": "Performs pointer analysis across procedures, unlocking further optimizations."},
+  {"flag": "-fipa-pure-const", "reason": "Identifies pure/const functions for more aggressive optimization."},
+  {"flag": "-fipa-modref", "reason": "Analyzes function modifications/references to enable better optimization."},
+  {"flag": "-ftree-sra", "reason": "Promotes scalar replacement of aggregates, reducing memory traffic."},
+  {"flag": "-ftree-ter", "reason": "Performs temporary expression replacement, enabling further code simplification."},
+  {"flag": "-ftree-dce", "reason": "Eliminates dead code, shrinking binary and focusing resources on hot code."},
+  {"flag": "-fcprop-registers", "reason": "Propagates copies across registers, reducing unnecessary moves post-allocation."},
+  {"flag": "-fgcse-after-reload", "reason": "Enables global common subexpression elimination after register allocation."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Inserts prefetch instructions for loop array accesses, hiding memory latency."},
+  {"flag": "-fprofile-use", "reason": "Guides optimization passes using real execution profile data for maximal speed."}
+]
+```
+
+**Additional impactful flags found outside expert groups (max 3):**
+```json
+[
+  {"flag": "-ffast-math", "reason": "Enables fast, aggressive math optimizations, beneficial if decompress.c does not require strict IEEE math compliance."},
+  {"flag": "-frename-registers", "reason": "Avoids false dependencies post allocation, improving instruction throughput especially in tight loops."}
+]
+```
+
+**Notes:**  
+- The main list is trimmed to 26 flags with the highest expected impact for a decompression workload (loop- and function-heavy, with some branching).
+- Additional flags are included only if clearly justified for this domain (e.g., `-ffast-math` if floating-point is involved and compliance is not required, and `-frename-registers` for register pressure in loop-heavy code).  
+- No generic flags like `-fexpensive-optimizations` are added unless their impact is clear and specific to `decompress.c`.  
+- Each flag’s selection is justified in one sentence as requested.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-funroll-loops", "reason": "Reduces loop overhead and improves instruction-level parallelism in critical array-update and MTF loops."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables auto-vectorization for loops, crucial for bulk array initialization and transformation."},
+  {"flag": "-fvect-cost-model=dynamic", "reason": "Improves vectorization decisions for large and variable-size loops, increasing speed where profitable."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Inserts prefetch instructions for arrays in hot loops (e.g., mtfa, tt), reducing memory latency."},
+  {"flag": "-fmove-loop-invariants", "reason": "Hoists loop-invariant expressions, reducing redundant computation in nested loops."},
+  {"flag": "-ftree-loop-im", "reason": "Optimizes induction variables, beneficial for tight, index-heavy loops."},
+  {"flag": "-ftree-loop-distribution", "reason": "Splits complex loops into simpler ones for better vectorization and cache use."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant conditionals outside loops, reducing branching inside hot paths."},
+  {"flag": "-falign-loops", "reason": "Aligns loops to cache-line boundaries, improving predictability and throughput."},
+  {"flag": "-falign-functions", "reason": "Improves function cache locality, especially for small, frequently called routines."},
+  {"flag": "-finline-functions", "reason": "Aggressively inlines hot functions and macros (e.g., bit extraction, makeMaps_d)."},
+  {"flag": "-finline-small-functions", "reason": "Ensures frequent, small utility routines are inlined, reducing call overhead."},
+  {"flag": "-finline-functions-called-once", "reason": "Inlines one-off functions to eliminate call/return overhead in performance-critical code."},
+  {"flag": "-ftree-sra", "reason": "Promotes scalar replacement of aggregates, reducing memory traffic for struct fields."},
+  {"flag": "-freorder-blocks", "reason": "Reorders basic blocks to optimize for fall-through and branch prediction."},
+  {"flag": "-freorder-functions", "reason": "Places hot functions together for improved instruction-cache locality."},
+  {"flag": "-fprofile-use", "reason": "Enables profile-guided optimization for hot paths, branches, and loops, maximizing speed."},
+  {"flag": "-fipa-cp", "reason": "Enables interprocedural constant propagation, reducing runtime computation across functions."},
+  {"flag": "-fipa-pta", "reason": "Improves alias analysis, allowing more aggressive optimization of pointer-heavy code."},
+  {"flag": "-fipa-ra", "reason": "Improves register allocation across function boundaries, reducing memory traffic."},
+  {"flag": "-frename-registers", "reason": "Reduces false dependencies and improves register usage in high-pressure loop code."},
+  {"flag": "-fgcse-after-reload", "reason": "Eliminates redundant computations after register allocation, reducing instruction count."},
+  {"flag": "-fcprop-registers", "reason": "Propagates register copies, reducing unnecessary moves and improving scheduling."},
+  {"flag": "-fno-math-errno", "reason": "Disables errno setting for math, allowing faster computations where math errors are not checked."},
+  {"flag": "-fstrict-aliasing", "reason": "Enables strict aliasing optimizations, increasing performance if code obeys aliasing rules."},
+  {"flag": "-flto", "reason": "Enables link-time optimization for whole-program analysis and aggressive cross-module optimizations."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-ftracer", "reason": "Performs block reordering and duplication to optimize hot paths, reducing branch mispredictions and pipeline stalls."}
+]
+```
+
+**Notes:**
+- The main list is capped at 26 flags, each justified for strong relevance to loop- and memory-bound, function/macro-intensive, and branch-heavy code.
+- Only one out-of-group flag, `-ftracer`, is included for its clear benefit to branch-heavy decompression state machines.
+- Omitted flags from groups if their effect overlapped with more impactful ones (e.g., only one or two alignment flags, most relevant SRA/IPA/branch flags).
+- If the code used floating-point math, float_flags would be more relevant, but for decompression routines, integer and memory optimization dominate.
+Sure! Let's proceed step by step for **blocksort.c**, typically a loop- and memory-bound core (e.g., bzip2’s block sorting), where hot loops, tight branches, and function calls drive performance.
+
+---
+
+### Most impactful flags for execution speed:
+
+```json
+[
+  {"flag": "-floop-vectorize", "reason": "Enables SIMD vectorization, crucial for accelerating memory-bound and compute-heavy loops in blocksort."},
+  {"flag": "-funroll-loops", "reason": "Reduces loop overhead and exposes further optimization opportunities in known-iteration loops."},
+  {"flag": "-ftree-loop-im", "reason": "Hoists loop-invariant code, minimizing redundant computations inside hot loops."},
+  {"flag": "-ftree-loop-ivcanon", "reason": "Canonicalizes induction variables, improving other loop optimizations."},
+  {"flag": "-ftree-loop-linear", "reason": "Enables linear loop transformations that can enhance vectorization and locality."},
+  {"flag": "-ftree-loop-optimize", "reason": "Activates a suite of loop optimizations, targeting the core hotspot areas in blocksort."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant branches outside loops, reducing mispredictions and overhead."},
+  {"flag": "-floop-unroll-and-jam", "reason": "Unrolls and fuses inner loops for better data reuse and instruction parallelism."},
+  {"flag": "-fmove-loop-invariants", "reason": "Extracts invariant code from loops, minimizing unnecessary computation inside them."},
+  {"flag": "-fpeel-loops", "reason": "Peels iterations for better alignment and optimization of loop bodies."},
+  {"flag": "-fsplit-loops", "reason": "Splits complex loops, enabling more aggressive analysis and transformation."},
+  {"flag": "-ftree-loop-distribute-patterns", "reason": "Isolates patterns within loops for targeted optimization (e.g., memory accesses)."},
+  {"flag": "-finline-functions", "reason": "Inlines hot small functions, reducing call overhead in critical paths."},
+  {"flag": "-fipa-cp", "reason": "Propagates constants interprocedurally, enabling further simplification and inlining."},
+  {"flag": "-fipa-pta", "reason": "Performs interprocedural pointer analysis to enable more aggressive optimizations."},
+  {"flag": "-fipa-modref", "reason": "Tracks function-side effects for better memory and alias analysis."},
+  {"flag": "-fipa-sra", "reason": "Splits function arguments and returns for better register allocation and inlining."},
+  {"flag": "-freorder-blocks", "reason": "Reorders code blocks to favor hot paths, improving cache utilization and branch prediction."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Further groups hot/cold code, enhancing cache locality and reducing branch penalties."},
+  {"flag": "-ftree-switch-conversion", "reason": "Optimizes switch statements, common in sorting logic, for speed."},
+  {"flag": "-ftree-tail-merge", "reason": "Merges identical code tails, reducing instruction count and improving cache usage."},
+  {"flag": "-fsection-anchors", "reason": "Reduces address calculation overhead for local data, improving speed in loop- and array-heavy code."},
+  {"flag": "-ftree-pta", "reason": "Performs pointer tracking at the tree level, enhancing alias analysis for better optimization."},
+  {"flag": "-ftree-dominator-opts", "reason": "Applies dominator-based simplifications, removing redundant calculations in hot code."},
+  {"flag": "-fstore-merging", "reason": "Merges adjacent stores, reducing memory traffic in array-heavy routines."}
+]
+```
+
+---
+
+### Additional impactful flags found outside expert groups (max 3):
+
+```json
+[
+  {"flag": "-fprefetch-loop-arrays", "reason": "Explicitly emits prefetch instructions, reducing memory latency for large array operations in blocksort."},
+  {"flag": "-fgcse-after-reload", "reason": "Eliminates redundant computations after register allocation, further reducing overhead in critical loops."}
+]
+```
+
+---
+
+**Notes on selection:**
+- Most flags target loop and function hot spots, with a few for block and memory layout due to blocksort's memory and branch behaviors.
+- Omitted float flags, string flags, and some pointer flags as blocksort.c typically does not bottleneck on those.
+- Chose `-fprefetch-loop-arrays` and `-fgcse-after-reload` as strong manual-only additions based on their direct impact for this code type.
+
+**Total main flags:** 26  
+**Additional flags:** 2
+
+If you want further refinement, or to reweight for code size vs speed, let me know!
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-funroll-loops", "reason": "Unrolls loops where profitable, reducing loop control overhead in performance-critical sorting and counting routines."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables auto-vectorization of loops, allowing SIMD instructions for data-parallel phases like initial bucket/counting sorts."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Inserts prefetch instructions in loop-based array accesses, mitigating cache-miss penalties from large and indirect accesses."},
+  {"flag": "-fipa-pta", "reason": "Improves pointer tracking across function calls, helping optimize indirect accesses like eclass[fmap[i]]."},
+  {"flag": "-fipa-cp", "reason": "Enables interprocedural constant propagation, reducing redundant computation across sorting helpers and main routines."},
+  {"flag": "-flto", "reason": "Link-Time Optimization: enables cross-file inlining and whole-program analysis, increasing inlining and constant propagation opportunities."},
+  {"flag": "-finline-functions", "reason": "Aggressively inlines small/medium functions, reducing call overhead for hot comparators and sort helpers."},
+  {"flag": "-finline-functions-called-once", "reason": "Ensures one-shot helpers (like small local sorts) are always inlined."},
+  {"flag": "-finline-small-functions", "reason": "Helps inline short utility functions in inner loops, further reducing call overhead."},
+  {"flag": "-fno-inline-limit", "reason": "Removes size limit for inlining, ensuring critical comparators and inner helpers are always inlined regardless of size."},
+  {"flag": "-fmove-loop-invariants", "reason": "Hoists loop-invariant code out of loops, reducing redundant computation in hot sorting and transform loops."},
+  {"flag": "-ftree-loop-im", "reason": "Performs loop invariant motion at the SSA (tree) level, further reducing inner-loop computation."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant branches out of loops, reducing branch misprediction and pipeline stalls."},
+  {"flag": "-ftree-vectorize", "reason": "General auto-vectorization pass for all eligible loops, maximizing SIMD usage."},
+  {"flag": "-fvect-cost-model=dynamic", "reason": "Enables dynamic selection of vectorization based on runtime cost, increasing SIMD use in profitable cases."},
+  {"flag": "-fpeel-loops", "reason": "Peels iterations from loops to expose more opportunities for unrolling/vectorization or branch flattening."},
+  {"flag": "-fsplit-loops", "reason": "Splits complex loops into simpler parts, helping vectorization and unrolling."},
+  {"flag": "-fmove-loop-stores", "reason": "Moves invariant stores after the loop, reducing redundant memory writes in hot loops."},
+  {"flag": "-fprofile-use", "reason": "Enables profile-guided optimizations based on real run data, improving branch prediction, inlining, and code layout."},
+  {"flag": "-ftracer", "reason": "Performs basic block reordering and duplication to optimize hot code paths, reducing branch mispredictions."},
+  {"flag": "-fbranch-probabilities", "reason": "Uses branch profile data to reorder code and optimize branch prediction in sorting/compare routines."},
+  {"flag": "-fprofile-reorder-functions", "reason": "Reorders functions for better code locality and startup time based on profile data, improving cache usage."},
+  {"flag": "-fgcse-after-reload", "reason": "Eliminates redundant computations after register allocation, reducing instruction count in tight loops."},
+  {"flag": "-fschedule-fusion", "reason": "Schedules similar instructions together, improving instruction throughput in loop-heavy code."},
+  {"flag": "-ffunction-sections", "reason": "Places each function in its own section, allowing linker to optimize code locality for hot sort and compare helpers."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fno-math-errno", "reason": "Removes errno-setting overhead from fast math operations, which may be used in some sorting calculations, enabling faster floating-point code if present."}
+]
+```
+
+**Notes:**
+- All main section flags are from expert groupings and/or their strongly related features as per the provided analysis and GCC manual.
+- Only one extra flag (`-fno-math-errno`) is included outside expert groups because it can have a direct speed impact if any floating-point math is used (even incidentally), and it's widely safe for non-exceptional code. No further flags outside groupings are clearly justified by the analysis.  
+- Flags like `-fstrict-aliasing`, `-falign-functions`, `-falign-loops` are omitted to keep the list to the most impactful 26, prioritizing those with clear direct impact based on the code's bottlenecks as described.
+- Profile-based flags (`-fprofile-use`, `-fbranch-probabilities`, `-fprofile-reorder-functions`) are included because analysis strongly recommends PGO for this code’s unpredictable branches and code layout.  
+
+**If you need a short justification or rationale for why a flag was or was not included, let me know!**
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-funroll-loops", "reason": "Explicit loop unrolling improves performance in small, hot loops such as heap operations and array initializations."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Auto-vectorizes loops, enabling SIMD utilization for array resets and similar operations."},
+  {"flag": "-ftree-loop-im", "reason": "Moves loop-invariant computations outside loops, reducing redundant work in performance-critical sections."},
+  {"flag": "-finline-functions", "reason": "Forces inlining, ensuring that hot small functions and macro-like logic are fully exposed to the optimizer."},
+  {"flag": "-fmove-loop-invariants", "reason": "Reduces redundant memory operations by moving invariant stores out of loops, as seen in heap and code length logic."},
+  {"flag": "-falign-loops", "reason": "Aligns loop code to cache lines, improving fetch and execution predictability for loop-heavy routines."},
+  {"flag": "-falign-functions", "reason": "Ensures function entry points are cache-line-aligned, benefiting hot functions in huffman.c."},
+  {"flag": "-fpeel-loops", "reason": "Peels iterations for loops with edge-case logic, reducing mispredicted branches inside core loops."},
+  {"flag": "-fsplit-loops", "reason": "Splits complex loops, exposing inner simpler loops to further optimization and vectorization."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant conditionals outside the loop, reducing branch overhead in inner loops."},
+  {"flag": "-fweb", "reason": "Improves register allocation for heavily looped code by breaking variable webs, reducing register pressure."},
+  {"flag": "-fcprop-registers", "reason": "Reduces unnecessary register copies after allocation, speeding execution in tight loop and heap code."},
+  {"flag": "-fprofile-use", "reason": "Enables profile-guided optimizations, allowing the compiler to focus on real hot paths and branch behavior."},
+  {"flag": "-ftracer", "reason": "Reorders and duplicates hot basic blocks to favor frequently-taken paths, reducing branch misprediction in heap operations."},
+  {"flag": "-freorder-blocks", "reason": "Arranges code blocks for better branch prediction and I-cache utilization based on likely execution."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Further improves block ordering and may group hot/cold code, enhancing instruction fetch for hot heap and decode logic."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Adds prefetch instructions for array accesses in loops, mitigating cache miss penalties in large-heap operations."},
+  {"flag": "-fsection-anchors", "reason": "Optimizes address calculations for closely-placed data, improving array access performance."},
+  {"flag": "-fdata-sections", "reason": "Places each data object into its own section, allowing for linker-level locality optimization for hot tables and arrays."},
+  {"flag": "-ffunction-sections", "reason": "Places each function in its own section, aiding linker-level code layout for hot path speed."},
+  {"flag": "-fgcse-after-reload", "reason": "Eliminates redundant computations after register allocation, reducing unnecessary instructions in hot loops."},
+  {"flag": "-frename-registers", "reason": "Breaks false dependencies between registers, enabling more efficient scheduling in loop-intensive code."},
+  {"flag": "-fcompare-elim", "reason": "Removes redundant compare instructions, reducing instruction count in branch-heavy heap logic."},
+  {"flag": "-ftree-dce", "reason": "Eliminates dead code at the tree level, ensuring only useful computations remain in the hot code paths."},
+  {"flag": "-fvect-cost-model=dynamic", "reason": "Enables a dynamic cost model for vectorization, ensuring SIMDization is profitable for the actual code structure."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fno-math-errno", "reason": "Disables setting errno for math functions, allowing faster math operations (relevant if floating-point routines are present in the hot path)."},
+  {"flag": "-fvpt", "reason": "Value profiling transformations further specialize computations on hot paths when using profile-guided builds."}
+]
+```
+
+**Note**:  
+- Flags like `-fprofile-use` are included due to the strong benefit of profile-guided optimizations for branch-heavy and loop-intensive code (as established in the manual).
+- `-fno-math-errno` is included as an additional flag only if floating-point math occurs in the hot path (e.g., in scaling or arithmetic), which is possible in the Huffman weight scaling.
+- `-fvpt` adds value profiling-based transformations, synergizing with `-fprofile-use`.  
+- Omitted flags such as `-floop-parallelize-all`, `-floop-strip-mine`, or `-floop-interchange` as parallelism and loop tiling are not clearly justified by the code analysis (sequential dependencies dominate).  
+- The list is kept to 26 main flags, as requested.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-funroll-loops", "reason": "Unrolls loops to reduce loop overhead in hot per-byte copy and processing loops."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables automatic vectorization of loops, critical for array and buffer operations."},
+  {"flag": "-fmove-loop-invariants", "reason": "Hoists loop-invariant computations, reducing redundant work inside hot loops."},
+  {"flag": "-ftree-loop-im", "reason": "Performs loop-invariant motion at the tree-SSA level, further reducing redundant computations."},
+  {"flag": "-ftree-loop-distribution", "reason": "Splits complex loops to improve vectorization and reduce dependencies."},
+  {"flag": "-ftree-loop-ivcanon", "reason": "Canonicalizes induction variables, improving further loop optimizations."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant branches outside loops, reducing branch overhead in per-byte processing."},
+  {"flag": "-falign-loops=32", "reason": "Aligns loops to 32-byte boundaries for better instruction cache efficiency."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Emits prefetch instructions for memory accesses in loops, lowering memory latency in large array accesses."},
+  {"flag": "-finline-functions", "reason": "Aggressively inlines small functions, crucial for frequent calls in tight loops."},
+  {"flag": "-fpartial-inlining", "reason": "Splits functions, enabling more inlining opportunities for hot paths."},
+  {"flag": "-freorder-functions", "reason": "Reorders functions for better code locality, improving instruction cache use."},
+  {"flag": "-fipa-cp", "reason": "Enables interprocedural constant propagation, allowing more cross-function optimization."},
+  {"flag": "-fipa-pta", "reason": "Improves pointer alias analysis, enabling further optimizations on arrays and struct accesses."},
+  {"flag": "-fipa-sra", "reason": "Scalar replacement of aggregates enables better register allocation for struct fields."},
+  {"flag": "-fipa-pure-const", "reason": "Identifies pure/const functions for further optimization, reducing redundant calls."},
+  {"flag": "-fipa-profile", "reason": "Uses interprocedural profiling for better inlining and layout decisions when combined with PGO."},
+  {"flag": "-flto", "reason": "Enables link-time optimization, allowing cross-file inlining and whole-program optimization."},
+  {"flag": "-falign-functions=32", "reason": "Aligns functions to 32-byte boundaries to maximize instruction fetch throughput."},
+  {"flag": "-ftree-vectorize", "reason": "Enables vectorization on the tree-SSA level, essential for buffer and array operations."},
+  {"flag": "-fbranch-probabilities", "reason": "Uses profile or static hints for branch prediction, reducing misprediction costs in hot loops."},
+  {"flag": "-freorder-blocks", "reason": "Reorders basic blocks to improve fall-through and branch prediction in control-heavy code."},
+  {"flag": "-ftree-switch-conversion", "reason": "Optimizes switch statements (e.g., in macros) for better branch performance."},
+  {"flag": "-fstrict-aliasing", "reason": "Enables strict alias analysis, allowing better optimization of memory accesses in struct/array code."},
+  {"flag": "-fgcse-after-reload", "reason": "Performs global common subexpression elimination after register allocation, further reducing redundant computations."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fprofile-use", "reason": "Enables profile-guided optimization, to tune unrolling, inlining, and branch prediction based on real execution data."},
+  {"flag": "-fvect-cost-model=dynamic", "reason": "Uses a dynamic cost model for vectorization to maximize speed in variable loop/data patterns."}
+]
+```
+
+**Note:**  
+- All main-section flags are selected and justified based on their direct relevance to bottlenecks in bzip2-style code: loop-heavy, branch- and function-call-heavy, pointer/array/memory access, and cache effects.
+- Only two additional flags are chosen: `-fprofile-use` (profile-guided optimization is highly impactful for hot-path code) and `-fvect-cost-model=dynamic` (ensures vectorization is applied where most beneficial), both directly referenced in the manual as significant for performance.
+- Flags are cross-checked with their manual descriptions and the structural analysis; only those offering strong measurable benefit are included.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-finline-functions", "reason": "Inlining reduces function call overhead in the hot loop, especially critical due to frequent calls to main1."},
+  {"flag": "-flto", "reason": "Link Time Optimization enables cross-file inlining and whole-program analysis for further function call elimination."},
+  {"flag": "-fwhole-program", "reason": "Allows more aggressive interprocedural optimization by assuming the compiler can see the entire program."},
+  {"flag": "-funroll-loops", "reason": "Unrolling the main loop reduces loop control overhead, benefiting tight, high-iteration loops."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables SIMD vectorization for loops, which can accelerate loop-heavy code."},
+  {"flag": "-ftree-loop-optimize", "reason": "Activates a suite of loop optimizations essential for tight, performance-critical loops."},
+  {"flag": "-fmove-loop-invariants", "reason": "Moves loop-invariant computations outside the loop, reducing redundant calculations."},
+  {"flag": "-funswitch-loops", "reason": "Moves conditionals out of loops, particularly useful if the last-iteration conditional is present."},
+  {"flag": "-fbranch-probabilities", "reason": "Improves branch prediction based on profile data, useful for predictable loop conditionals."},
+  {"flag": "-freorder-blocks", "reason": "Reorders basic blocks for better branch prediction and instruction cache performance."},
+  {"flag": "-freorder-functions", "reason": "Places hot functions closer together, improving cache locality."},
+  {"flag": "-ftree-loop-im", "reason": "Hoists invariant computations out of the loop, reducing per-iteration work."},
+  {"flag": "-ftree-loop-distribution", "reason": "Splits loops to enable better vectorization and cache performance."},
+  {"flag": "-ftree-loop-ivcanon", "reason": "Canonicalizes induction variables for more effective loop optimizations."},
+  {"flag": "-ftree-loop-linear", "reason": "Applies linear loop transformations to expose further optimization opportunities."},
+  {"flag": "-fpeel-loops", "reason": "Peels iterations off loops to expose more optimization opportunities (e.g., removing the last-iteration conditional)."},
+  {"flag": "-fsplit-loops", "reason": "Splits loops with multiple exits for more effective optimization."},
+  {"flag": "-ftree-loop-distribute-patterns", "reason": "Recognizes and splits loops with certain patterns for better vectorization and unrolling."},
+  {"flag": "-fipa-cp", "reason": "Interprocedural constant propagation reduces redundant computations across function calls."},
+  {"flag": "-fipa-pta", "reason": "Enables more precise interprocedural pointer analysis, which improves aliasing and optimization."},
+  {"flag": "-fipa-profile", "reason": "Uses profile data to guide inlining and other interprocedural optimizations."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Further improves code layout for hot paths, reducing instruction-cache misses."},
+  {"flag": "-ftree-sra", "reason": "Promotes scalar replacement of aggregates, improving register usage and reducing memory traffic."},
+  {"flag": "-ftree-ter", "reason": "Temporary expression replacement eliminates unnecessary reloads and stores in hot code."},
+  {"flag": "-fstore-merging", "reason": "Merges adjacent stores to improve memory bandwidth efficiency, beneficial in tight loops."},
+  {"flag": "-ftree-vrp", "reason": "Value range propagation helps enable further optimization by deducing variable ranges, aiding tight loop code."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fprefetch-loop-arrays", "reason": "Inserts prefetch instructions for memory accesses in loops, reducing cache misses if main1 accesses large arrays."},
+  {"flag": "-fprofile-use", "reason": "Profile-guided optimization enables aggressive tuning of hot code paths, branch prediction, and inlining based on actual usage."}
+]
+```
+
+**Notes:**
+- The main list prioritizes loop, function, and branch flags, as those structures dominate runtime.
+- `-fprefetch-loop-arrays` and `-fprofile-use` are outside the strict expert groupings but have strong, direct impact on loop and call-heavy code.
+- Flags like `-ffast-math` or float-specific flags are not included, as the program analysis does not mention floating-point math as a bottleneck.
+- If `main1` is not thread-safe or not suitable for parallelization, flags like `-ftree-parallelize-loops` are omitted.
+- The list is trimmed to 26 main flags, with clear justifications for each, tightly focused on the structures and issues identified in the analysis.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-funroll-loops", "reason": "Unrolls loops with known bounds, reducing loop overhead in hot buffer and memory copy code."},
+  {"flag": "-ftree-loop-vectorize", "reason": "Enables automatic SIMD vectorization for loops, critical for byte copying and buffer operations."},
+  {"flag": "-ftree-vectorize", "reason": "Explicitly enables all vectorization passes, maximizing SIMD usage in tight loops."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant branches outside of loops, reducing per-iteration branch cost."},
+  {"flag": "-fmove-loop-invariants", "reason": "Hoists invariant computations out of loops, improving loop efficiency."},
+  {"flag": "-ftree-loop-im", "reason": "Enables more advanced loop-invariant motion optimizations, reducing redundant calculations inside loops."},
+  {"flag": "-finline-functions", "reason": "Aggressively inlines small, frequently-called utility functions, reducing call overhead in I/O and processing paths."},
+  {"flag": "-finline-small-functions", "reason": "Ensures very small functions are always inlined, essential for performance-critical utility functions."},
+  {"flag": "-finline-functions-called-once", "reason": "Inlines functions used only at a single call site, reducing call/return overhead and improving code layout."},
+  {"flag": "-flto", "reason": "Link-time optimization enables inlining and optimization across translation units, crucial for maximizing interprocedural optimizations."},
+  {"flag": "-fipa-cp-clone", "reason": "Enables interprocedural constant propagation and cloning, allowing for more aggressive specialization of hot functions."},
+  {"flag": "-fipa-reference", "reason": "Improves static variable and pointer analysis, enabling better dead code elimination and constant propagation."},
+  {"flag": "-fipa-pta", "reason": "Points-to analysis enables better aliasing decisions and more precise optimizations in buffer and pointer-heavy code."},
+  {"flag": "-fmerge-all-constants", "reason": "Deduplicates identical constants, improving cache locality and reducing code size."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Reorders code layout based on execution profile, improving instruction cache locality and branch prediction."},
+  {"flag": "-freorder-functions", "reason": "Arranges functions to optimize for I-cache and cold/hot path separation, which is impactful in code with many utility functions."},
+  {"flag": "-fprofile-use", "reason": "Profile-guided optimization enables the compiler to optimize real hot paths, especially for branch prediction and inlining."},
+  {"flag": "-fbranch-probabilities", "reason": "Uses profile data to optimize branch prediction, crucial in code with frequent error checks and conditional paths."},
+  {"flag": "-fsection-anchors", "reason": "Improves address calculation and reduces GOT accesses, beneficial for code with many small functions and static data."},
+  {"flag": "-fgcse-after-reload", "reason": "Eliminates redundant computations after register allocation, reducing unnecessary instructions in hot loops."},
+  {"flag": "-fcprop-registers", "reason": "Propagates register copies after allocation, reducing unnecessary moves and improving pipeline utilization."},
+  {"flag": "-frename-registers", "reason": "Avoids false dependencies and enables better scheduling on modern CPUs, important for tight loops and inlined functions."},
+  {"flag": "-ffunction-sections", "reason": "Places each function in its own section, allowing the linker to optimize code layout for speed."},
+  {"flag": "-fdata-sections", "reason": "Enables data section splitting, improving data locality when combined with advanced linkers."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Enables prefetch instructions for arrays in loops, reducing memory latency in buffer processing."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-fauto-profile", "reason": "Provides sampling-based feedback-directed optimization when PGO is not available, boosting branch and hot-path optimization."}
+]
+```
+
+**Notes:**  
+- All included flags are either directly justified by the critical program structures (loops, small hot functions, memory/buffer handling, branching) or by the GCC manual description as having direct, high-impact speed benefits for this code.
+- Only one additional flag outside the expert groupings is included, as `-fauto-profile` offers a direct speed boost when `-fprofile-use` is not feasible.
+Most impactful flags for execution speed:
+```json
+[
+  {"flag": "-floop-vectorize", "reason": "Enables SIMD vectorization for loops, significantly improving data-parallel loop performance."},
+  {"flag": "-funroll-loops", "reason": "Unrolls loops to reduce overhead and expose further optimization opportunities in performance-critical loops."},
+  {"flag": "-ftree-loop-distribution", "reason": "Splits complex loops, improving cache use and vectorization potential for tight computational loops."},
+  {"flag": "-funswitch-loops", "reason": "Moves loop-invariant branches out of loops, reducing branch mispredictions in hot loops."},
+  {"flag": "-floop-interchange", "reason": "Reorders nested loops to maximize cache locality and vectorization for multidimensional array accesses."},
+  {"flag": "-fmove-loop-invariants", "reason": "Hoists invariant computations out of loops, reducing redundant work."},
+  {"flag": "-fpeel-loops", "reason": "Splits off iteration(s) to enable further optimizations inside loops with non-uniform boundaries."},
+  {"flag": "-ftree-loop-im", "reason": "Moves invariant stores outside loops, decreasing memory traffic in critical loops."},
+  {"flag": "-ftree-loop-ivcanon", "reason": "Canonicalizes loop induction variables, enabling other optimizations."},
+  {"flag": "-ftree-dominator-opts", "reason": "Optimizes the code structure using dominator tree analysis, improving overall code efficiency."},
+  {"flag": "-freorder-blocks", "reason": "Reorders code blocks to favor fall-through of hot code paths, reducing branch mispredictions."},
+  {"flag": "-freorder-blocks-and-partition", "reason": "Partitions and reorders code blocks to keep hot code together, improving cache locality."},
+  {"flag": "-finline-functions", "reason": "Inlines small and hot functions, reducing call overhead and enabling further optimization."},
+  {"flag": "-fipa-cp-clone", "reason": "Enables interprocedural constant propagation and cloning, specializing functions for constant arguments."},
+  {"flag": "-fipa-icf", "reason": "Identifies and merges identical functions, reducing binary size and improving instruction cache performance."},
+  {"flag": "-fipa-profile", "reason": "Uses interprocedural profile information for better inlining and specialization decisions."},
+  {"flag": "-ftree-sra", "reason": "Scalar replacement of aggregates, enabling more efficient register allocation and computation."},
+  {"flag": "-fipa-sra", "reason": "Performs interprocedural scalar replacement of aggregates, improving argument passing and computation."},
+  {"flag": "-ftree-ter", "reason": "Temporary expression replacement, reducing redundant computations."},
+  {"flag": "-fipa-pta", "reason": "Performs pointer tracking analysis across functions, enabling better aliasing and optimization."},
+  {"flag": "-fipa-ra", "reason": "Interprocedural register allocation, reducing spills and improving instruction throughput."},
+  {"flag": "-ftree-ccp", "reason": "Constant propagation, reducing runtime computation and enabling further optimizations."},
+  {"flag": "-ftree-dce", "reason": "Dead code elimination, reducing code size and improving performance by removing useless code."},
+  {"flag": "-ftree-fre", "reason": "Full redundancy elimination, reducing redundant computations in hot paths."},
+  {"flag": "-fprefetch-loop-arrays", "reason": "Inserts data prefetches for large array accesses in loops, reducing memory latency."},
+  {"flag": "-fbranch-probabilities", "reason": "Uses profile data to optimize branch prediction and code layout for hot code paths."}
+]
+```
+
+Additional impactful flags found outside expert groups (max 3):
+```json
+[
+  {"flag": "-ffast-math", "reason": "Enables aggressive math optimizations, significantly improving floating-point performance in compute-bound kernels."},
+  {"flag": "-fno-math-errno", "reason": "Disables errno updates for math functions, allowing faster single-instruction math operations."}
+]
+```
+
+**Notes:**
+- Flags like `-ffast-math` and `-fno-math-errno` are included in the additional section since they have strong direct impact per the manual, but aren't listed in the expert groupings.
+- The main flag list is capped at 26, with careful selection from the expert groupings, focusing on loop, function, branch, and memory optimizations, as the program is performance-critical and likely dominated by these code structures.
+- Unselected flags from groupings either duplicate effects or are less impactful for this program profile.

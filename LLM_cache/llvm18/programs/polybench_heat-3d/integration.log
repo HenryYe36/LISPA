@@ -1,0 +1,38 @@
+Step 1: Identify the most impactful code structures based on the provided program analysis.
+The most impactful code structures in the provided program are the deeply nested loops, non-contiguous memory access, complex arithmetic operations, and lack of parallelization.
+
+Step 2: For each structure, select relevant passes from the expert groupings above.
+Based on the expert groupings and the structures identified, the relevant passes are:
+- Loop structures: 'loop-rotate', 'indvars','loop-vectorize', 'loop-unroll','loop-deletion'
+- Memory access: 'gvn', 'dse', 'memcpyopt', 'sroa', 'mem2reg'
+- Arithmetic operations: 'instcombine', 'early-cse<memssa>', 'simplifycfg', 'aggressive-instcombine', 'sccp', 'bdce', 'div-rem-pairs'
+- Lack of parallelization: 'sink', 'speculative-execution'
+
+Step 3: Cross-check those passes with their descriptions in the manual and keep only those with significant performance impact according to the analysis.
+After cross-checking the selected passes with their descriptions, the following passes are identified to have a significant performance impact:
+- "loop-unroll": because it reduces loop control overhead.
+- "loop-vectorize": because it transforms instructions into vector instructions, taking advantage of SIMD instructions.
+- "dse": because it eliminates redundant memory stores, improving memory efficiency.
+- "sroa": because it can optimize memory layout by breaking up aggregate allocations into individual allocations.
+- "instcombine": because it simplifies complex arithmetic operations into fewer operations.
+- "sccp": because it optimizes constant expressions, which can be prevalent in arithmetic operations.
+- "sink": because it moves instructions into successor blocks, potentially enabling more parallelization.
+
+Step 4: If you identify additional impactful passes in the manual not in expert groupings, include them in a separate section.
+
+Output Format:
+
+Most impactful passes for execution speed:
+[
+  {"passes": "loop-unroll", "reason": "Reduces loop control overhead."},
+  {"passes": "loop-vectorize", "reason": "Transforms instructions into vector instructions, taking advantage of SIMD instructions."},
+  {"passes": "dse", "reason": "Eliminates redundant memory stores, improving memory efficiency."},
+  {"passes": "sroa", "reason": "Can optimize memory layout by breaking up aggregate allocations into individual allocations."},
+  {"passes": "instcombine", "reason": "Simplifies complex arithmetic operations into fewer operations."},
+  {"passes": "sccp", "reason": "Optimizes constant expressions, which can be prevalent in arithmetic operations."},
+  {"passes": "sink", "reason": "Moves instructions into successor blocks, potentially enabling more parallelization."}
+]
+
+Additional impactful passes found outside expert groups:
+[
+]

@@ -1,0 +1,42 @@
+# secrets
+llm_config.json
+.env
+# Python / OS / IDE
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+nohup.out
+# build products inside benchmark directories
+bench/**/a.out
+bench/**/*.o
+bench/**/*.bc
+bench/**/*.ll
+bench/**/*.gcda
+bench/**/ftmp_out
+bench/**/tmp_bat
+bench/**/_finfo_dataset
+bench/**/_lispa_ref_output
+bench/polybench/*/exec
+modern_program/**/a.out
+modern_program/**/*.o
+modern_program/**/*.bc
+modern_program/**/*.ll
+modern_program/**/ftmp_out
+modern_program/**/tmp_bat
+modern_program/**/_lispa_ref_output
+bench/**/*.bc-*
+bench/**/ftmp_out*
+bench/**/*-std
+bench/**/tmp-ccc-diff
+bench/cbench/*/src/output_large*
+bench/cbench/office_rsynth/src/large_output.au
+bench/cbench/automotive_qsort1/src/sorted_output.dat
+modern_program/**/*.bc-*
+modern_program/**/_lispa_out_cmp
+# run outputs
+results/
+results_*/
+# local environments and editors
+.venv/
+.vscode/

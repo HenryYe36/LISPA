@@ -1,0 +1,19 @@
+{
+  "benchmark": "cbench_automotive_susan_c",
+  "impactful_flags": [
+    "function(aggressive-instcombine)",
+    "function(gvn)",
+    "function(instcombine)",
+    "function(loop-vectorize)",
+    "function(memcpyopt)",
+    "function(sccp)",
+    "function(slp-vectorizer)",
+    "function(sroa)"
+  ],
+  "n_impactful": 8,
+  "rejected_by_validator": [],
+  "_meta": {
+    "source": "imported from the submission run (automotive_susan_c_4_ZCoT)",
+    "imported": true
+  }
+}

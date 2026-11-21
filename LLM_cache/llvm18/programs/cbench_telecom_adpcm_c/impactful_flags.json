@@ -1,0 +1,19 @@
+{
+  "benchmark": "cbench_telecom_adpcm_c",
+  "impactful_flags": [
+    "function(aggressive-instcombine)",
+    "function(bdce)",
+    "function(gvn)",
+    "function(jump-threading)",
+    "function(loop-vectorize)",
+    "function(mem2reg)",
+    "function(sccp)",
+    "function(tailcallelim)"
+  ],
+  "n_impactful": 8,
+  "rejected_by_validator": [],
+  "_meta": {
+    "source": "imported from the submission run (telecom_adpcm_c_4_ZCoT)",
+    "imported": true
+  }
+}

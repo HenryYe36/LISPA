@@ -1,0 +1,31 @@
+Step 1: Identification of impactful code structures
+- Loops: Both programs have performance-critical loops.
+- Function calls: "rawcaudio.c" has a function call inside a loop, which could be a performance bottleneck.
+- Control Flow: Both programs contain conditionals inside the loops, which could cause branch mispredictions.
+- Memory Access: "adpcm.c" uses look-up tables, and "rawcaudio.c" has memory copying operations inside the loop.
+- Scalar Operations: "adpcm.c" contains many scalar operations in the loop.
+
+Step 2: Select relevant passes for each structure
+- Loops: loop-rotate, indvars, loop-vectorize, loop-unroll, loop-deletion
+- Function calls: sink, speculative-execution
+- Control Flow: jump-threading, tailcallelim, break-crit-edges
+- Memory Access: gvn, dse, memcpyopt, sroa, mem2reg
+- Scalar Operations: reassociate, sccp, correlated-propagation, adce, constraint-elimination
+
+Step 3: Cross-check with the descriptions in the manual
+- Most impactful passes for execution speed:
+
+  - loop-vectorize: Can speed up loops by processing multiple data points at once. (For loops in both programs)
+  - loop-unroll: Unrolling loops can reduce the overhead of loop control and increase instruction-level parallelism. (For loops in both programs)
+  - mem2reg: Promoting memory references to register references can reduce memory access time. (For memory access in "adpcm.c")
+  - jump-threading: Can optimize control flow by finding distinct threads of control flow running through a basic block. (For control flow in both programs)
+  - tailcallelim: Moves instructions into successor blocks, reducing execution paths where results aren’t needed. (For function calls in "rawcaudio.c")
+  - sccp: Propagates constants and assumes values are constant unless proven otherwise, which can simplify computations. (For scalar operations in "adpcm.c")
+  - gvn: Performs global value numbering to eliminate fully and partially redundant instructions. (For memory access in "adpcm.c")
+
+Step 4: Additional impactful passes
+- Additional impactful passes found outside expert groups:
+  
+  - bdce: This pass is similar to DCE, but it rechecks instructions that were used by removed instructions to see if they are newly dead. (For function calls in "rawcaudio.c", as this could remove unnecessary state copying operations)
+  - simplifycfg: Performs dead code elimination and basic block merging. (For control flow in both programs, as this can simplify the control flow and remove unnecessary code)
+  - aggressive-instcombine: Combines expression patterns to form expressions with fewer, simple instructions. (For scalar operations in "adpcm.c", as this can simplify the computations)

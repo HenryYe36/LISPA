@@ -1,0 +1,19 @@
+{
+  "benchmark": "polybench_lu",
+  "impactful_flags": [
+    "function(gvn)",
+    "function(loop-vectorize)",
+    "function(memcpyopt)",
+    "function(slp-vectorizer)",
+    "function(sroa)",
+    "function(vector-combine)"
+  ],
+  "n_impactful": 6,
+  "rejected_by_validator": [
+    "indvars"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (lu_4_ZCoT)",
+    "imported": true
+  }
+}

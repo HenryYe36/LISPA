@@ -1,0 +1,15 @@
+{
+  "benchmark": "polybench_nussinov",
+  "impactful_flags": [
+    "function(gvn)",
+    "function(instcombine)",
+    "function(jump-threading)",
+    "function(memcpyopt)"
+  ],
+  "n_impactful": 4,
+  "rejected_by_validator": [],
+  "_meta": {
+    "source": "imported from the submission run (nussinov_4_ZCoT)",
+    "imported": true
+  }
+}

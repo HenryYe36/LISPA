@@ -1,0 +1,22 @@
+{
+  "benchmark": "polybench_cholesky",
+  "impactful_flags": [
+    "function(gvn)",
+    "function(instcombine)",
+    "function(loop-vectorize)",
+    "function(mem2reg)",
+    "function(memcpyopt)",
+    "function(sccp)",
+    "function(sink)"
+  ],
+  "n_impactful": 7,
+  "rejected_by_validator": [
+    "indvars",
+    "loop-unroll",
+    "simplifycfg"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (cholesky_4_ZCoT)",
+    "imported": true
+  }
+}

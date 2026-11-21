@@ -1,0 +1,46 @@
+Step 1: 
+From the program structure analysis, the most impactful code structures are: 
+  - Loops: Nested loops in `init_array` and `kernel_lu` functions.
+  - Memory Access Patterns: Inefficient memory access can lead to cache misses.
+  - Vectorization: Lack of vectorization could slow down execution speed.
+
+Step 2 & 3: 
+For each structure, select relevant passes from the expert groupings and cross-check those passes with their descriptions in the manual.
+
+Loops:
+  - 'loop-unroll': This pass can unroll the nested loops, which may reduce loop control overhead and improve instruction-level parallelism.
+  - 'indvars': This transformation can simplify the induction variables in the loops, making it easier for subsequent transformations.
+  - 'loop-vectorize': This pass can vectorize loops, which could potentially speed up the execution.
+
+Memory Access Patterns:
+  - 'gvn': This pass performs global value numbering to eliminate fully redundant instructions, which could help in reducing memory operations.
+  - 'memcpyopt': This pass eliminates memcpy calls, reducing memory operations.
+  - 'sroa': This transform breaks up alloca instructions, which could reduce memory operations involving aggregate type structures.
+
+Vectorization:
+  - 'slp-vectorizer': This pass combines instructions into vector instructions, which could speed up the execution.
+  - 'vector-combine': This pass combines vector instructions into fewer, simpler vector instructions, improving execution speed.
+
+Step 4: Additional impactful passes in the manual not in expert groupings.
+
+There are no additional impactful passes identified in the manual that are not in the expert groupings.
+
+
+Output:
+
+Most impactful passes for execution speed:
+  [
+    {"loop-unroll": "Reduces loop control overhead and improves instruction-level parallelism."},
+    {"indvars": "Simplifies the induction variables in the loops, making it easier for subsequent transformations."},
+    {"loop-vectorize": "Vectorizes loops, which could potentially speed up the execution."},
+    {"gvn": "Performs global value numbering to eliminate fully redundant instructions, reducing memory operations."},
+    {"memcpyopt": "Eliminates memcpy calls, reducing memory operations."},
+    {"sroa": "Breaks up alloca instructions, reducing memory operations involving aggregate type structures."},
+    {"slp-vectorizer": "Combines instructions into vector instructions, which could speed up the execution."},
+    {"vector-combine": "Combines vector instructions into fewer, simpler vector instructions, improving execution speed."},
+  ]
+
+Additional impactful passes found outside expert groups:
+  [
+    // None
+  ]

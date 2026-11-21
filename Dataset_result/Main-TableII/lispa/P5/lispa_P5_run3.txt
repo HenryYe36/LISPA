@@ -1,0 +1,13 @@
+[37m
+    	    ____                            
+    	   / __ )____  __  ______  ________
+    	  / __  / __ \/ / / / __ \/ ___/ _ \
+    	 / /_/ / /_/ / /_/ / / / / /__/  __/
+    	/_____/\____/\__,_/_/ /_/\___/\___/
+    
+    [ Bounce: Reliable High-Dimensional Bayesian Optimization     ] 
+    [ Algorithm for Combinatorial and Mixed Spaces ]
+    [0m
+Starting Bounce optimization...
+[lispa] evals=20 t=6160.6s batch_speedup=[0.9726, 1.0122, 0.8075, 0.6843, 0.6016, 0.5967, 0.6045, 0.6298, 1.1967, 0.63, 1.0263, 0.386, 0.8807, 1.3667, 1.1919, 1.0447, 1.1061, 1.0608, 0.6426, 0.6342] best_speedup=1.3667
+Bounce optimization completed.

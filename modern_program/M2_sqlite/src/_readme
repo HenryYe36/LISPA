@@ -1,0 +1,1 @@
+SQLite 3.49.1 amalgamation (sqlite.org, public domain) + official speedtest1.c workload (test/speedtest1.c). Runs the standard speedtest1 mix (inserts/selects/joins/updates/… ) on an in-memory DB, --size 30. Output = speedtest1 timing table (deterministic SQL result).

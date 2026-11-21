@@ -1,0 +1,53 @@
+Step 1: The most impactful code structures identified from the provided program analysis are:
+
+- File I/O operations
+- Loop structures
+- Function calls
+
+Step 2: Relevant passes for each structure from the expert groupings are:
+
+- For File I/O operations: `mem2reg`, `memcpyopt`, `sroa`, `gvn`, `dse` (Memory passes)
+- For Loop structures: `loop-rotate`, `indvars`, `loop-vectorize`, `loop-unroll`, `loop-deletion` (Loop passes)
+- For Function calls: `instcombine`, `early-cse<memssa>`, `sccp`, `bdce` (Function passes)
+
+Step 3: Cross-checking those passes with their descriptions in the manual:
+
+- `mem2reg`: Promotes memory references to be register references, which can help speed up file I/O operations.
+- `memcpyopt`: Performs transformations related to eliminating memcpy calls, which can help optimize file I/O operations.
+- `sroa`: Breaks up alloca instructions of aggregate type into individual instructions for each member, which can make file I/O operations more efficient.
+- `gvn`: Performs global value numbering to eliminate redundant instructions, which can help optimize the loop and function call structures.
+- `dse`: Performs a trivial dead store elimination that only considers basic-block local redundant stores, which can help optimize the loop and function call structures.
+- `loop-rotate`: A simple loop rotation transformation, which can help optimize the loop structure.
+- `indvars`: Transforms the induction variables into simpler forms, which can help optimize the loop structure.
+- `loop-vectorize`: Combines instructions inside basic blocks to form vector instructions, which can help optimize the loop structure.
+- `loop-unroll`: Performs a simple loop unroller, which can help optimize the loop structure.
+- `loop-deletion`: Responsible for eliminating loops that have no side effects, which can help optimize the loop structure.
+- `instcombine`: Combine instructions to form fewer, simple instructions, which can help optimize the function call structures.
+- `early-cse<memssa>`: Performs a simple and fast global common subexpression elimination and global redundancy elimination, which can help optimize the function call structures.
+- `sccp`: Sparse conditional constant propagation and merging, which can help optimize the function call structures.
+- `bdce`: Similar to DCE, but it rechecks instructions that were used by removed instructions to see if they are newly dead, which can help optimize the function call structures.
+
+Step 4: Additional impactful passes in the manual not in expert groupings: None found.
+
+Output:
+
+Most impactful passes for execution speed:
+[
+  {"pass": "mem2reg", "reason": "Promotes memory references to be register references, which can speed up file I/O operations."},
+  {"pass": "memcpyopt", "reason": "Eliminates memcpy calls, which can optimize file I/O operations."},
+  {"pass": "sroa", "reason": "Breaks up alloca instructions of aggregate type into individual instructions, which can optimize file I/O operations."},
+  {"pass": "gvn", "reason": "Eliminates redundant instructions, which can optimize the loop and function call structures."},
+  {"pass": "dse", "reason": "Eliminates redundant stores, which can optimize the loop and function call structures."},
+  {"pass": "loop-rotate", "reason": "Optimizes the loop structure through a simple loop rotation transformation."},
+  {"pass": "indvars", "reason": "Transforms induction variables into simpler forms, which can optimize the loop structure."},
+  {"pass": "loop-vectorize", "reason": "Forms vector instructions, which can optimize the loop structure."},
+  {"pass": "loop-unroll", "reason": "Unrolls loops, which can optimize the loop structure."},
+  {"pass": "loop-deletion", "reason": "Eliminates loops that have no side effects, which can optimize the loop structure."},
+  {"pass": "instcombine", "reason": "Combines instructions into fewer, simpler ones, which can optimize the function call structures."},
+  {"pass": "early-cse<memssa>", "reason": "Eliminates common subexpressions, which can optimize the function call structures."},
+  {"pass": "sccp", "reason": "Performs sparse conditional constant propagation and merging, which can optimize the function call structures."},
+  {"pass": "bdce", "reason": "Rechecks instructions used by removed instructions to see if they are newly dead, which can optimize the function call structures."}
+]
+
+Additional impactful passes found outside expert groups:
+[]

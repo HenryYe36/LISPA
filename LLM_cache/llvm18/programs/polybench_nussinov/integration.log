@@ -1,0 +1,33 @@
+Step 1: Identification of impactful code structures
+- Loops: Both Nussinov.orig.c and nussinov.c have nested loops that are performance-critical.
+- Conditional Statements: Both programs have conditional statements inside the loops that can prevent optimizations and increase branch mispredictions.
+- Memory Access: Both programs frequently access 2D arrays, which could cause cache misses and impact speed.
+- Function Calls: Nussinov.c has function calls inside the loops, which can introduce overhead.
+
+Step 2: Selection of relevant passes for each structure
+- Loops: 'loop-rotate', 'indvars', 'loop-vectorize', 'loop-unroll', 'loop-deletion'
+- Conditional Statements: 'jump-threading', 'tailcallelim', 'break-crit-edges', 'reassociate'
+- Memory Access: 'gvn', 'dse', 'memcpyopt', 'sroa', 'mem2reg'
+- Function Calls: 'instcombine', 'early-cse<memssa>', 'simplifycfg', 'aggressive-instcombine'
+
+Step 3: Cross-checking passes with the manual
+- Loops: 'loop-unroll' (this pass performs a simple loop unroller. It works best when loops have been canonicalized by the indvars pass)
+- Conditional Statements: 'jump-threading' (this pass tries to find distinct threads of control flow running through a basic block. It looks at blocks that have multiple predecessors and successors)
+- Memory Access: 'gvn' (this pass performs global value numbering to eliminate fully redundant instructions), 'memcpyopt' (this pass performs various transformations related to eliminating memcpy calls)
+- Function Calls: 'instcombine' (this pass combines instructions to form fewer, simple instructions)
+
+Step 4: Additional impactful passes
+- None found
+
+Output:
+- Most impactful passes for execution speed:
+  [
+    {"passes": "loop-unroll", "reason": "Reduces the overhead of loop control and exposes opportunities for instruction-level parallelism."},
+    {"passes": "jump-threading", "reason": "Minimizes the cost of branch mispredictions by finding distinct threads of control flow."},
+    {"passes": "gvn", "reason": "Eliminates fully redundant instructions, improving memory access efficiency."},
+    {"passes": "memcpyopt", "reason": "Eliminates memcpy calls, improving memory access efficiency."},
+    {"passes": "instcombine", "reason": "Combines instructions to form fewer, simpler instructions, reducing function call overhead."}
+  ]
+- Additional impactful passess found outside expert groups:
+  [
+  ]

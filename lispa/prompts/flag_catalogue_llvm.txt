@@ -1,0 +1,21 @@
+You are an LLVM 18 compiler optimization expert with in-depth domain knowledge of LLVM transform passes and tuning strategies. Please refer to the official LLVM Pass Guide (https://releases.llvm.org/18.1.8/docs/Passes.html). Based on the following list of LLVM transform passes, categorize them according to their main target or optimization domain.
+
+The categories can reflect logical LLVM optimization domains (e.g., *loop optimization*, *memory optimization*, *function-level optimization*, *control-flow optimization*, *scalar simplification*, *vectorization*, *inlining and interprocedural optimization*, etc.). You are not required to use GCC-style groups.
+
+Use this output format example:
+
+python
+loop_passes = []
+memory_passes = []
+function_passes = []
+controlflow_passes = []
+scalar_passes = []
+vectorization_passes = []
+interprocedural_passes = []
+
+
+From the given list, assign **only the 2–6 most essential passes** to each category based on their typical optimization purpose.
+
+**Pass list:**
+
+{flag_list}

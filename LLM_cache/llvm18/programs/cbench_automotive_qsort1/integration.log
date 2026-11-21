@@ -1,0 +1,31 @@
+Step 1: Identify the most impactful code structures based on the provided program analysis.
+- From the program analysis of qsort_large.c, qsort.c, and loop-wrap.c, we can see that the most impactful code structures are loops, function calls, and memory access patterns. 
+
+Step 2: For each structure, select relevant passes from the expert groupings above.
+- For loops, we select the passes from the 'loop_passes' category: 'loop-rotate', 'indvars', 'loop-vectorize', 'loop-unroll', and 'loop-deletion'.
+- For function calls, we select the passes from the 'function_passes' category: 'instcombine', 'early-cse<memssa>', 'simplifycfg', 'aggressive-instcombine', 'sccp', 'bdce', and 'div-rem-pairs'.
+- For memory access patterns, we select the passes from the 'memory_passes' category: 'gvn', 'dse', 'memcpyopt', 'sroa', and 'mem2reg'. 
+
+Step 3: Cross-check those passes with their descriptions in the manual and keep only those with significant performance impact according to the analysis.
+- For loops, 'loop-vectorize' and 'loop-unroll' are selected as they combine instructions inside basic blocks to form vector instructions and perform a simple loop unroller respectively, which can significantly improve the performance of loops.
+- For function calls, 'instcombine', 'early-cse<memssa>', 'aggressive-instcombine', and 'sccp' are selected as they combine instructions to form fewer, simple instructions, perform a simple and fast global common subexpression elimination and global redundancy elimination based on the SSA form, and assume values are constant unless proven otherwise which can improve the efficiency of function calls.
+- For memory access patterns, 'gvn', 'dse', and 'memcpyopt' are selected as they perform global value numbering to eliminate fully and partially redundant instructions, eliminate basic-block local redundant stores, and perform various transformations related to eliminating memcpy calls respectively, which can significantly improve memory access patterns.
+
+Step 4: Identify additional impactful passes in the manual not in expert groupings.
+- No additional impactful passes were found outside of the expert groupings.
+
+Output:
+- Most impactful passes for execution speed:
+  [
+    {"loop-vectorize": "It combines instructions inside basic blocks to form vector instructions, improving the performance of loops."},
+    {"loop-unroll": "It performs a simple loop unroller, improving the performance of loops."},
+    {"instcombine": "It combines instructions to form fewer, simple instructions, improving the efficiency of function calls."},
+    {"early-cse<memssa>": "It performs a simple and fast global common subexpression elimination and global redundancy elimination based on the SSA form, improving the efficiency of function calls."},
+    {"aggressive-instcombine": "It combines instructions to form fewer, simple instructions, improving the efficiency of function calls."},
+    {"sccp": "It assumes values are constant unless proven otherwise, improving the efficiency of function calls."},
+    {"gvn": "It performs global value numbering to eliminate fully and partially redundant instructions, improving memory access patterns."},
+    {"dse": "It eliminates basic-block local redundant stores, improving memory access patterns."},
+    {"memcpyopt": "It performs various transformations related to eliminating memcpy calls, improving memory access patterns."}
+  ]
+- Additional impactful passes found outside expert groups:
+  []

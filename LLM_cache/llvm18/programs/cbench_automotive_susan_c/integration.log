@@ -1,0 +1,28 @@
+Step 1: Identification of most impactful code structures:
+- Loop: The code contains a loop which iterates based on a value read from a file and in each iteration, it calls a function `main1`. The performance of this loop highly depends on the value read from the file.
+- Function Call: The function `main1` is being called inside the loop. The complexity of this function is unknown, but it can greatly affect the execution speed if it is complex and contains non-optimized computations.
+- File I/O: Reading from a file, which is a slow operation compared to memory access.
+
+Step 2: Selection of relevant passes from the expert groupings:
+- Loop: 'loop-rotate', 'indvars','loop-vectorize', 'loop-unroll','loop-deletion'
+- Function Call: 'instcombine', 'early-cse<memssa>', 'simplifycfg', 'aggressive-instcombine', 'sccp', 'bdce'
+- File I/O: 'gvn', 'dse', 'memcpyopt', 'sroa', 'mem2reg'
+
+Step 3: Cross-checking with the manual:
+- Most impactful passes for execution speed:
+  [
+    {"loop-unroll": "This pass unrolls the loop, which can improve performance if the loop contains a function call that is independent in each iteration."},
+    {"instcombine": "Simplifies the instructions within the function `main1` and could potentially reduce the computation time."},
+    {"gvn": "Eliminates redundant instructions which could be present in the file reading operation or within the `main1` function."},
+    {"memcpyopt": "If the function `main1` involves memory copy operations, this pass can optimize them."},
+    {"sccp": "Assumes values are constant unless proven otherwise, which could optimize the computation inside the function `main1`."},
+    {"sroa": "If the function `main1` contains alloca instructions of aggregate type, this pass can break them up into individual alloca instructions for each member."}
+  ]
+
+Step 4: Additional impactful passes found outside expert groups:
+  [
+    {"loop-vectorize": "If the computations inside the loop are independent, this pass can combine instructions inside basic blocks to form vector instructions, increasing the performance."},
+    {"simplifycfg": "This pass performs dead code elimination and basic block merging, which could be helpful if the function `main1` contains dead code or can be simplified."},
+    {"aggressive-instcombine": "Similar to instcombine, but more aggressive. This could further simplify computations inside `main1`."},
+    {"slp-vectorizer": "This pass combines instructions into vector instructions, which could be beneficial if the computations inside `main1` are independent."}
+  ]

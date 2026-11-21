@@ -1,0 +1,6 @@
+-rotate'
+-propagation'
+-checking
+-unroll'
+-unroll"
+-vectorize"

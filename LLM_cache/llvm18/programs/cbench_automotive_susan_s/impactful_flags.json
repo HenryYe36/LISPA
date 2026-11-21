@@ -1,0 +1,15 @@
+{
+  "benchmark": "cbench_automotive_susan_s",
+  "impactful_flags": [
+    "function(loop-vectorize)",
+    "function(mem2reg)"
+  ],
+  "n_impactful": 2,
+  "rejected_by_validator": [
+    "indvars"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (automotive_susan_s_4_ZCoT)",
+    "imported": true
+  }
+}

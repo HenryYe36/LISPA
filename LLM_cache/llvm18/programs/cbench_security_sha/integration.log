@@ -1,0 +1,27 @@
+Step 1: Based on the provided program analysis, the most impactful code structures are loops, function calls, memory access, and control flow.
+
+Step 2: Relevant passes for each structure from the expert groupings are as follows:
+- Loops: 'loop-rotate', 'indvars', 'loop-vectorize', 'loop-unroll', 'loop-deletion'
+- Function Calls: 'instcombine', 'early-cse<memssa>', 'simplifycfg', 'aggressive-instcombine', 'sccp', 'bdce', 'div-rem-pairs'
+- Memory Access: 'gvn', 'dse', 'memcpyopt', 'sroa', 'mem2reg', 'loop-load-elim'
+- Control Flow: 'jump-threading', 'tailcallelim', 'break-crit-edges', 'loop-simplifycfg'
+
+Step 3: Cross-checking those passes with their descriptions in the manual, we can identify those with significant performance impact:
+
+- Most impactful passes for execution speed:
+  [
+    {"loop-unroll": "This can reduce loop overhead and increase parallelism, especially for large array iterations in `sha_transform()`, `sha_update()`, and `byte_reverse()` functions."},
+    {"loop-vectorize": "This can transform loops into a SIMD model, improving execution speed, especially since the code did not utilize vectorization."},
+    {"mem2reg": "This can promote memory to register reducing costly memory access, which is useful considering direct memory access and repeated read-write operations to the same memory location."},
+    {"simplifycfg": "This can simplify the control flow graph and improve branch prediction, useful for control flow determined by preprocessor directives."},
+    {"inline": "This can inline functions, eliminating the call overhead, especially for the frequent calls to `sha_transform()` and `memcpy()` functions."},
+    {"gvn": "This can eliminate fully and partially redundant instructions, which is useful for repeated read-write operations to the same memory location."},
+    {"memcpyopt": "This can eliminate memcpy calls, which is relevant considering the frequent calls to `memcpy()` function."}
+  ]
+
+Step 4: Additional impactful passes found outside expert groups:
+  [
+    {"instcombine": "This pass can combine instructions into fewer, simpler ones, which can be beneficial for overall code optimization."},
+    {"early-cse<memssa>": "This pass performs global redundancy elimination which can improve the performance of the code."},
+    {"adce": "This pass aggressively tries to eliminate dead code which can improve the execution speed."}
+  ]

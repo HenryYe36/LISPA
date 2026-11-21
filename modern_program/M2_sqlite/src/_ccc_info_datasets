@@ -1,0 +1,5 @@
+1
+=====
+1
+--size 80 --memdb --nosync --verify > ftmp_out
+1

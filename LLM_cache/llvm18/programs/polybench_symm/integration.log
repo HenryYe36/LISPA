@@ -1,0 +1,25 @@
+Step 1: From the program analysis, the most impactful code structures are the three-level deep loop in the `kernel_symm` function, and the multiple array accesses within this loop. 
+
+Step 2: Based on the expert groupings, here are the relevant passes:
+- For the three-level deep loop: `loop-rotate`, `indvars`, `loop-vectorize`, `loop-unroll`, `loop-deletion` from loop_passes.
+- For the multiple array accesses: `gvn`, `dse`, `memcpyopt`, `sroa`, `mem2reg` from memory_passes.
+
+Step 3: Cross-checking with the LLVM manual, the passes that can significantly enhance performance include:
+
+- Most impactful passes for execution speed:
+  [
+    {"loop-unroll": "This pass can unroll the loops in `kernel_symm`, reducing the number of loop control instructions and increasing instruction-level parallelism."},
+    {"loop-vectorize": "This pass can vectorize computations inside the loop in `kernel_symm`, thus further improving performance."},
+    {"gvn": "This pass performs global value numbering to eliminate fully and partially redundant instructions, which can help optimize memory access pattern and reduce cache misses."},
+    {"dse": "This pass eliminates redundant stores, which can be beneficial in optimizing memory access."},
+    {"memcpyopt": "This pass performs transformations to eliminate memcpy calls, which can help optimize the multiple array accesses within the loops."},
+    {"sroa": "This pass breaks up alloca instructions of aggregate type into individual instructions for each member, which can simplify memory access within the loop."},
+    {"mem2reg": "This pass promotes memory references to be register references, which can help optimize memory access within the loop."}
+  ]
+
+Step 4: From the LLVM manual, there is no additional pass that needs to be considered outside the expert groupings for the identified code structures. 
+
+- Additional impactful passes found outside expert groups:
+  [
+  ]
+

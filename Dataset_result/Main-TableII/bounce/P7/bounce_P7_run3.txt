@@ -1,0 +1,265 @@
+[37m
+    	    ____                            
+    	   / __ )____  __  ______  ________
+    	  / __  / __ \/ / / / __ \/ ___/ _ \
+    	 / /_/ / /_/ / /_/ / / / / /__/  __/
+    	/_____/\____/\__,_/_/ /_/\___/\___/
+    
+    [ Bounce: Reliable High-Dimensional Bayesian Optimization     ] 
+    [ Algorithm for Combinatorial and Mixed Spaces ]
+    [0m
+[bounce-rerun] P7 polybench/nussinov run=3 name=bounce_P7_run3 pid=1 start=2026-11-17 07:51:44 +0000 cpus=[24, 25] torch_threads=2
+[bounce-rerun] -O3 build 0.13s, -O3 run 3.08s; run time limit per execution 60s, build time limit 300s
+[bounce-rerun] flag order of this run (pool shuffled, seed 1738811813): ['-ftree-forwprop', '-fsel-sched-pipelining', '-fselective-scheduling', '-foptimize-sibling-calls', '-fsched2-use-superblocks', '-falign-loops', '-fipa-bit-cp', '-ffloat-store', '-fexpensive-optimizations', '-fforward-propagate', '-fipa-icf', '-fif-conversion', '-fmodulo-sched', '-fcompare-elim', '-fsel-sched-pipelining-outer-loops', '-fsemantic-interposition', '-ftree-loop-if-convert', '-fdse', '-freschedule-modulo-scheduled-loops', '-fomit-frame-pointer', '-fcode-hoisting', '-ftree-loop-optimize', '-fipa-profile', '-fthread-jumps', '-ftree-coalesce-vars', '-ftree-loop-distribution', '-fira-loop-pressure', '-fgcse-las', '-fipa-vrp', '-fpartial-inlining', '-fssa-phiopt', '-fdevirtualize', '-fdelayed-branch', '-ftree-ccp', '-freorder-blocks', '-fipa-stack-alignment', '-fivopts', '-ftree-pre', '-fcx-fortran-rules', '-fcprop-registers', '-ftree-sink', '-fipa-reference-addressable', '-fsched-pressure', '-fcx-limited-range', '-ftree-loop-ivcanon', '-fipa-pta', '-ftree-copy-prop', '-floop-strip-mine', '-ftree-vectorize', '-ftree-reassoc', '-fsplit-loops', '-fearly-inlining', '-ftree-slsr', '-fcaller-saves', '-fpredictive-commoning', '-fsched-spec-insn-heuristic', '-ftree-vrp', '-fisolate-erroneous-paths-dereference', '-freorder-functions', '-ftree-bit-ccp', '-fkeep-static-consts', '-fcombine-stack-adjustments', '-ftree-builtin-call-dce', '-fsplit-paths', '-ftree-dce', '-fhoist-adjacent-loads', '-free', '-fconserve-stack', '-fkeep-static-functions', '-frerun-cse-after-loop', '-ftree-ter', '-fauto-inc-dec', '-fmodulo-sched-allow-regmoves', '-fsplit-wide-types-early', '-ftree-phiprop', '-faggressive-loop-optimizations', '-flra-remat', '-fschedule-insns2', '-falign-jumps', '-fipa-reference', '-ftree-loop-vectorize', '-findirect-inlining', '-ffinite-math-only', '-fdevirtualize-speculatively', '-fgcse-after-reload', '-funconstrained-commons', '-floop-parallelize-all', '-ffast-math', '-floop-unroll-and-jam', '-finline-functions', '-fmerge-constants', '-finline-small-functions', '-ffunction-sections', '-fisolate-erroneous-paths-attribute', '-fshrink-wrap', '-fsignaling-nans', '-fkeep-inline-functions', '-fdelete-null-pointer-checks', '-fprefetch-loop-arrays', '-fipa-pure-const', '-fipa-cp-clone', '-ftree-sra', '-fssa-backprop', '-ftree-partial-pre', '-fsched-spec-load-dangerous', '-fipa-sra', '-flive-range-shrinkage', '-frename-registers', '-fpeel-loops', '-ftree-loop-im', '-fdce', '-fipa-modref', '-funsafe-math-optimizations', '-fcse-follow-jumps', '-fsched-last-insn-heuristic', '-fsplit-wide-types', '-fmerge-all-constants', '-fsched-dep-count-heuristic', '-finline-functions-called-once', '-freciprocal-math', '-fsingle-precision-constant', '-fsched-spec-load', '-fshrink-wrap-separate', '-fcrossjumping', '-fmove-loop-invariants', '-ftree-scev-cprop', '-ffinite-loops', '-fstrict-aliasing', '-fstdarg-opt', '-fif-conversion2', '-funswitch-loops', '-fipa-ra', '-fsplit-ivs-in-unroller', '-ftree-fre', '-flimit-function-alignment', '-ftree-tail-merge', '-fschedule-fusion', '-ftree-loop-distribute-patterns', '-fallow-store-data-races', '-fdevirtualize-at-ltrans', '-fira-hoist-pressure', '-fstore-merging', '-falign-labels', '-ftree-dse', '-fsched-critical-path-heuristic', '-fsched-rank-heuristic', '-fgcse', '-fgcse-sm', '-floop-interchange', '-fcse-skip-blocks', '-fgcse-lm', '-ftree-pta', '-fgraphite-identity', '-ftree-ch', '-fselective-scheduling2', '-fschedule-insns', '-freorder-blocks-and-partition', '-ftree-loop-linear', '-falign-functions', '-ftree-switch-conversion', '-fsched-group-heuristic', '-ftree-dominator-opts']
+Updating number of new bins from 2 to 1
+🤖 Bounce will split at most 6 times.
+Parameter type ParameterType.BINARY gets 4/4 bins.
+Total number of bins: 4
+src_dir=/mnt/polybench/P7_nussinov D=162 n_impactful=0 n_init=20 ws_rows=0 initial_bins=4 max_runtime=6100s n_measure=5 vanilla=True
+maximum_number_evaluations_until_input_dim=200
+Starting Bounce optimization...
+[bounce-rerun] evals=20 t=1013.1s batch_speedup=[0.5975, 0.7317, 0.4163, 0.4271, 0.5699, 0.3903, 0.6689, 0.6823, 0.7333, 0.5522, 0.684, 0.6243, 0.4062, 0.6412, 0.448, 0.3828, 0.528, 0.4474, 0.8148, 0.5169] best_speedup=0.8148
+[bounce-rerun] evals=24 t=1214.8s batch_speedup=[0.4134, 0.4606, 0.7256, 0.748] best_speedup=0.8148
+🚀 Iteration 20 Time 1013.1069509983063: No improvement. Best function value -0.815
+🔎 Adjusting trust region by factor 0.004. Remaining budget: 1
+📏 Trust region has length 0.016 and minium l 1.000
+✂️ Splitting trust region
+[bounce-rerun] evals=28 t=1401.9s batch_speedup=[0.4456, 1.1843, 0.8457, 0.7244] best_speedup=1.1843
+✨ Iteration 24 Time 1214.8332204818726: [92mNew incumbent function value -1.184[0m
+🔎 Adjusting trust region by factor 0.062. Remaining budget: 3
+📏 Trust region has length 8.000 and minium l 1.000
+[bounce-rerun] evals=32 t=1552.4s batch_speedup=[1.0954, 1.1656, 1.1575, 1.1138] best_speedup=1.1843
+🚀 Iteration 28 Time 1401.9291253089905: No improvement. Best function value -1.184
+🔎 Adjusting trust region by factor 0.000. Remaining budget: 1
+📏 Trust region has length 0.002 and minium l 1.000
+✂️ Splitting trust region
+[bounce-rerun] evals=36 t=1701.1s batch_speedup=[1.1564, 1.1339, 1.1097, 1.1698] best_speedup=1.1843
+🚀 Iteration 32 Time 1552.4379246234894: No improvement. Best function value -1.184
+🔎 Adjusting trust region by factor 0.157. Remaining budget: 6
+📏 Trust region has length 2.520 and minium l 1.000
+[bounce-rerun] evals=40 t=1859.1s batch_speedup=[0.8319, 1.1492, 1.1329, 1.1523] best_speedup=1.1843
+🚀 Iteration 36 Time 1701.1334586143494: No improvement. Best function value -1.184
+🔎 Adjusting trust region by factor 0.157. Remaining budget: 2
+📏 Trust region has length 0.397 and minium l 1.000
+✂️ Splitting trust region
+[bounce-rerun] evals=44 t=2013.6s batch_speedup=[1.156, 1.1498, 1.1613, 1.1594] best_speedup=1.1843
+🚀 Iteration 40 Time 1859.0773358345032: No improvement. Best function value -1.184
+🔎 Adjusting trust region by factor 0.284. Remaining budget: 11
+📏 Trust region has length 9.075 and minium l 1.000
+[bounce-rerun] evals=48 t=2165.4s batch_speedup=[1.1472, 1.1409, 1.1976, 1.1587] best_speedup=1.1976
+✨ Iteration 44 Time 2013.6003367900848: [92mNew incumbent function value -1.198[0m
+🔎 Adjusting trust region by factor 0.284. Remaining budget: 7
+📏 Trust region has length 32.000 and minium l 1.000
+[bounce-rerun] evals=52 t=2318.3s batch_speedup=[1.1441, 1.1334, 1.1959, 1.147] best_speedup=1.1976
+🚀 Iteration 48 Time 2165.4370489120483: No improvement. Best function value -1.198
+🔎 Adjusting trust region by factor 0.010. Remaining budget: 3
+📏 Trust region has length 0.315 and minium l 1.000
+✂️ Splitting trust region
+[bounce-rerun] evals=56 t=2469.0s batch_speedup=[1.0897, 1.1252, 1.1413, 1.193] best_speedup=1.1976
+🚀 Iteration 52 Time 2318.348606824875: No improvement. Best function value -1.198
+🔎 Adjusting trust region by factor 0.526. Remaining budget: 23
+📏 Trust region has length 21.059 and minium l 1.000
+[bounce-rerun] evals=60 t=2620.2s batch_speedup=[1.1243, 1.1635, 1.1288, 1.1402] best_speedup=1.1976
+🚀 Iteration 56 Time 2469.0332210063934: No improvement. Best function value -1.198
+🔎 Adjusting trust region by factor 0.526. Remaining budget: 19
+📏 Trust region has length 11.087 and minium l 1.000
+[bounce-rerun] evals=64 t=2771.7s batch_speedup=[1.158, 1.1114, 1.1495, 1.1365] best_speedup=1.1976
+🚀 Iteration 60 Time 2620.2515449523926: No improvement. Best function value -1.198
+🔎 Adjusting trust region by factor 0.526. Remaining budget: 15
+📏 Trust region has length 5.837 and minium l 1.000
+[bounce-rerun] evals=68 t=2921.6s batch_speedup=[1.1445, 1.1304, 1.1177, 1.1119] best_speedup=1.1976
+🚀 Iteration 64 Time 2771.6948149204254: No improvement. Best function value -1.198
+🔎 Adjusting trust region by factor 0.526. Remaining budget: 11
+📏 Trust region has length 3.073 and minium l 1.000
+[bounce-rerun] evals=72 t=3069.1s batch_speedup=[1.1053, 1.2173, 1.1304, 1.158] best_speedup=1.2173
+✨ Iteration 68 Time 2921.646960258484: [92mNew incumbent function value -1.217[0m
+🔎 Adjusting trust region by factor 0.526. Remaining budget: 7
+📏 Trust region has length 5.837 and minium l 1.000
+[bounce-rerun] evals=76 t=3218.9s batch_speedup=[1.1202, 1.0983, 1.1705, 1.1327] best_speedup=1.2173
+🚀 Iteration 72 Time 3069.061107635498: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.095. Remaining budget: 3
+📏 Trust region has length 0.555 and minium l 1.000
+✂️ Splitting trust region
+[bounce-rerun] evals=80 t=3375.2s batch_speedup=[1.1526, 1.1205, 1.1245, 1.2016] best_speedup=1.2173
+🚀 Iteration 76 Time 3218.9403038024902: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 45
+📏 Trust region has length 28.817 and minium l 1.000
+[bounce-rerun] evals=84 t=3529.3s batch_speedup=[1.157, 1.0845, 1.1511, 1.1578] best_speedup=1.2173
+🚀 Iteration 80 Time 3375.2014067173004: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 41
+📏 Trust region has length 20.761 and minium l 1.000
+[bounce-rerun] evals=88 t=3682.9s batch_speedup=[1.1819, 1.1486, 1.1534, 1.1249] best_speedup=1.2173
+🚀 Iteration 84 Time 3529.253860473633: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 37
+📏 Trust region has length 14.957 and minium l 1.000
+[bounce-rerun] evals=92 t=3836.8s batch_speedup=[1.1965, 1.0707, 1.1529, 1.1841] best_speedup=1.2173
+🚀 Iteration 88 Time 3682.88982796669: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 33
+📏 Trust region has length 10.776 and minium l 1.000
+[bounce-rerun] evals=96 t=3986.7s batch_speedup=[1.1487, 1.145, 1.1333, 1.1613] best_speedup=1.2173
+🚀 Iteration 92 Time 3836.843894481659: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 29
+📏 Trust region has length 7.763 and minium l 1.000
+[bounce-rerun] evals=100 t=4137.2s batch_speedup=[1.1625, 1.0672, 1.1151, 1.1084] best_speedup=1.2173
+🚀 Iteration 96 Time 3986.6915555000305: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 25
+📏 Trust region has length 5.593 and minium l 1.000
+[bounce-rerun] evals=104 t=4283.6s batch_speedup=[1.1134, 1.1732, 1.1218, 1.1597] best_speedup=1.2173
+🚀 Iteration 100 Time 4137.234487771988: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 21
+📏 Trust region has length 4.029 and minium l 1.000
+[bounce-rerun] evals=108 t=4427.9s batch_speedup=[1.1514, 1.1734, 1.0956, 1.1508] best_speedup=1.2173
+🚀 Iteration 104 Time 4283.586861848831: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 17
+📏 Trust region has length 2.903 and minium l 1.000
+[bounce-rerun] evals=112 t=4574.8s batch_speedup=[1.1972, 1.037, 1.1608, 1.1573] best_speedup=1.2173
+🚀 Iteration 108 Time 4427.863717317581: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 13
+📏 Trust region has length 2.091 and minium l 1.000
+[bounce-rerun] evals=116 t=4718.5s batch_speedup=[1.1652, 1.1516, 1.1481, 1.0926] best_speedup=1.2173
+🚀 Iteration 112 Time 4574.850560665131: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 9
+📏 Trust region has length 1.507 and minium l 1.000
+No initial points in trust region, returning all candidates
+No initial points in trust region, returning all candidates
+No initial points in trust region, returning all candidates
+No initial points in trust region, returning all candidates
+[bounce-rerun] evals=120 t=4862.0s batch_speedup=[1.1685, 1.1489, 1.0605, 1.099] best_speedup=1.2173
+🚀 Iteration 116 Time 4718.521901607513: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 5
+📏 Trust region has length 1.085 and minium l 1.000
+No initial points in trust region, returning all candidates
+No initial points in trust region, returning all candidates
+No initial points in trust region, returning all candidates
+No initial points in trust region, returning all candidates
+[bounce-rerun] evals=124 t=5009.8s batch_speedup=[1.1286, 1.1267, 1.1661, 1.1437] best_speedup=1.2173
+🚀 Iteration 120 Time 4862.020811796188: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.720. Remaining budget: 1
+📏 Trust region has length 0.782 and minium l 1.000
+✂️ Splitting trust region
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+Bin of type ParameterType.BINARY is not split because it only contains one parameter.
+[bounce-rerun] evals=128 t=5181.9s batch_speedup=[1.1648, 1.1642, 1.157, 1.1568] best_speedup=1.2173
+🚀 Iteration 124 Time 5009.7855179309845: No improvement. Best function value -1.217
+🔎 Adjusting trust region by factor 0.983. Remaining budget: 876
+📏 Trust region has length 39.332 and minium l 1.000
+[bounce-rerun] evals=132 t=5357.8s batch_speedup=[1.0944, 1.2644, 1.1067, 1.1836] best_speedup=1.2644
+✨ Iteration 128 Time 5181.855042219162: [92mNew incumbent function value -1.264[0m
+🔎 Adjusting trust region by factor 0.983. Remaining budget: 872
+📏 Trust region has length 40.000 and minium l 1.000
+[bounce-rerun] evals=136 t=5513.8s batch_speedup=[1.1158, 1.1137, 1.1355, 1.1578] best_speedup=1.2644
+🚀 Iteration 132 Time 5357.818728208542: No improvement. Best function value -1.264
+🔎 Adjusting trust region by factor 0.983. Remaining budget: 868
+📏 Trust region has length 39.326 and minium l 1.000
+[bounce-rerun] evals=140 t=5686.8s batch_speedup=[1.1707, 1.1294, 1.162, 1.1562] best_speedup=1.2644
+🚀 Iteration 136 Time 5513.782205820084: No improvement. Best function value -1.264
+🔎 Adjusting trust region by factor 0.983. Remaining budget: 864
+📏 Trust region has length 38.663 and minium l 1.000
+[bounce-rerun] evals=144 t=5856.8s batch_speedup=[1.1536, 1.1968, 1.1091, 1.1948] best_speedup=1.2644
+🚀 Iteration 140 Time 5686.794858217239: No improvement. Best function value -1.264
+🔎 Adjusting trust region by factor 0.983. Remaining budget: 860
+📏 Trust region has length 38.011 and minium l 1.000
+[bounce-rerun] evals=148 t=6028.0s batch_speedup=[1.1629, 1.1394, 1.1259, 1.1225] best_speedup=1.2644
+🚀 Iteration 144 Time 5856.825888395309: No improvement. Best function value -1.264
+🔎 Adjusting trust region by factor 0.983. Remaining budget: 856
+📏 Trust region has length 37.371 and minium l 1.000
+[bounce-rerun] evals=152 t=6195.9s batch_speedup=[1.1556, 1.0816, 1.2069, 1.1641] best_speedup=1.2644
+🚀 Iteration 148 Time 6027.998935222626: No improvement. Best function value -1.264
+🔎 Adjusting trust region by factor 0.983. Remaining budget: 852
+📏 Trust region has length 36.741 and minium l 1.000
+Bounce optimization completed.
+Results saved to /mnt/ExpBounceLog/bounce_P7_run3.csv and /mnt/ExpBounceLog/bounce_P7_run3.pkl (152 evaluations)
+Total time: 6195.97 seconds
+BASELINE_RUN_COMPLETE name=bounce_P7_run3 evals=152 best_speedup=1.264404 opt_time=6195.9s flag_seed=1738811813

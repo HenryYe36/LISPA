@@ -1,0 +1,37 @@
+{
+  "all_flag_descriptions": {
+    "loop-rotate": "A simple loop rotation transformation. This transformation makes many other loop optimizations, such as LoopUnswitching, simpler.",
+    "indvars": "This transformation analyzes and transforms the induction variables (and computations derived from them) into simpler forms suitable for subsequent analysis and transformation.",
+    "loop-vectorize": "This pass combines instructions inside basic blocks to form vector instructions. It attempts to prevent vectorization in cases where it would not yield a performance increase of the resulting code.",
+    "loop-unroll": "This pass performs a simple loop unroller. It works best when loops have been canonicalized by the indvars pass, allowing it to determine the trip counts of loops easily.",
+    "loop-deletion": "This pass is responsible for eliminating loops with non-infinite computable trip counts that have no side effects or volatile instructions, and do not contribute to the computation of the function’s return value.",
+    "gvn": "This pass performs global value numbering to eliminate fully and partially redundant instructions. It also performs redundant load elimination.",
+    "dse": "A trivial dead store elimination that only considers basic-block local redundant stores.",
+    "memcpyopt": "This pass performs various transformations related to eliminating memcpy calls, or transforming sets of stores into memsets.",
+    "sroa": "This transform breaks up alloca instructions of aggregate type (structure or array) into individual alloca instructions for each member if possible.",
+    "mem2reg": "This file promotes memory references to be register references. It promotes alloca instructions which only have loads and stores as uses.",
+    "instcombine": "Combine instructions to form fewer, simple instructions. This pass is where algebraic simplification happens.",
+    "early-cse<memssa>": "This pass performs a simple and fast global common subexpression elimination and global redundancy elimination based on the SSA form.",
+    "simplifycfg": "Performs dead code elimination and basic block merging.",
+    "aggressive-instcombine": "Combine expression patterns to form expressions with fewer, simple instructions. This pass does not modify the CFG.",
+    "sccp": "Sparse conditional constant propagation and merging, which can be summarized as: Assumes values are constant unless proven otherwise, Assumes BasicBlocks are dead unless proven otherwise, Proves values to be constant, and replaces them with constants, Proves conditional branches to be unconditional.",
+    "bdce": "This pass is similar to DCE, but it rechecks instructions that were used by removed instructions to see if they are newly dead.",
+    "div-rem-pairs": "This pass finds pairs of integer div/rem ops with the same operands and eliminates one of them.",
+    "jump-threading": "Jump threading tries to find distinct threads of control flow running through a basic block. This pass looks at blocks that have multiple predecessors and multiple successors.",
+    "tailcallelim": "This pass moves instructions into successor blocks, when possible, so that they aren’t executed on paths where their results aren’t needed.",
+    "break-crit-edges": "Break all of the critical edges in the CFG by inserting a dummy basic block. This transformation obviously invalidates the CFG, but can update forward dominator (set, immediate dominators, tree, and frontier) information.",
+    "reassociate": "This pass reassociates commutative expressions in an order that is designed to promote better constant propagation, GCSE, LICM, PRE, etc.",
+    "correlated-propagation": "This pass propagates conditions from branches to loads and stores. This allows to eliminate the load and the store in cases when they can't be executed.",
+    "adce": "ADCE aggressively tries to eliminate code. This pass is similar to DCE but it assumes that values are dead until proven otherwise.",
+    "constraint-elimination": "This pass eliminates constraints from the program. It uses an aggressive algorithm, searching out constraints which are known to be alive.",
+    "slp-vectorizer": "This pass combines instructions into vector instructions. It iterates over each basic block, attempting to pair compatible instructions, repeating this process until no additional pairs are selected for vectorization.",
+    "vector-combine": "This pass combines vector instructions into fewer, simpler vector instructions. It iterates over each basic block, attempting to pair compatible instructions, repeating this process until no additional pairs are selected for vectorization.",
+    "sink": "This pass moves instructions into successor blocks, when possible, so that they aren’t executed on paths where their results aren’t needed.",
+    "speculative-execution": "This pass speculatively executes instructions to promote better constant propagation, GCSE, LICM, PRE, etc."
+  },
+  "new_flags_found": [],
+  "_meta": {
+    "source": "LLVM 18 Passes.html (Doc_Analysis, imported from the submission run)",
+    "imported": true
+  }
+}

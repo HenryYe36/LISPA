@@ -1,0 +1,22 @@
+{
+  "benchmark": "polybench_2mm",
+  "impactful_flags": [
+    "function(dse)",
+    "function(early-cse<memssa>)",
+    "function(gvn)",
+    "function(instcombine)",
+    "function(loop-rotate)",
+    "function(loop-vectorize)",
+    "function(memcpyopt)",
+    "function(slp-vectorizer)",
+    "function(vector-combine)"
+  ],
+  "n_impactful": 9,
+  "rejected_by_validator": [
+    "indvars"
+  ],
+  "_meta": {
+    "source": "imported from the submission run (2mm_4_ZCoT)",
+    "imported": true
+  }
+}

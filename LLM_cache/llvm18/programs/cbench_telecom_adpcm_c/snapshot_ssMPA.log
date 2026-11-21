@@ -1,0 +1,11 @@
+-critical
+-up
+-rotate
+-execution
+-threading
+-propagation
+-check
+-vectorize
+-unroll
+-threading
+-instcombine
