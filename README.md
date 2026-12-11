@@ -1,8 +1,16 @@
 # LISPA: LLM-Informed Soft Prior for Full-Space Compiler Autotuning
 
-Code and data of the ICSE 2027 paper *LISPA: LLM-Informed Soft Prior for Full-Space Compiler Autotuning*.
+This repository contains the implementation, experimental data, and reproduction scripts for **LISPA**, accepted at ICSE 2027.
 
-LISPA tunes the compiler flags of one program. Its LLM-based Knowledge Analyzer reads the compiler documentation and the program source code and infers the program's *impactful flags*. LISPA uses them as a *soft prior*: they are grouped into the leading bins of the search space and enabled in 25% of the initial samples to form "warm-starting initial samples", and a high-dimensional Bayesian optimization-based algorithm, then searches the full flag space (162 GCC flags or 113 LLVM passes) from coarse to fine. 
+LISPA combines LLM-derived compiler knowledge with high-dimensional Bayesian optimization to efficiently tune compiler configurations. Unlike conventional prune-then-explore approaches, LISPA uses program-specific impactful flags as a **soft prior** without permanently excluding any flag from the search space.
+
+The framework consists of three components:
+1. **LLM-based Knowledge Analyzer:** Identifies potentially impactful flags using compiler documentation and program source code.
+2. **Soft-prior construction:** Uses the identified flags for bin formation and warm-starting.
+3. **Full-space optimizer:** Performs coarse-to-fine Bayesian optimization with progressive bin refinement.
+
+The repository includes the implementation of LISPA and its baselines, cached LLM analyzer outputs, and experimental logs for reproducing the main evaluation tables.
+
 
 ## Contents
 
